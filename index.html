@@ -3693,7 +3693,13 @@
           recalculateYield();
 
           const ptsNow = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
-          document.getElementById('visionEngineTag').textContent = '✓ วิเคราะห์แล้ว ' + ptsNow + '/3 จุด';
+          document.getElementById('visionEngineTag').textContent = '✨ AI วิเคราะห์แล้ว ' + ptsNow + '/3 จุด';
+          const banner = document.getElementById('aiAnalysisBanner');
+          if (banner && r.analysis_note_th) {
+            banner.classList.add('visible');
+            banner.innerHTML += '<div style="margin-top:4px;color:var(--kb-deep);font-weight:600;">✨ AI ช่วยนับยืนยัน: พบ ' +
+              r.detected_plant_count + ' ต้น (เกรด ' + escapeHtml(r.matched_size_grade) + ') — ' + escapeHtml(r.analysis_note_th) + '</div>';
+          }
         }
       } catch (err) {
         // คงผลลัพธ์จากการวิเคราะห์ 3 จุดบนมือถือไว้โดยไม่รบกวนคนหน้างาน
