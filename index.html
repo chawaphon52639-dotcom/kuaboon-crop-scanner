@@ -669,6 +669,102 @@
     display: flex;
   }
 
+  /* ==================== 3-Point Sampling Slots (① หัว • ② กลาง • ③ ท้าย) ==================== */
+  .points-3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .point-slot-card {
+    border: 1.5px solid var(--kb-border-strong);
+    border-radius: 14px;
+    background: #F8FBF9;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    font-family: inherit;
+    transition: transform 120ms ease-out, border-color 150ms ease, background 150ms ease;
+    min-height: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .point-slot-card.active {
+    border: 2.5px solid var(--kb-deep);
+    background: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.14);
+  }
+
+  .point-slot-card.done {
+    background: var(--kb-sage-soft);
+    border-color: var(--kb-leaf);
+  }
+
+  .point-slot-card .p-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--kb-deep);
+  }
+
+  .point-slot-card .p-status {
+    font-size: 11.5px;
+    color: var(--kb-muted);
+    line-height: 1.25;
+  }
+
+  .point-slot-card.done .p-status {
+    color: var(--kb-leaf);
+    font-weight: 700;
+  }
+
+  .point-clear-x {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(16, 40, 30, 0.12);
+    color: var(--kb-ink);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .round-quota-strip {
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-bottom: 11px;
+    border: 1.5px solid rgba(45, 106, 79, 0.28);
+    background: var(--kb-sage-soft);
+    color: var(--kb-deep);
+  }
+
+  .round-quota-strip.round2 {
+    background: var(--kb-gold-soft);
+    border-color: #D4A373;
+    color: var(--kb-gold-ink);
+  }
+
+  .round-quota-strip.locked {
+    background: #FFF5F5;
+    border-color: rgba(197, 48, 48, 0.35);
+    color: #9B2C2C;
+  }
+
   .ai-note-banner {
     display: none;
     margin-top: 10px;
@@ -1380,6 +1476,22 @@
           <span class="card-badge num" id="areaHeaderBadge" style="padding:8px 11px;font-size:13px;white-space:nowrap;">12.00 ตร.ม.</span>
         </div>
 
+        <!-- เฉพาะโหมดกระบะ: เลือกเลขใบกระบะ (ใบที่ 1, 2, 3...) เพื่อให้แต่ละกระบะสแกนทวนซ้ำเฉลี่ย 2 รอบได้โดยไม่ปนกัน -->
+        <div id="crateBatchRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.45);border-radius:12px;padding:8px 11px;margin-top:9px;">
+          <div style="font-size:13.5px;font-weight:700;color:var(--kb-gold-ink);">
+            🧺 กำลังสแกน: <span id="crateBatchLabel" class="num">กระบะใบที่ 1</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm num" style="min-height:34px;padding:4px 10px;" onclick="App.changeCrateNumber(-1)">− ใบก่อน</button>
+            <button type="button" class="btn btn-gold btn-sm num" style="min-height:34px;padding:4px 11px;" onclick="App.changeCrateNumber(1)">➕ ขึ้นใบถัดไป</button>
+          </div>
+        </div>
+
+        <!-- ป้ายบอกสถานะรอบการสแกนของแปลง/กระบะนี้ในวันนี้ (สูงสุดไม่เกิน 2 รอบ) -->
+        <div id="step1RoundBadge" class="round-quota-strip" style="margin-top:10px;margin-bottom:4px;">
+          🟢 <strong>รอบที่ 1 / สูงสุด 2 รอบ:</strong> สแกนแค่รอบเดียวจบได้เลย (หรือสแกนซ้ำเป็นรอบที่ 2 เพื่อหาค่าเฉลี่ยรวมก็ได้)
+        </div>
+
         <!-- พับเก็บช่องแก้ขนาด กว้าง×ยาว / กรอบส่อง ไม่ให้รกตาสำหรับการใช้งานปกติ -->
         <button type="button" class="drawer-toggle-btn" onclick="App.toggleDrawer('dimAdvancedDrawer', 'dimDrawerArrow')">
           <span>⚙️ เปลี่ยนขนาด กว้าง × ยาว หรือกรอบส่องเอง (กดเมื่อต้องการปรับ)</span>
@@ -1443,16 +1555,20 @@
         </div>
       </div>
 
-      <!-- ==================== ขั้นที่ 2: เปิดกล้องส่องดูน้ำหนักสดแบบเรียลไทม์ ==================== -->
+      <!-- ==================== ขั้นที่ 2: เปิดกล้องส่องได้สูงสุด 3 จุด (หัว • กลาง • ท้าย) ==================== -->
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge">📸 ขั้นที่ 2 จาก 3 • คำนวณสดเรียลไทม์</span>
+            <span class="step-num-badge">📸 ขั้นที่ 2 จาก 3 • ส่องได้ 1–3 จุด (หัว-กลาง-ท้าย)</span>
             <span id="visionEngineTag" class="card-badge">รอกดเปิดกล้อง</span>
           </div>
-          <h2 class="card-title">เปิดกล้องส่องผัก (คำนวณกิโลสดๆ บนจอทันที!)</h2>
-          <p class="step-desc">กดปุ่มเปิดกล้องแล้วถือส่องไปที่ผัก ตัวเลขต้นและกิโลกรัมพร้อมขายจะขึ้นสดๆ บนจอกล้อง เมื่อได้มุมที่ชัดให้กด <strong>"ล็อกภาพนี้"</strong> เพื่อไปขั้นที่ 3</p>
+          <h2 class="card-title">เปิดกล้องส่องผัก (ถ่าย 1 จุดก็ได้ หรือครบ 3 จุดเพื่อหาค่าเฉลี่ย)</h2>
+          <p class="step-desc">แตะเลือกจุดที่จะส่องด้านล่าง (<strong>① หัว ➔ ② กลาง ➔ ③ ท้าย</strong>) ถ้ายิงหลายจุด ระบบจะนำทุกจุดมาคิด <strong>ค่าเฉลี่ย</strong> ให้แม่นยำทั่วทั้งแปลงอัตโนมัติ!</p>
         </div>
+
+        <!-- ช่องเก็บภาพ 3 จุด: ① หัวแปลง/กระบะ • ② กลางแปลง/กระบะ • ③ ท้ายแปลง/กระบะ -->
+        <div id="pointSlotsGrid" class="points-3-grid"></div>
+        <div id="pointsAverageSummary" style="display:none;background:var(--kb-sage-soft);border:1px solid rgba(45,106,79,0.28);border-radius:12px;padding:8px 11px;margin-bottom:10px;font-size:13px;color:var(--kb-deep);"></div>
 
         <div class="camera-stage" id="cameraStage">
           <video id="cameraVideo" playsinline autoplay muted style="display:none;"></video>
@@ -1518,17 +1634,17 @@
 
         <!-- แถบเครื่องมือเสริมหลังล็อกภาพ -->
         <div id="visionActionStrip" class="vision-strip">
-          <button type="button" class="btn btn-primary btn-sm" onclick="App.restartLiveCamera()">
-            🎥 เปิดกล้องส่องใหม่
+          <button type="button" id="btnNextPointCam" class="btn btn-primary btn-sm" onclick="App.shootNextEmptyPoint()">
+            ➕ ส่องจุดถัดไปต่อ
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.restartLiveCamera()">
+            🎥 ถ่ายแก้จุดนี้
           </button>
           <button type="button" id="btnToggleMask" class="btn btn-soft btn-sm" onclick="App.toggleGreenMask()">
-            👁️ ดูพื้นที่ใบเขียวที่จับได้
+            👁️ ดูพื้นที่ใบเขียว
           </button>
           <button type="button" id="btnRunGemini" class="btn btn-gold btn-sm" onclick="App.runGeminiVisionAnalysis()">
-            ✨ ให้ Gemini AI ช่วยนับซ้ำ
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="App.clearCapturedPhoto()">
-            ✕ ล้างรูป
+            ✨ ให้ Gemini AI ช่วยนับจุดนี้
           </button>
         </div>
 
@@ -1683,9 +1799,18 @@
 
         <input type="text" id="inputScanNote" class="kb-input" placeholder="พิมพ์หมายเหตุสั้นๆ (ถ้ามี เช่น พร้อมตัดพรุ่งนี้เช้า)" style="margin-bottom:11px;min-height:46px;font-size:14.5px;" />
 
-        <button type="button" id="btnSaveScan" class="btn-save-hero" onclick="App.saveCurrentScan()">
+        <!-- กล่องสรุปโควตารอบการสแกน (รอบที่ 1/2 หรือ พรีวิวค่าเฉลี่ยรวม 2 รอบ) -->
+        <div id="roundQuotaBanner" class="round-quota-strip">
+          🟢 <strong>การบันทึกรอบที่ 1 / สูงสุด 2 รอบ:</strong> กดบันทึกรอบเดียวจบได้เลย (หรือสแกนทวนซ้ำเป็นรอบที่ 2 เพื่อเฉลี่ยรวม 2 รอบก็ได้)
+        </div>
+
+        <button type="button" id="btnSaveScan" class="btn-save-hero" onclick="App.saveCurrentScan(false)">
           <span>💾</span>
-          <span>บันทึกยอดผักนี้ลงระบบ</span>
+          <span id="btnSaveScanText">บันทึกยอดผัก (รอบที่ 1) ลงระบบ</span>
+        </button>
+
+        <button type="button" id="btnReplaceRound2" class="btn btn-outline btn-sm btn-block" style="display:none;margin-top:8px;" onclick="App.saveCurrentScan(true)">
+          🔄 ถ่ายแก้และเขียนทับเฉพาะ "รอบที่ 2" ใหม่ (คงเพดานสูงสุด 2 รอบ)
         </button>
 
         <div style="text-align:center;font-size:12.5px;color:var(--kb-muted);margin-top:8px;">
@@ -2268,6 +2393,11 @@
       // สถานะแท็บที่ 4 (โลโก้ใหม่)
       pendingLogoBase64: '',
 
+      // สถานะการส่อง 3 จุด (① หัว • ② กลาง • ③ ท้าย) และเลขใบกระบะ
+      crateBatchNumber: 1,
+      activePointSlot: 1,
+      capturedPoints: { 1: null, 2: null, 3: null },
+
       // สถานะกล้องสด WebRTC & ตัวคำนวณเรียลไทม์
       cameraFacing: 'environment',
       liveStream: null,
@@ -2399,6 +2529,7 @@
       // เรนเดอร์ค่าตั้งต้นทันทีเพื่อให้หน้าแอปเปิดไวระดับเสี้ยววินาที
       renderVegPills();
       renderVegSelectOptions();
+      renderPointSlots();
       onCalcFtInput();
       recalculateYield();
 
@@ -2540,7 +2671,10 @@
         : 'เลือกแปลงปลูกที่จะสแกน';
 
       document.getElementById('plotCalcSubPanel').style.display = state.mode === 'PLOT' ? 'block' : 'none';
+      const crateRow = document.getElementById('crateBatchRow');
+      if (crateRow) crateRow.style.display = state.mode === 'CRATE' ? 'flex' : 'none';
       updatePlantCountSubControlsVisibility();
+      resetCapturedPoints();
 
       document.getElementById('lblTotalPlantsControl').textContent = state.mode === 'CRATE'
         ? '1) ปรับจำนวนหัวผักในกระบะ (กด − เพื่อลด หรือ + เพื่อเพิ่ม)'
@@ -2595,15 +2729,188 @@
       }).join('');
     }
 
+    function changeCrateNumber(delta) {
+      state.crateBatchNumber = Math.max(1, state.crateBatchNumber + delta);
+      const lbl = document.getElementById('crateBatchLabel');
+      if (lbl) lbl.textContent = 'กระบะใบที่ ' + state.crateBatchNumber;
+      resetCapturedPoints();
+      recalculateYield();
+    }
+
+    function getPointSlotLabel(slot) {
+      const namesPlot = { 1: 'หัวแปลง', 2: 'กลางแปลง', 3: 'ท้ายแปลง' };
+      const namesCrate = { 1: 'หัวกระบะ', 2: 'กลางกระบะ', 3: 'ท้ายกระบะ' };
+      return state.mode === 'CRATE' ? (namesCrate[slot] || ('จุดที่ ' + slot)) : (namesPlot[slot] || ('จุดที่ ' + slot));
+    }
+
+    function renderPointSlots() {
+      const grid = document.getElementById('pointSlotsGrid');
+      if (!grid) return;
+      const circled = { 1: '①', 2: '②', 3: '③' };
+
+      grid.innerHTML = [1, 2, 3].map(function(slot) {
+        const pt = state.capturedPoints[slot];
+        const isAct = state.activePointSlot === slot;
+        const cls = 'point-slot-card num' + (isAct ? ' active' : '') + (pt ? ' done' : '');
+        const label = circled[slot] + ' ' + getPointSlotLabel(slot);
+        const statusHtml = pt
+          ? ('✓ ' + pt.totalPlantsN + ' ต้น<br/>(' + pt.netWeightKg.toFixed(2) + ' กก.)')
+          : (isAct ? '🎯 กำลังเลือกจุดนี้' : 'แตะเพื่อส่องจุดนี้');
+        const clearBtn = pt
+          ? '<button type="button" class="point-clear-x" title="ลบภาพจุดนี้" onclick="App.clearPointSlot(event, ' + slot + ')">✕</button>'
+          : '';
+
+        return '<div class="' + cls + '" onclick="App.selectPointSlot(' + slot + ')">' +
+          clearBtn +
+          '<div class="p-title">' + label + '</div>' +
+          '<div class="p-status">' + statusHtml + '</div>' +
+          '</div>';
+      }).join('');
+
+      const capturedList = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+      const sumBox = document.getElementById('pointsAverageSummary');
+      if (sumBox) {
+        if (capturedList.length === 0) {
+          sumBox.style.display = 'none';
+        } else {
+          sumBox.style.display = 'block';
+          const names = capturedList.map(function(p) { return circled[p.slot] + p.label + ' (' + p.netWeightKg.toFixed(2) + 'กก.)'; }).join(' + ');
+          sumBox.innerHTML = capturedList.length === 1
+            ? ('📌 <strong>เก็บแล้ว 1/3 จุด:</strong> ' + names + ' — กดบันทึกได้เลย หรือส่องจุดที่ ② ต่อเพื่อหาค่าเฉลี่ย')
+            : ('📊 <strong>เฉลี่ยอัตโนมัติจาก ' + capturedList.length + '/3 จุด:</strong> ' + names);
+        }
+      }
+
+      // อัปเดตปุ่มส่องจุดถัดไป
+      const nextBtn = document.getElementById('btnNextPointCam');
+      if (nextBtn) {
+        const nextEmpty = [1, 2, 3].find(function(s) { return !state.capturedPoints[s]; });
+        if (nextEmpty) {
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.textContent = '➕ ส่องจุด ' + circled[nextEmpty] + ' ' + getPointSlotLabel(nextEmpty) + ' ต่อ';
+        } else {
+          nextBtn.style.display = 'none';
+        }
+      }
+
+      // อัปเดตข้อความแนะนำบนจอกล้องตามจุดที่กำลังเลือก
+      const phTitle = document.getElementById('camPlaceholderTitle');
+      if (phTitle && !state.liveStream) {
+        phTitle.textContent = 'พร้อมส่องจุด ' + circled[state.activePointSlot] + ' ' + getPointSlotLabel(state.activePointSlot) + ' (ถ่ายแค่จุดเดียวก็บันทึกได้)';
+      }
+    }
+
+    function selectPointSlot(slot) {
+      state.activePointSlot = slot;
+      const pt = state.capturedPoints[slot];
+      if (!state.liveStream) {
+        const canvas = document.getElementById('photoCanvas');
+        const ph = document.getElementById('cameraPlaceholder');
+        const strip = document.getElementById('visionActionStrip');
+        if (pt && pt.imageBase64) {
+          const img = new Image();
+          img.onload = function() {
+            canvas.width = img.width;
+            canvas.height = img.height;
+            canvas.getContext('2d').drawImage(img, 0, 0);
+            canvas.style.display = 'block';
+            ph.classList.add('hidden');
+            strip.classList.add('visible');
+          };
+          img.src = pt.imageBase64;
+          state.capturedImageBase64 = pt.imageBase64;
+          updateGreenHudDisplay(pt.greenCoveragePct || 0);
+        } else {
+          canvas.style.display = 'none';
+          document.getElementById('greenMaskCanvas').classList.remove('visible');
+          ph.classList.remove('hidden');
+          if (![1, 2, 3].some(function(s) { return Boolean(state.capturedPoints[s]); })) {
+            strip.classList.remove('visible');
+          }
+          updateGreenHudDisplay(0);
+        }
+      }
+      renderPointSlots();
+    }
+
+    function clearPointSlot(ev, slot) {
+      if (ev) ev.stopPropagation();
+      state.capturedPoints[slot] = null;
+      const remaining = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+      if (remaining.length > 0) {
+        applyAveragedPointsToState();
+        selectPointSlot(remaining[remaining.length - 1].slot);
+      } else {
+        state.activePointSlot = 1;
+        clearCapturedPhoto();
+      }
+      renderPointSlots();
+      recalculateYield();
+    }
+
+    function resetCapturedPoints() {
+      stopLiveCamera();
+      state.activePointSlot = 1;
+      state.capturedPoints = { 1: null, 2: null, 3: null };
+      clearCapturedPhoto();
+      renderPointSlots();
+    }
+
+    async function shootNextEmptyPoint() {
+      const nextEmpty = [1, 2, 3].find(function(s) { return !state.capturedPoints[s]; });
+      if (nextEmpty) {
+        state.activePointSlot = nextEmpty;
+        renderPointSlots();
+        await handleLiveCameraBtn();
+      }
+    }
+
+    function recordCurrentSlotSnapshot(slotOverride) {
+      const targetSlot = slotOverride || state.activePointSlot;
+      const calc = recalculateYield();
+      state.capturedPoints[targetSlot] = {
+        slot: targetSlot,
+        label: getPointSlotLabel(targetSlot),
+        detectedInFrame: state.detectedInFrame,
+        totalPlantsN: calc.N,
+        refGramsPerPlant: state.refGramsPerPlant,
+        selectedGrade: state.selectedGrade,
+        greenCoveragePct: state.greenCoveragePct,
+        netWeightKg: calc.wNet,
+        visionMethod: state.visionMethod,
+        imageBase64: state.capturedImageBase64
+      };
+      applyAveragedPointsToState();
+      renderPointSlots();
+    }
+
+    function applyAveragedPointsToState() {
+      const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+      if (pts.length === 0) return;
+
+      const avgFrame = Math.round(pts.reduce(function(a, b) { return a + b.detectedInFrame; }, 0) / pts.length);
+      const avgTotalN = Math.round(pts.reduce(function(a, b) { return a + b.totalPlantsN; }, 0) / pts.length);
+      const avgRefG = Math.round((pts.reduce(function(a, b) { return a + b.refGramsPerPlant; }, 0) / pts.length) * 10) / 10;
+      const avgGreen = Math.round((pts.reduce(function(a, b) { return a + b.greenCoveragePct; }, 0) / pts.length) * 10) / 10;
+      const hasAi = pts.some(function(p) { return p.visionMethod === 'GEMINI_AI'; });
+
+      state.detectedInFrame = avgFrame;
+      state.totalPlantsN = avgTotalN;
+      state.refGramsPerPlant = avgRefG;
+      state.greenCoveragePct = avgGreen;
+      state.visionMethod = hasAi ? 'GEMINI_AI' : 'CANVAS';
+
+      document.getElementById('displayFrameCount').textContent = state.detectedInFrame;
+      document.getElementById('inputTotalPlantsN').value = state.totalPlantsN;
+      syncRefGramsControls();
+      recalculateYield();
+    }
+
     function selectVeg(vegName) {
       state.selectedVeg = vegName;
+      resetCapturedPoints();
       renderVegPills();
       syncSelectedVegDefaults(false);
-
-      // หากมีภาพสแกนค้างอยู่ ให้คำนวณจับคู่ขนาดกับพันธุ์ใหม่ทันที
-      if (state.capturedImageBase64 && state.greenCoveragePct > 0) {
-        matchCanvasMetricsToVeg(state.greenCoveragePct, state.detectedInFrame);
-      }
       recalculateYield();
     }
 
@@ -2733,6 +3040,7 @@
       state.selectedPlotId = plot.plotId;
       state.widthM = plot.widthM;
       state.lengthM = plot.lengthM;
+      resetCapturedPoints();
       document.getElementById('inputWidthM').value = plot.widthM.toFixed(2);
       document.getElementById('inputLengthM').value = plot.lengthM.toFixed(2);
 
@@ -2907,10 +3215,12 @@
         await video.play();
 
         state.liveSmoothedFrameCount = null;
+        const circled = { 1: '①', 2: '②', 3: '③' };
+        const curPtName = circled[state.activePointSlot] + ' ' + getPointSlotLabel(state.activePointSlot);
         document.getElementById('liveCamBtnIcon').textContent = '📸';
-        document.getElementById('liveCamBtnText').textContent = 'ล็อกภาพนี้ & สรุปน้ำหนัก';
-        document.getElementById('visionEngineTag').textContent = '🟢 กำลังคำนวณสดเรียลไทม์';
-        document.getElementById('hudReticleText').textContent = 'ส่องค้างไว้ ตัวเลขกิโลด้านล่างจะคำนวณสดทันที (กดปุ่มเขียวเพื่อล็อกภาพ)';
+        document.getElementById('liveCamBtnText').textContent = 'ล็อกภาพจุด ' + curPtName;
+        document.getElementById('visionEngineTag').textContent = '🟢 กำลังส่อง ' + curPtName;
+        document.getElementById('hudReticleText').textContent = 'กำลังส่อง ' + curPtName + ' • ได้มุมชัดแล้วกดปุ่มเขียวด้านล่าง';
         startLiveGreenMeter();
       } catch (err) {
         stopLiveCamera();
@@ -3073,21 +3383,22 @@
 
       updateGreenHudDisplay(stats.greenCoveragePct);
       matchCanvasMetricsToVeg(stats.greenCoveragePct, stats.estimatedPlantCount);
+      recordCurrentSlotSnapshot();
 
+      const ptsCount = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
       document.getElementById('visionActionStrip').classList.add('visible');
-      document.getElementById('visionEngineTag').textContent = '🌿 วิเคราะห์ใบเขียวแล้ว';
+      document.getElementById('visionEngineTag').textContent = '✓ เก็บแล้ว ' + ptsCount + '/3 จุด';
 
       const banner = document.getElementById('aiAnalysisBanner');
       banner.classList.add('visible');
-      banner.innerHTML = '<strong>🌿 ระบบวัดใบสีเขียว (Canvas ExG):</strong> พื้นที่ทรงพุ่มสีเขียว <strong>' +
-        stats.greenCoveragePct.toFixed(1) + '%</strong> • ประเมินในภาพ <strong>' + state.detectedInFrame +
-        ' ต้น</strong> (เทียบไซส์ <strong>' + state.selectedGrade + ' ~ ' + Math.round(state.refGramsPerPlant) + ' กรัม/ต้น</strong>)';
+      banner.innerHTML = '<strong>🌿 จุด ' + getPointSlotLabel(state.activePointSlot) + ':</strong> ใบสีเขียว <strong>' +
+        stats.greenCoveragePct.toFixed(1) + '%</strong> • เก็บภาพแล้ว <strong>' + ptsCount + '/3 จุด</strong> (ระบบเฉลี่ยน้ำหนักรวมด้านล่างให้ทันที)';
 
       // หากตั้งค่า Gemini API Key ไว้แล้ว ให้เรียก Gemini Flash Vision อัตโนมัติเพื่อความแม่นยำสูงสุด
       if (state.settings.hasGeminiKey) {
         runGeminiVisionAnalysis(true);
       } else {
-        showToast('🌿 คำนวณจากดัชนีใบสีเขียวเรียบร้อย ปรับ −/+ ได้ทันทีครับ');
+        showToast('✓ บันทึกภาพ ' + getPointSlotLabel(state.activePointSlot) + ' แล้ว (' + ptsCount + '/3 จุด)');
       }
     }
 
@@ -3304,6 +3615,8 @@
       const btn = document.getElementById('btnRunGemini');
       const banner = document.getElementById('aiAnalysisBanner');
       const vegInfo = getVegCatalogItem(state.selectedVeg);
+      const slotForAi = state.activePointSlot;
+      const imgForAi = state.capturedImageBase64;
 
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span> <span>Gemini AI กำลังนับต้น...</span>';
@@ -3311,7 +3624,7 @@
 
       try {
         const res = await callServer('analyzeImageWithGemini', {
-          imageBase64: state.capturedImageBase64,
+          imageBase64: imgForAi,
           mode: state.mode,
           vegType: state.selectedVeg,
           widthM: state.widthM,
@@ -3345,6 +3658,10 @@
           renderSizeGradeCards();
           syncRefGramsControls();
           recomputePlantCountFromMode();
+          const prevImg = state.capturedImageBase64;
+          state.capturedImageBase64 = imgForAi;
+          recordCurrentSlotSnapshot(slotForAi);
+          if (state.activePointSlot !== slotForAi) state.capturedImageBase64 = prevImg;
           recalculateYield();
 
           document.getElementById('visionEngineTag').textContent = '✨ Gemini AI วิเคราะห์แล้ว';
@@ -3518,9 +3835,12 @@
       document.getElementById('resTrimLossKg').textContent = '-' + wLoss.toFixed(2) + ' กก.';
 
       const plotSel = document.getElementById('plotSelect');
-      const plotText = plotSel && plotSel.value !== '__CUSTOM__' && plotSel.selectedOptions[0]
+      let plotText = plotSel && plotSel.value !== '__CUSTOM__' && plotSel.selectedOptions[0]
         ? plotSel.selectedOptions[0].text.split(' (')[0]
         : (state.mode === 'CRATE' ? 'กระบะผัก' : 'แปลงปลูก');
+      if (state.mode === 'CRATE') {
+        plotText = plotText + ' #ใบที่ ' + state.crateBatchNumber;
+      }
       document.getElementById('resVegPlotTag').textContent = state.selectedVeg + ' • ' + plotText;
 
       // อัปเดตแถบตัวเลขเรียลไทม์บนหน้าจอกล้องให้ตรงกันเสมอ!
@@ -3533,7 +3853,7 @@
         hudKgEl.textContent = wNet.toFixed(2);
       }
 
-      return {
+      const calcResult = {
         N: N,
         wRef: wRef,
         wGross: Math.round(wGross * 100) / 100,
@@ -3541,18 +3861,81 @@
         wNet: Math.round(wNet * 100) / 100,
         plotName: plotText
       };
+      updateRoundQuotaDisplay(calcResult);
+      return calcResult;
     }
 
-    async function saveCurrentScan() {
+    function findExistingTodayScan(plotName, vegType, mode) {
+      const todayStr = (state.summary && state.summary.todayDate) || new Date().toISOString().slice(0, 10);
+      return (state.scans || []).find(function(s) {
+        return s.date === todayStr && s.mode === mode && s.plotName === plotName && s.vegType === vegType;
+      }) || null;
+    }
+
+    function updateRoundQuotaDisplay(calc) {
+      const existing = findExistingTodayScan(calc.plotName, state.selectedVeg, state.mode);
+      const step1Badge = document.getElementById('step1RoundBadge');
+      const step3Banner = document.getElementById('roundQuotaBanner');
+      const saveBtn = document.getElementById('btnSaveScan');
+      const saveTxt = document.getElementById('btnSaveScanText');
+      const replaceBtn = document.getElementById('btnReplaceRound2');
+      if (!step3Banner || !saveBtn) return;
+
+      const ptsCount = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
+      const ptsTag = ptsCount > 0 ? (' (เฉลี่ยจาก ' + ptsCount + ' จุด)') : '';
+
+      if (!existing) {
+        const msg1 = '🟢 <strong>รอบที่ 1 / สูงสุด 2 รอบ:</strong> สแกนแค่รอบเดียวจบได้เลย (หรือสแกนทวนซ้ำเป็นรอบที่ 2 เพื่อหาค่าเฉลี่ยรวมก็ได้)';
+        if (step1Badge) { step1Badge.className = 'round-quota-strip'; step1Badge.innerHTML = msg1; }
+        step3Banner.className = 'round-quota-strip';
+        step3Banner.innerHTML = '🟢 <strong>การบันทึกรอบที่ 1 / 2' + ptsTag + ':</strong> ยอดรอบนี้ = <strong>' + calc.wNet.toFixed(2) + ' กก.</strong> (ทำแค่รอบเดียวจบได้เลย)';
+        saveBtn.disabled = false;
+        if (saveTxt) saveTxt.textContent = 'บันทึกยอดผัก (รอบที่ 1) ลงระบบ';
+        if (replaceBtn) replaceBtn.style.display = 'none';
+      } else if ((existing.roundCount || 1) === 1) {
+        const r1Kg = existing.netWeightKg;
+        const avg2Kg = Math.round(((r1Kg + calc.wNet) / 2) * 100) / 100;
+        const msg2 = '🟡 <strong>รอบที่ 2 / สูงสุด 2 รอบ:</strong> รอบที่ 1 บันทึกไว้ <strong>' + r1Kg.toFixed(2) + ' กก.</strong> • สแกนรอบที่ 2 นี้เพื่อนำมาคิดค่าเฉลี่ยรวม!';
+        if (step1Badge) { step1Badge.className = 'round-quota-strip round2'; step1Badge.innerHTML = msg2; }
+        step3Banner.className = 'round-quota-strip round2 num';
+        step3Banner.innerHTML = '📊 <strong>พรีวิวค่าเฉลี่ยรวม 2 รอบ' + ptsTag + ':</strong><br/>รอบที่ 1 (<strong>' + r1Kg.toFixed(2) + ' กก.</strong>) + รอบที่ 2 นี้ (<strong>' + calc.wNet.toFixed(2) + ' กก.</strong>) ➔ <strong>เฉลี่ยสุทธิ = ' + avg2Kg.toFixed(2) + ' กก.</strong>';
+        saveBtn.disabled = false;
+        if (saveTxt) saveTxt.textContent = 'บันทึกรอบที่ 2 (เฉลี่ย 2 รอบ = ' + avg2Kg.toFixed(2) + ' กก.)';
+        if (replaceBtn) replaceBtn.style.display = 'none';
+      } else {
+        const rDetail = (existing.roundsDetail && existing.roundsDetail.length >= 2)
+          ? (' (รอบ 1: ' + Number(existing.roundsDetail[0].netWeightKg).toFixed(2) + ' กก. + รอบ 2: ' + Number(existing.roundsDetail[1].netWeightKg).toFixed(2) + ' กก.)')
+          : '';
+        const msgLocked = '🔒 <strong>ครบโควตาสูงสุด 2/2 รอบของวันนี้แล้ว:</strong> ค่าเฉลี่ยสุทธิ = <strong>' + existing.netWeightKg.toFixed(2) + ' กก.</strong>' + rDetail;
+        if (step1Badge) { step1Badge.className = 'round-quota-strip locked'; step1Badge.innerHTML = msgLocked; }
+        step3Banner.className = 'round-quota-strip locked num';
+        step3Banner.innerHTML = msgLocked + (state.mode === 'CRATE' ? '<br/>💡 <em>หากต้องการสแกนกระบะถัดไป กดปุ่ม <strong>"➕ ขึ้นใบถัดไป"</strong> ในขั้นที่ 1 ได้เลยครับ</em>' : '');
+        saveBtn.disabled = true;
+        if (saveTxt) saveTxt.textContent = '🔒 สแกนครบโควตา 2/2 รอบแล้ว (' + existing.netWeightKg.toFixed(2) + ' กก.)';
+        if (replaceBtn) replaceBtn.style.display = 'block';
+      }
+    }
+
+    async function saveCurrentScan(replaceRound2) {
       const calc = recalculateYield();
       if (calc.N <= 0) {
         showToast('กรุณาระบุจำนวนต้นให้มากกว่า 0 ก่อนบันทึกครับ', 'error');
         return;
       }
 
-      const btn = document.getElementById('btnSaveScan');
+      const capturedList = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+      const pointPhotos = capturedList.map(function(p) {
+        return {
+          slot: p.slot,
+          label: p.label,
+          imageBase64: p.imageBase64 || ''
+        };
+      });
+
+      const btn = replaceRound2 ? document.getElementById('btnReplaceRound2') : document.getElementById('btnSaveScan');
+      const oldHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> <span>กำลังบันทึกลง Google Sheets & Drive...</span>';
+      btn.innerHTML = '<span class="spinner"></span> <span>กำลังบันทึกและคำนวณค่าเฉลี่ย...</span>';
 
       try {
         const res = await callServer('saveScanRecord', {
@@ -3571,6 +3954,9 @@
           greenCoveragePct: state.greenCoveragePct,
           visionMethod: state.visionMethod,
           imageBase64: state.capturedImageBase64,
+          pointPhotos: pointPhotos,
+          pointsCount: Math.max(1, capturedList.length),
+          replaceRound2: Boolean(replaceRound2),
           note: document.getElementById('inputScanNote').value.trim()
         });
 
@@ -3578,16 +3964,24 @@
           state.scans = res.scans || state.scans;
           state.summary = res.summary || state.summary;
           document.getElementById('inputScanNote').value = '';
+          resetCapturedPoints();
           renderDashboardAndHistory();
-          showToast('✓ บันทึก ' + state.selectedVeg + ' สุทธิ ' + calc.wNet.toFixed(2) + ' กก. สำเร็จ!');
+          recalculateYield();
+
+          if (res.roundCount === 2) {
+            showToast('✓ บันทึกรอบที่ 2 สำเร็จ! ค่าเฉลี่ยรวม 2 รอบ = ' + Number(res.averagedNetKg).toFixed(2) + ' กก.');
+          } else {
+            showToast('✓ บันทึกรอบที่ 1 (' + calc.wNet.toFixed(2) + ' กก.) สำเร็จ! (สแกนซ้ำได้อีก 1 รอบหากต้องการเฉลี่ย)');
+          }
         } else {
-          showToast('⚠️ บันทึกไม่สำเร็จ: ' + ((res && res.message) || 'โปรดลองอีกครั้ง'), 'error');
+          showToast('⚠️ ' + ((res && res.message) || 'บันทึกไม่สำเร็จ'), 'gold');
         }
       } catch (err) {
         showToast('⚠️ เกิดข้อผิดพลาดขณะบันทึก: ' + (err.message || err), 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>💾</span> <span>บันทึกยอดผักนี้ลงระบบ</span>';
+        btn.innerHTML = oldHtml;
+        recalculateYield();
       }
     }
 
@@ -4032,7 +4426,10 @@
           : '';
 
         const modeBadge = s.mode === 'CRATE' ? '🧺 ในกระบะ' : '🌱 ในแปลง';
-        const visionLabel = s.visionMethod === 'GEMINI_AI' ? '✨ Gemini AI' : '🌿 Canvas';
+        const roundTag = (s.roundCount && s.roundCount >= 2)
+          ? '📊 เฉลี่ย 2/2 รอบ'
+          : '🟢 รอบ 1/2';
+        const visionLabel = (String(s.visionMethod || '').indexOf('GEMINI') >= 0 ? '✨ AI • ' : '🌿 ') + roundTag;
 
         const actualSection = s.actualHarvestKg
           ? '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--kb-border);">' +
@@ -4563,6 +4960,10 @@
       toggleQuickGuide: toggleQuickGuide,
       toggleDrawer: toggleDrawer,
       setScanMode: setScanMode,
+      changeCrateNumber: changeCrateNumber,
+      selectPointSlot: selectPointSlot,
+      clearPointSlot: clearPointSlot,
+      shootNextEmptyPoint: shootNextEmptyPoint,
       selectVeg: selectVeg,
       openCalibrateForCurrentVeg: openCalibrateForCurrentVeg,
       onPlotSelectChange: onPlotSelectChange,
