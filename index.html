@@ -1370,10 +1370,10 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="btnAiBadge" class="ai-status-pill" onclick="App.switchTab('settings')" title="สถานะระบบวิเคราะห์ภาพ">
-          <span id="aiBadgeIcon">🌿</span>
-          <span id="aiBadgeText">โหมดใบเขียว</span>
-        </button>
+        <a href="manual.html" target="_blank" rel="noopener" class="ai-status-pill" style="text-decoration:none;" title="เปิดดูคู่มือการใช้งาน">
+          <span>📘</span>
+          <span>คู่มือ</span>
+        </a>
         <button type="button" id="btnSunlightMode" class="icon-toggle-btn" title="กดเพื่อเพิ่มความชัดกลางแดดจ้า" aria-label="โหมดสู้แดด" onclick="App.toggleSunlightMode()">
           ☀️
         </button>
@@ -1632,7 +1632,7 @@
           <input type="file" id="galleryFileInput" accept="image/*" hidden onchange="App.onPhotoFileSelected(event)" />
         </div>
 
-        <!-- แถบเครื่องมือเสริมหลังล็อกภาพ -->
+        <!-- แถบเครื่องมือเสริมหลังล็อกภาพ (เรียบง่าย ไม่มีปุ่ม AI แยกให้สับสน) -->
         <div id="visionActionStrip" class="vision-strip">
           <button type="button" id="btnNextPointCam" class="btn btn-primary btn-sm" onclick="App.shootNextEmptyPoint()">
             ➕ ส่องจุดถัดไปต่อ
@@ -1641,10 +1641,7 @@
             🎥 ถ่ายแก้จุดนี้
           </button>
           <button type="button" id="btnToggleMask" class="btn btn-soft btn-sm" onclick="App.toggleGreenMask()">
-            👁️ ดูพื้นที่ใบเขียว
-          </button>
-          <button type="button" id="btnRunGemini" class="btn btn-gold btn-sm" onclick="App.runGeminiVisionAnalysis()">
-            ✨ ให้ Gemini AI ช่วยนับจุดนี้
+            👁️ ดูพื้นที่ใบผักที่จับได้
           </button>
         </div>
 
@@ -2154,37 +2151,15 @@
         </button>
       </div>
 
-      <!-- ขั้นที่ 3: Gemini AI & ข้อมูลสวน (สำหรับผู้ดูแลระบบ) -->
+      <!-- ขั้นที่ 3: ข้อมูลสวน โลโก้ & สำรองข้อมูล (ตัดเมนู API Key ออกทั้งหมดเพื่อไม่ให้คนหน้างานสับสน) -->
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge">✨ ขั้นที่ 3 (ตัวเลือกเสริม) • ระบบ AI & ข้อมูลสวน</span>
-            <span id="settingsAiStatusBadge" class="card-badge">โหมดใบเขียวฟรี</span>
+            <span class="step-num-badge">🏢 ขั้นที่ 3 • ข้อมูลสวน & สำรองข้อมูล</span>
           </div>
-          <h2 class="card-title">เชื่อมต่อ Gemini AI ช่วยนับต้น & สำรองข้อมูล</h2>
-          <p class="step-desc">ไม่ใส่คีย์ก็สแกนด้วยโหมดใบเขียวฟรี 100% ได้ทันที (ใส่เฉพาะเมื่อต้องการให้ AI ช่วยนับหัวผักละเอียดขึ้น)</p>
+          <h2 class="card-title">ตั้งชื่อสวน โลโก้ และสำรองฐานข้อมูล</h2>
+          <p class="step-desc">ข้อมูลชื่อสวนและโลโก้จะไปแสดงบนหัวเว็บแอปและในใบรายงาน PDF อัตโนมัติ</p>
         </div>
-
-        <div id="currentMaskedKeyBox" style="display:none;background:var(--kb-sage-soft);padding:8px 12px;border-radius:11px;font-size:13px;margin-bottom:10px;" class="num">
-          🔑 เชื่อมต่อคีย์แล้ว: <strong id="maskedKeyText"></strong>
-        </div>
-
-        <label class="field-label" for="inputGeminiKey">รหัส Gemini API Key (ขอฟรีจาก Google AI Studio)</label>
-        <div style="display:flex;gap:7px;margin-bottom:10px;">
-          <input type="password" id="inputGeminiKey" class="kb-input" placeholder="วางรหัส AIzaSy... ที่นี่" autocomplete="off" />
-          <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleKeyVisibility()" style="min-width:52px;">👁️</button>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <button type="button" id="btnSaveGeminiKey" class="btn btn-deep btn-sm" onclick="App.saveGeminiKey()">
-            🔒 บันทึก API Key
-          </button>
-          <button type="button" id="btnTestGemini" class="btn btn-primary btn-sm" onclick="App.testGeminiApi()">
-            🔌 ทดสอบการเชื่อมต่อ AI
-          </button>
-        </div>
-
-        <div class="divider"></div>
 
         <div style="margin-bottom:9px;">
           <label class="field-label" for="inputFarmName">ชื่อสวน / บริษัท (แสดงบนหัวแอปและใบรายงาน PDF)</label>
@@ -2243,7 +2218,7 @@
       <button type="button" class="nav-tab-btn" data-tab="settings" onclick="App.switchTab('settings')">
         <span class="t-icon">⚙️</span>
         <span class="t-lbl">④ ตั้งค่าแปลง</span>
-        <span class="t-sub">ขนาดแปลง & AI</span>
+        <span class="t-sub">ขนาดแปลง & ผัก</span>
       </button>
     </div>
   </nav>
@@ -2583,20 +2558,7 @@
         fallbackEl.style.display = 'block';
       }
 
-      document.getElementById('headerFarmName').textContent = s.farmName || 'สวนเกื้อบุญ • Smart Farm';
-
-      const badgeBtn = document.getElementById('btnAiBadge');
-      const badgeIcon = document.getElementById('aiBadgeIcon');
-      const badgeText = document.getElementById('aiBadgeText');
-      if (s.hasGeminiKey) {
-        badgeBtn.classList.add('ai-ready');
-        badgeIcon.textContent = '✨';
-        badgeText.textContent = 'Gemini AI พร้อม';
-      } else {
-        badgeBtn.classList.remove('ai-ready');
-        badgeIcon.textContent = '🌿';
-        badgeText.textContent = 'โหมดใบเขียว';
-      }
+      document.getElementById('headerFarmName').textContent = s.farmName || 'สวนเกื้อบุญ • ใช้ง่ายใน 3 ขั้นตอน';
 
       const sheetLink = document.getElementById('linkOpenSheets');
       if (s.spreadsheetUrl) {
@@ -2865,9 +2827,10 @@
       }
     }
 
-    function recordCurrentSlotSnapshot(slotOverride) {
+    function recordCurrentSlotSnapshot(slotOverride, extraDiag) {
       const targetSlot = slotOverride || state.activePointSlot;
       const calc = recalculateYield();
+      const diag = extraDiag || {};
       state.capturedPoints[targetSlot] = {
         slot: targetSlot,
         label: getPointSlotLabel(targetSlot),
@@ -2876,6 +2839,9 @@
         refGramsPerPlant: state.refGramsPerPlant,
         selectedGrade: state.selectedGrade,
         greenCoveragePct: state.greenCoveragePct,
+        emptySpots: diag.emptySpots || 0,
+        yellowLeafPct: diag.yellowLeafPct || 0,
+        suggestedFtPct: diag.suggestedFtPct || state.ftErrorPct,
         netWeightKg: calc.wNet,
         visionMethod: state.visionMethod,
         imageBase64: state.capturedImageBase64
@@ -2892,18 +2858,50 @@
       const avgTotalN = Math.round(pts.reduce(function(a, b) { return a + b.totalPlantsN; }, 0) / pts.length);
       const avgRefG = Math.round((pts.reduce(function(a, b) { return a + b.refGramsPerPlant; }, 0) / pts.length) * 10) / 10;
       const avgGreen = Math.round((pts.reduce(function(a, b) { return a + b.greenCoveragePct; }, 0) / pts.length) * 10) / 10;
+      const avgYellow = Math.round((pts.reduce(function(a, p) { return a + (p.yellowLeafPct || 0); }, 0) / pts.length) * 10) / 10;
+      const sumEmpty = pts.reduce(function(a, p) { return a + (p.emptySpots || 0); }, 0);
       const hasAi = pts.some(function(p) { return p.visionMethod === 'GEMINI_AI'; });
 
       state.detectedInFrame = avgFrame;
       state.totalPlantsN = avgTotalN;
       state.refGramsPerPlant = avgRefG;
       state.greenCoveragePct = avgGreen;
-      state.visionMethod = hasAi ? 'GEMINI_AI' : 'CANVAS';
+      state.visionMethod = hasAi ? 'GEMINI_AI' : 'SMART_3PT';
+
+      // ปรับแนะนำ % หักใบล่างอัตโนมัติตามความสด/ใบเหลืองที่กล้อง 3 จุดตรวจพบ
+      const vegInfo = getVegCatalogItem(state.selectedVeg);
+      const baseFt = vegInfo ? (parseFloat(vegInfo.defaultFtErrorPct) || 14) : 14;
+      if (avgYellow >= 14) {
+        state.ftErrorPct = Math.min(28, Math.round((baseFt + 4) * 2) / 2);
+        state.leavesRemovedNote = 'ตรวจพบใบล่างเหลืองบางส่วน (' + state.ftErrorPct + '%)';
+        document.getElementById('sliderFtErrorPct').value = state.ftErrorPct;
+        highlightFtChip(-1, false);
+      } else if (avgYellow <= 3.5 && avgGreen >= 35) {
+        state.ftErrorPct = baseFt;
+        state.leavesRemovedNote = 'ใบสดสมบูรณ์ (' + baseFt + '%)';
+        document.getElementById('sliderFtErrorPct').value = state.ftErrorPct;
+        highlightFtChip(baseFt, true);
+      }
 
       document.getElementById('displayFrameCount').textContent = state.detectedInFrame;
       document.getElementById('inputTotalPlantsN').value = state.totalPlantsN;
       syncRefGramsControls();
       recalculateYield();
+
+      // แสดงสรุปผลการวิเคราะห์อัตโนมัติรวมในโหมดกล้อง 3 จุดทันที!
+      const banner = document.getElementById('aiAnalysisBanner');
+      if (banner) {
+        const leafHealthText = avgYellow >= 14
+          ? ('พบขอบใบล่างเหลือง ~' + avgYellow + '% (ปรับหักใบล่างเป็น ' + state.ftErrorPct + '% ให้อัตโนมัติ)')
+          : 'ใบผักสดสวยสมบูรณ์ (ใช้ค่าหักใบล่างมาตรฐาน ' + state.ftErrorPct + '%)';
+        const emptyText = (state.mode === 'PLOT' && sumEmpty > 0)
+          ? (' • พบจุดแหว่ง/หลุมว่าง ~' + Math.round(sumEmpty / pts.length) + ' จุด')
+          : '';
+        banner.classList.add('visible');
+        banner.innerHTML = '<strong>📸 ผลส่องวิเคราะห์อัตโนมัติ (' + pts.length + '/3 จุด):</strong> ' +
+          'ความแน่นใบผักเฉลี่ย <strong>' + avgGreen.toFixed(1) + '%</strong> • นับได้เฉลี่ย <strong>' + avgTotalN.toLocaleString() + ' ต้น</strong>' +
+          emptyText + '<br/><span style="color:var(--kb-ink-secondary);">🍃 สภาพใบล่าง: ' + leafHealthText + '</span>';
+      }
     }
 
     function selectVeg(vegName) {
@@ -3383,22 +3381,20 @@
 
       updateGreenHudDisplay(stats.greenCoveragePct);
       matchCanvasMetricsToVeg(stats.greenCoveragePct, stats.estimatedPlantCount);
-      recordCurrentSlotSnapshot();
+      recordCurrentSlotSnapshot(state.activePointSlot, {
+        emptySpots: stats.emptyZonesCount,
+        yellowLeafPct: stats.yellowLeafPct
+      });
 
       const ptsCount = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
       document.getElementById('visionActionStrip').classList.add('visible');
-      document.getElementById('visionEngineTag').textContent = '✓ เก็บแล้ว ' + ptsCount + '/3 จุด';
+      document.getElementById('visionEngineTag').textContent = '✓ วิเคราะห์แล้ว ' + ptsCount + '/3 จุด';
 
-      const banner = document.getElementById('aiAnalysisBanner');
-      banner.classList.add('visible');
-      banner.innerHTML = '<strong>🌿 จุด ' + getPointSlotLabel(state.activePointSlot) + ':</strong> ใบสีเขียว <strong>' +
-        stats.greenCoveragePct.toFixed(1) + '%</strong> • เก็บภาพแล้ว <strong>' + ptsCount + '/3 จุด</strong> (ระบบเฉลี่ยน้ำหนักรวมด้านล่างให้ทันที)';
-
-      // หากตั้งค่า Gemini API Key ไว้แล้ว ให้เรียก Gemini Flash Vision อัตโนมัติเพื่อความแม่นยำสูงสุด
+      // หากผู้ดูแลเคยตั้งคีย์ไว้หลังบ้าน ระบบจะช่วยตรวจทานเงียบๆ อัตโนมัติโดยคนหน้างานไม่ต้องกดอะไรเลย
       if (state.settings.hasGeminiKey) {
         runGeminiVisionAnalysis(true);
       } else {
-        showToast('✓ บันทึกภาพ ' + getPointSlotLabel(state.activePointSlot) + ' แล้ว (' + ptsCount + '/3 จุด)');
+        showToast('✓ วิเคราะห์จุด ' + getPointSlotLabel(state.activePointSlot) + ' สำเร็จ (' + ptsCount + '/3 จุด)');
       }
     }
 
@@ -3426,6 +3422,7 @@
 
       let roiPixels = 0;
       let leafPixels = 0;
+      let yellowPixels = 0;
 
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
@@ -3445,6 +3442,7 @@
           const sat = maxC - minC;
 
           let isLeaf = false;
+          let isYellowLeaf = false;
           let strength = 0;
 
           if (lum > 24 && lum < 246 && sat > 14) {
@@ -3452,15 +3450,19 @@
               isLeaf = true;
               strength = exg;
             } else if (isRedLettuce && (g + r * 0.68 - b * 1.38) > 26 && r > b * 1.25 && b < 135 && sat > 22) {
-              // รองรับทรงพุ่มสีแดงอมน้ำตาลทองของเรดโอ๊ค
               isLeaf = true;
               strength = (g + r * 0.68 - b * 1.38);
+            } else if (!isRedLettuce && r > 95 && g > 85 && b < 90 && r >= g * 0.92 && r <= g * 1.32 && (r + g - 2 * b) > 75 && sat > 28) {
+              // ตรวจจับใบล่างเหลือง/ใบแก่เพื่อช่วยประเมิน FT Error อัตโนมัติในโหมด 3 จุด
+              isYellowLeaf = true;
             }
           }
 
           if (isLeaf && inRoi) {
             leafPixels++;
             exgGrid[idx] = strength;
+          } else if (isYellowLeaf && inRoi) {
+            yellowPixels++;
           }
 
           if (maskImg) {
@@ -3535,9 +3537,39 @@
         : areaExpectation;
 
       if (greenCoveragePct < 3) estimatedCount = 0;
+
+      // ตรวจนับจุดแหว่ง/หลุมว่างในกรอบส่อง (แบ่งตาราง 4x4 โซน)
+      let emptyZonesCount = 0;
+      if (greenCoveragePct >= 12) {
+        const zCols = 4;
+        const zRows = 4;
+        const zW = Math.floor((xMax - xMin) / zCols);
+        const zH = Math.floor((yMax - yMin) / zRows);
+        for (let zr = 0; zr < zRows; zr++) {
+          for (let zc = 0; zc < zCols; zc++) {
+            let zLeaf = 0;
+            let zTotal = 0;
+            for (let yy = yMin + zr * zH; yy < yMin + (zr + 1) * zH; yy += 2) {
+              for (let xx = xMin + zc * zW; xx < xMin + (zc + 1) * zW; xx += 2) {
+                zTotal++;
+                if (exgGrid[yy * width + xx] > 0) zLeaf++;
+              }
+            }
+            if (zTotal > 0 && (zLeaf / zTotal) < 0.08) {
+              emptyZonesCount++;
+            }
+          }
+        }
+      }
+
+      const totalFoliage = leafPixels + yellowPixels;
+      const yellowLeafPct = totalFoliage > 40 ? Math.round((yellowPixels / totalFoliage) * 1000) / 10 : 0;
+
       return {
         greenCoveragePct: greenCoveragePct,
-        estimatedPlantCount: Math.max(0, estimatedCount)
+        estimatedPlantCount: Math.max(0, estimatedCount),
+        emptyZonesCount: emptyZonesCount,
+        yellowLeafPct: yellowLeafPct
       };
     }
 
@@ -3579,8 +3611,8 @@
       const mask = document.getElementById('greenMaskCanvas');
       mask.classList.toggle('visible', state.showGreenMask);
       document.getElementById('btnToggleMask').textContent = state.showGreenMask
-        ? '🙈 ซ่อนพื้นที่ใบเขียว'
-        : '👁️ ดูพื้นที่ใบเขียวที่จับได้';
+        ? '🙈 ซ่อนพื้นที่ใบผัก'
+        : '👁️ ดูพื้นที่ใบผักที่จับได้';
     }
 
     function clearCapturedPhoto() {
@@ -3612,15 +3644,11 @@
         return;
       }
 
-      const btn = document.getElementById('btnRunGemini');
-      const banner = document.getElementById('aiAnalysisBanner');
       const vegInfo = getVegCatalogItem(state.selectedVeg);
       const slotForAi = state.activePointSlot;
       const imgForAi = state.capturedImageBase64;
 
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> <span>Gemini AI กำลังนับต้น...</span>';
-      document.getElementById('visionEngineTag').textContent = '✨ AI กำลังวิเคราะห์...';
+      document.getElementById('visionEngineTag').textContent = '🔍 กำลังวิเคราะห์ละเอียด...';
 
       try {
         const res = await callServer('analyzeImageWithGemini', {
@@ -3664,27 +3692,11 @@
           if (state.activePointSlot !== slotForAi) state.capturedImageBase64 = prevImg;
           recalculateYield();
 
-          document.getElementById('visionEngineTag').textContent = '✨ Gemini AI วิเคราะห์แล้ว';
-          banner.classList.add('visible');
-          banner.innerHTML = '<strong>✨ Gemini Flash AI:</strong> พบผักสมบูรณ์ <strong>' + r.detected_plant_count +
-            ' ต้น</strong>' + (r.empty_or_damaged_count > 0 ? ' (หลุมว่าง/ต้นเล็ก ' + r.empty_or_damaged_count + ' จุด)' : '') +
-            ' • เทียบเกรด <strong>' + escapeHtml(r.matched_size_grade) + ' (' + r.estimated_gross_grams_per_plant + ' กรัม/ต้น)</strong>' +
-            ' • แนะนำ FT Error <strong>' + r.suggested_ft_error_pct + '%</strong>' +
-            '<div style="margin-top:4px;color:var(--kb-ink-secondary);">💬 ' + escapeHtml(r.analysis_note_th) + '</div>';
-
-          showToast('✨ Gemini AI นับต้นและเทียบขนาดต้นแบบสำเร็จ!');
-        } else {
-          document.getElementById('visionEngineTag').textContent = '🌿 โหมดใบเขียว';
-          if (!isAuto) {
-            showToast((res && res.message) || 'ไม่สามารถเรียก Gemini AI ได้', 'gold');
-          }
+          const ptsNow = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
+          document.getElementById('visionEngineTag').textContent = '✓ วิเคราะห์แล้ว ' + ptsNow + '/3 จุด';
         }
       } catch (err) {
-        document.getElementById('visionEngineTag').textContent = '🌿 โหมดใบเขียว';
-        showToast('⚠️ AI ขัดข้องชั่วคราว ระบบคงค่าจากการวัดใบสีเขียวให้ใช้งานต่อได้ทันที', 'gold');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '✨ ให้ Gemini AI ช่วยนับซ้ำ';
+        // คงผลลัพธ์จากการวิเคราะห์ 3 จุดบนมือถือไว้โดยไม่รบกวนคนหน้างาน
       }
     }
 
@@ -4621,22 +4633,11 @@
       document.getElementById('photoModalImg').src = '';
     }
 
-    /* ==================== Tab 4: Settings, Plots, VegCatalog & AI Key ==================== */
+    /* ==================== Tab 4: Settings, Plots & VegCatalog ==================== */
     function renderSettingsTab() {
       const s = state.settings;
       document.getElementById('inputFarmName').value = s.farmName || '';
       document.getElementById('inputLogoUrl').value = s.logoUrl || '';
-
-      const aiBadge = document.getElementById('settingsAiStatusBadge');
-      const keyBox = document.getElementById('currentMaskedKeyBox');
-      if (s.hasGeminiKey) {
-        aiBadge.textContent = '✨ เชื่อมต่อ AI พร้อมใช้';
-        keyBox.style.display = 'block';
-        document.getElementById('maskedKeyText').textContent = s.maskedGeminiKey;
-      } else {
-        aiBadge.textContent = '🌿 โหมดใบเขียวฟรี 100%';
-        keyBox.style.display = 'none';
-      }
 
       // รายการแปลงและกระบะ
       const plotBox = document.getElementById('settingsPlotList');
@@ -4670,57 +4671,12 @@
         return '<div class="num" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--kb-border);">' +
           '<div style="font-weight:700;color:var(--kb-deep);">' + (v.icon || '🥬') + ' ' + escapeHtml(v.name) + '</div>' +
           '<div style="display:flex;align-items:center;gap:6px;">' +
-            '<span style="font-size:12.5px;color:var(--kb-muted);">FT Error:</span>' +
+            '<span style="font-size:12.5px;color:var(--kb-muted);">หักใบล่าง:</span>' +
             '<input type="number" class="kb-input num" style="width:78px;min-height:36px;padding:4px 8px;text-align:center;font-size:14px;" step="0.5" min="0" max="50" value="' + v.defaultFtErrorPct + '" onchange="App.onVegFtSettingChange(' + idx + ', this.value)" />' +
             '<span style="font-size:13px;">%</span>' +
           '</div>' +
           '</div>';
       }).join('');
-    }
-
-    function toggleKeyVisibility() {
-      const inp = document.getElementById('inputGeminiKey');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    }
-
-    async function saveGeminiKey() {
-      const key = document.getElementById('inputGeminiKey').value.trim();
-      const btn = document.getElementById('btnSaveGeminiKey');
-      btn.disabled = true;
-      try {
-        const res = await callServer('saveGeminiApiKey', key);
-        if (res && res.ok) {
-          state.settings = Object.assign({}, state.settings, res.settings);
-          document.getElementById('inputGeminiKey').value = '';
-          applyBrandingAndHeader();
-          renderSettingsTab();
-          showToast(key ? '🔒 บันทึก Gemini API Key ลง Server อย่างปลอดภัยแล้ว' : 'ล้างค่า API Key เรียบร้อย (ใช้โหมดใบเขียวฟรี)');
-        }
-      } catch (err) {
-        showToast('⚠️ บันทึก API Key ไม่สำเร็จ: ' + (err.message || err), 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function testGeminiApi() {
-      const typedKey = document.getElementById('inputGeminiKey').value.trim();
-      const btn = document.getElementById('btnTestGemini');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> <span>กำลังทดสอบ...</span>';
-      try {
-        const res = await callServer('testGeminiConnection', typedKey);
-        if (res && res.ok) {
-          showToast('✓ ' + res.message);
-        } else {
-          showToast('⚠️ ' + ((res && res.message) || 'เชื่อมต่อไม่สำเร็จ'), 'error');
-        }
-      } catch (err) {
-        showToast('⚠️ ทดสอบไม่สำเร็จ: ' + (err.message || err), 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '🔌 ทดสอบการเชื่อมต่อ AI';
-      }
     }
 
     function editPlot(plotId) {
@@ -5017,9 +4973,6 @@
       openPhotoModal: openPhotoModal,
       closePhotoModal: closePhotoModal,
       refreshData: refreshData,
-      toggleKeyVisibility: toggleKeyVisibility,
-      saveGeminiKey: saveGeminiKey,
-      testGeminiApi: testGeminiApi,
       editPlot: editPlot,
       resetPlotForm: resetPlotForm,
       savePlotForm: savePlotForm,
