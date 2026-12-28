@@ -43,7 +43,7 @@
     --kb-radius-btn: 14px;
     --kb-radius-pill: 999px;
     --kb-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --kb-tabbar-h: 72px;
+    --kb-tabbar-h: 76px;
   }
 
   /* โหมดสู้แสงแดดจัดหน้าแปลง */
@@ -241,18 +241,85 @@
 
   .guide-mini-box {
     background: #FFFFFF;
-    border: 1px solid rgba(45, 106, 79, 0.22);
+    border: 1.5px solid rgba(45, 106, 79, 0.28);
     border-radius: 12px;
-    padding: 7px 8px;
-    font-size: 12px;
-    line-height: 1.35;
+    padding: 8px 9px;
+    font-size: 12.5px;
+    line-height: 1.38;
   }
 
   .guide-mini-box strong {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: var(--kb-deep);
-    font-size: 12.5px;
-    margin-bottom: 2px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+
+  /* ตัวเลขลำดับขั้นตอนวงกลมใหญ่ คมชัดสูง สู้แดดกลางแจ้ง */
+  .step-circle-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #FFD166;
+    color: #10281E;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .step-circle-num.sm {
+    min-width: 28px;
+    height: 28px;
+    font-size: 17px;
+    padding: 0 5px;
+    border-width: 1.5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  }
+
+  .btn-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #FFD166;
+    color: #10281E;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    border: 1.5px solid rgba(16, 40, 30, 0.25);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .inline-num-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--kb-deep);
+    color: #FFD166;
+    font-size: 14.5px;
+    font-weight: 900;
+    line-height: 1;
+    margin-right: 5px;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ==================== Step Cards (ขั้นที่ 1, ขั้นที่ 2, ขั้นที่ 3) ==================== */
@@ -275,20 +342,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .step-num-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
     background: var(--kb-deep);
-    color: #FFE7C2;
-    font-size: 12.5px;
+    color: #FFFFFF;
+    font-size: 15.5px;
     font-weight: 800;
-    padding: 3px 11px;
+    padding: 5px 14px 5px 6px;
     border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(27, 67, 50, 0.16);
   }
 
   .step-num-badge.start {
@@ -696,9 +765,36 @@
   }
 
   .point-slot-card .p-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--kb-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .pt-num-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--kb-deep);
+    color: #FFD166;
+    font-size: 15.5px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .point-slot-card.active .pt-num-circle,
+  .point-slot-card.done .pt-num-circle {
+    background: #FFD166;
+    color: #10281E;
+    border: 1.5px solid var(--kb-deep);
   }
 
   .point-slot-card .p-status {
@@ -1232,20 +1328,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .rm-step-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 9px;
     background: var(--kb-deep);
-    color: #FFE7C2;
-    font-size: 12.5px;
+    color: #FFFFFF;
+    font-size: 16.5px;
     font-weight: 800;
-    padding: 3px 11px;
+    padding: 5px 15px 5px 6px;
     border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.20);
   }
 
   .rm-when-tag {
@@ -1370,14 +1468,40 @@
     min-width: 0;
   }
 
+  .nav-tab-btn .t-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .nav-num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--kb-deep);
+    color: #FFD166;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
   .nav-tab-btn .t-icon { font-size: 18px; line-height: 1.05; }
-  .nav-tab-btn .t-lbl { font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.15; }
-  .nav-tab-btn .t-sub { font-size: 9px; opacity: 0.84; white-space: nowrap; line-height: 1.1; }
+  .nav-tab-btn .t-lbl { font-size: 11.5px; font-weight: 800; white-space: nowrap; line-height: 1.15; margin-top: 1px; }
+  .nav-tab-btn .t-sub { font-size: 9.5px; opacity: 0.86; white-space: nowrap; line-height: 1.1; }
 
   .nav-tab-btn.active {
     color: #FFFFFF;
     background: var(--kb-deep);
     box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+  }
+
+  .nav-tab-btn.active .nav-num-badge {
+    background: #FFD166;
+    color: #10281E;
   }
 
   .nav-tab-btn.active .t-sub {
@@ -1779,19 +1903,19 @@
           </div>
 
           <div style="margin-bottom:8px;">
-            <label class="field-label" for="inputRegUsername">1) ตั้งชื่อ User ของคุณเอง (สำหรับเข้าใช้ครั้งถัดไป)</label>
+            <label class="field-label" for="inputRegUsername"><span class="inline-num-pill">1</span>ตั้งชื่อ User ของคุณเอง (สำหรับเข้าใช้ครั้งถัดไป)</label>
             <input type="text" id="inputRegUsername" class="kb-input" placeholder="เช่น somchai หรือ ลุงมีฟาร์ม" />
           </div>
           <div style="margin-bottom:8px;">
-            <label class="field-label" for="inputRegFarmName">2) ชื่อสวน / ชื่อฟาร์ม (แสดงบนใบรายงาน PDF)</label>
+            <label class="field-label" for="inputRegFarmName"><span class="inline-num-pill">2</span>ชื่อสวน / ชื่อฟาร์ม (แสดงบนใบรายงาน PDF)</label>
             <input type="text" id="inputRegFarmName" class="kb-input" placeholder="เช่น สวนผักสลัดลุงมี" />
           </div>
           <div style="margin-bottom:8px;">
-            <label class="field-label" for="inputRegPhone">3) เบอร์โทรศัพท์</label>
+            <label class="field-label" for="inputRegPhone"><span class="inline-num-pill">3</span>เบอร์โทรศัพท์</label>
             <input type="tel" id="inputRegPhone" class="kb-input num" placeholder="เช่น 081-234-5678" />
           </div>
           <div style="margin-bottom:11px;">
-            <label class="field-label" for="inputRegAddress">4) ที่อยู่สวน (ตำบล / อำเภอ / จังหวัด)</label>
+            <label class="field-label" for="inputRegAddress"><span class="inline-num-pill">4</span>ที่อยู่สวน (ตำบล / อำเภอ / จังหวัด)</label>
             <input type="text" id="inputRegAddress" class="kb-input" placeholder="เช่น อ.เมือง จ.กาฬสินธุ์" onkeydown="if(event.key==='Enter')App.submitPublicRegistration()" />
           </div>
 
@@ -1854,21 +1978,25 @@
 
       <!-- กล่องต้อนรับ + ปุ่มทางด่วนสำหรับคนที่ตั้งค่าไว้แล้ว -->
       <div class="guide-intro-card" style="padding:15px;">
-        <div style="font-size:17px;font-weight:800;color:var(--kb-deep);margin-bottom:4px;">
+        <div style="font-size:17.5px;font-weight:800;color:var(--kb-deep);margin-bottom:6px;">
           🌿 เริ่มต้นใช้งาน: ทำอะไรก่อน–หลัง? (ดูจบใน 1 หน้า)
         </div>
-        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-bottom:12px;">
-          ระบบสแกนประเมินน้ำหนักผัก <strong>พัฒนาโดยน้ารามเกื้อบุญ</strong> — ทำตามลำดับ <strong>ขั้นที่ ① ➔ ขั้นที่ ② ➔ ขั้นที่ ③ ➔ ขั้นที่ ④</strong> หรือกดเข้าสแกนแล้วบันทึกเป็นไฟล์ <strong>PDF / สั่งปริ้น</strong> ได้ทันทีครับ
+        <div style="font-size:14px;color:var(--kb-ink-secondary);margin-bottom:12px;line-height:1.6;">
+          ระบบสแกนประเมินน้ำหนักผัก <strong>พัฒนาโดยน้ารามเกื้อบุญ</strong> — ทำตามลำดับ
+          <span class="inline-num-pill">1</span><strong>ตั้งแปลง</strong> ➔
+          <span class="inline-num-pill">2</span><strong>ชั่งต้นแบบ</strong> ➔
+          <span class="inline-num-pill">3</span><strong>สแกนผัก</strong> ➔
+          <span class="inline-num-pill">4</span><strong>เซฟ PDF / ปริ้น</strong> ได้เลยครับ
         </div>
         <button type="button" class="btn btn-primary btn-block" onclick="App.switchTab('scan')">
-          🚀 กดเข้า "③ สแกนผักหน้างาน & บันทึก PDF" ทันที
+          <span>🚀 กดเข้าขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างาน & บันทึก PDF ทันที</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ ①: ตั้งค่าขนาดแปลง -->
+      <!-- การ์ดขั้นที่ 1: ตั้งค่าขนาดแปลง -->
       <div class="roadmap-card">
         <div class="rm-badge-row">
-          <span class="rm-step-pill">⚙️ ขั้นที่ ① (จุดเริ่มต้นวันแรก)</span>
+          <span class="rm-step-pill"><span class="step-circle-num">1</span><span>⚙️ ขั้นที่ 1 (จุดเริ่มต้นวันแรก)</span></span>
           <span class="rm-when-tag">ทำเมื่อเริ่มใช้ / มีแปลงใหม่</span>
         </div>
         <h2 class="rm-title">ไปตั้งค่าขนาดโต๊ะแปลงปลูก & กระบะก่อน</h2>
@@ -1899,14 +2027,14 @@
           เข้าไปบันทึกว่าสวนของคุณมีแปลงชื่ออะไร กว้าง × ยาว กี่เมตร (มีขนาดแปลงและกระบะมาตรฐานเตรียมไว้ให้แล้ว สามารถข้ามไปสแกนเลยก็ได้)
         </p>
         <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('settings')">
-          👉 กดไป ขั้นที่ ① ตั้งค่าแปลง & บัตร QR ของฉัน
+          <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">1</span> <span>ตั้งค่าแปลง & บัตร QR ของฉัน</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ ②: ชั่งต้นแบบบนตาชั่ง -->
+      <!-- การ์ดขั้นที่ 2: ชั่งต้นแบบบนตาชั่ง -->
       <div class="roadmap-card">
         <div class="rm-badge-row">
-          <span class="rm-step-pill">⚖️ ขั้นที่ ② (เทียบน้ำหนักจริง)</span>
+          <span class="rm-step-pill"><span class="step-circle-num">2</span><span>⚖️ ขั้นที่ 2 (เทียบน้ำหนักจริง)</span></span>
           <span class="rm-when-tag gold">ทำเมื่อเริ่มตัดผักรุ่นใหม่</span>
         </div>
         <h2 class="rm-title">มาชั่งผักต้นแบบบนตาชั่งดิจิทัล 1 ต้น</h2>
@@ -1937,14 +2065,14 @@
           ชั่งผักจริงของสวน 1 ต้นทั้งก่อนและหลังเด็ดใบล่าง เพื่อให้แอปจำน้ำหนักต่อต้นและ % หักใบล่างที่แม่นยำตรงกับผักรุ่นปัจจุบัน (มีค่ามาตรฐาน 8 ชนิดให้แล้ว ข้ามไปสแกนก่อนได้)
         </p>
         <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('ref')">
-          👉 กดไป ขั้นที่ ② ชั่งต้นแบบ 1 ต้น
+          <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ชั่งต้นแบบ 1 ต้น</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ ③: ออกสแกนผักหน้างาน (ไฮไลต์งานประจำวัน) -->
+      <!-- การ์ดขั้นที่ 3: ออกสแกนผักหน้างาน (ไฮไลต์งานประจำวัน) -->
       <div class="roadmap-card highlight-daily">
         <div class="rm-badge-row">
-          <span class="rm-step-pill" style="background:var(--kb-leaf);">📸 ขั้นที่ ③ (ใช้งานประจำทุกวัน)</span>
+          <span class="rm-step-pill" style="background:var(--kb-leaf);"><span class="step-circle-num">3</span><span>📸 ขั้นที่ 3 (ใช้งานประจำทุกวัน)</span></span>
           <span class="rm-when-tag">ส่องหน้าแปลง / กระบะ</span>
         </div>
         <h2 class="rm-title">ออกสแกนผักหน้างาน & บันทึกเป็นไฟล์ PDF / สั่งปริ้น</h2>
@@ -1960,7 +2088,7 @@
             <div class="rm-vis-item">
               <span class="vi-emo">📸</span>
               <span class="vi-txt">ส่องกล้อง 1–3 จุด</span>
-              <span class="vi-sub">①หัว • ②กลาง • ③ท้าย</span>
+              <span class="vi-sub">จุด 1 หัว • 2 กลาง • 3 ท้าย</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
@@ -1975,14 +2103,14 @@
           เลือกชื่อแปลงและชนิดผัก ➔ เปิดกล้องส่องแค่ <strong>1 จุดจบก็ได้</strong> หรือส่องครบ <strong>3 จุด (หัว-กลาง-ท้าย)</strong> แล้วกดบันทึกเพื่อดาวน์โหลดไฟล์ <strong>PDF</strong> และ <strong>สั่งปริ้น</strong> เก็บไว้ได้ทันที
         </p>
         <button type="button" class="btn btn-deep btn-block" onclick="App.switchTab('scan')">
-          📸 เริ่ม ขั้นที่ ③ สแกนผักหน้างานเลย
+          <span>📸 เริ่มขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างานเลย</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ ④: กรอกยอดขายจริง & ออก PDF -->
+      <!-- การ์ดขั้นที่ 4: กรอกยอดขายจริง & ออก PDF -->
       <div class="roadmap-card">
         <div class="rm-badge-row">
-          <span class="rm-step-pill">📊 ขั้นที่ ④ (บันทึก PDF & ปริ้น)</span>
+          <span class="rm-step-pill"><span class="step-circle-num">4</span><span>📊 ขั้นที่ 4 (บันทึก PDF & ปริ้น)</span></span>
           <span class="rm-when-tag">สรุปผล & รายงาน PDF</span>
         </div>
         <h2 class="rm-title">ดาวน์โหลดไฟล์ PDF / สั่งปริ้น & เทียบน้ำหนักขายจริง</h2>
@@ -2013,7 +2141,7 @@
           ดูสรุปยอดผักพร้อมขาย กดบันทึกเป็นไฟล์ <strong>PDF</strong> เก็บไว้ในเครื่อง หรือกด <strong>สั่งปริ้น</strong> ออกกระดาษ A4 ได้ทันทีก่อนครบกำหนดลบข้อมูลอัตโนมัติ
         </p>
         <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('history')">
-          👉 กดไป ขั้นที่ ④ บันทึกไฟล์ PDF & สั่งปริ้น
+          <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">4</span> <span>บันทึกไฟล์ PDF & สั่งปริ้น</span>
         </button>
       </div>
 
@@ -2062,15 +2190,15 @@
         <div id="quickGuideBody">
           <div class="guide-steps-mini">
             <div class="guide-mini-box">
-              <strong>ขั้นที่ 1 • เลือกผัก</strong>
+              <strong><span class="step-circle-num sm">1</span> เลือกผัก</strong>
               จิ้มเลือก "ในแปลง" หรือ "ในกระบะ" แล้วจิ้มเลือกชนิดผัก
             </div>
             <div class="guide-mini-box">
-              <strong>ขั้นที่ 2 • เปิดกล้องส่อง</strong>
+              <strong><span class="step-circle-num sm">2</span> เปิดกล้องส่อง</strong>
               ส่องกล้อง 1–3 จุด ดูน้ำหนักกิโลสดๆ บนจอแล้วกดล็อกภาพ
             </div>
             <div class="guide-mini-box">
-              <strong>ขั้นที่ 3 • บันทึก & เซฟ PDF</strong>
+              <strong><span class="step-circle-num sm">3</span> บันทึก & PDF</strong>
               กดบันทึกยอด แล้วกดเซฟไฟล์ PDF หรือสั่งปริ้นเก็บไว้ทันที
             </div>
           </div>
@@ -2081,7 +2209,7 @@
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge start">🟢 จุดเริ่ม • ขั้นที่ 1 จาก 3</span>
+            <span class="step-num-badge start"><span class="step-circle-num">1</span><span>จุดเริ่ม • ขั้นที่ 1 จาก 3</span></span>
             <span id="selectedVegFtBadge" class="card-badge gold num">หักใบล่าง 14%</span>
           </div>
           <h2 class="card-title">เลือกแปลง/กระบะ และ ผักที่ปลูกในรอบนี้</h2>
@@ -2101,7 +2229,7 @@
 
         <div style="display:grid;grid-template-columns:1.45fr 0.95fr;gap:8px;margin-bottom:10px;">
           <div>
-            <label class="field-label" id="dimSectionTitle" for="plotSelect">1) เลือกแปลงที่จะสแกน</label>
+            <label class="field-label" id="dimSectionTitle" for="plotSelect"><span class="inline-num-pill">1</span>เลือกแปลงที่จะสแกน</label>
             <select id="plotSelect" class="kb-select" onchange="App.onPlotSelectChange()"></select>
           </div>
           <div id="cropCycleBox">
@@ -2135,7 +2263,7 @@
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
-          <label class="field-label" style="margin:0;">2) รอบนี้ปลูกผักชนิดไหน? (จิ้มเลือกได้เลย สลับแปลงได้อิสระ)</label>
+          <label class="field-label" style="margin:0;"><span class="inline-num-pill">2</span>รอบนี้ปลูกผักชนิดไหน? (จิ้มเลือกได้เลย)</label>
           <span class="card-badge num" id="areaHeaderBadge">12.00 ตร.ม.</span>
         </div>
         <div id="vegPillBar" class="veg-pill-scroll">
@@ -2225,11 +2353,11 @@
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge">📸 ขั้นที่ 2 จาก 3 • ส่องได้ 1–3 จุด (หัว-กลาง-ท้าย)</span>
+            <span class="step-num-badge"><span class="step-circle-num">2</span><span>ขั้นที่ 2 จาก 3 • ส่องกล้อง 1–3 จุด</span></span>
             <span id="visionEngineTag" class="card-badge">รอกดเปิดกล้อง</span>
           </div>
           <h2 class="card-title">เปิดกล้องส่องผัก (ถ่าย 1 จุดก็ได้ หรือครบ 3 จุดเพื่อหาค่าเฉลี่ย)</h2>
-          <p class="step-desc">แตะเลือกจุดที่จะส่องด้านล่าง (<strong>① หัว ➔ ② กลาง ➔ ③ ท้าย</strong>) ถ้ายิงหลายจุด ระบบจะนำทุกจุดมาคิด <strong>ค่าเฉลี่ย</strong> ให้แม่นยำทั่วทั้งแปลงอัตโนมัติ!</p>
+          <p class="step-desc">แตะเลือกจุดที่จะส่องด้านล่าง (<span class="inline-num-pill">1</span><strong>หัว</strong> ➔ <span class="inline-num-pill">2</span><strong>กลาง</strong> ➔ <span class="inline-num-pill">3</span><strong>ท้าย</strong>) ถ้ายิงหลายจุด ระบบจะนำทุกจุดมาคิด <strong>ค่าเฉลี่ย</strong> ให้แม่นยำทั่วทั้งแปลงอัตโนมัติ!</p>
         </div>
 
         <div id="pointSlotsGrid" class="points-3-grid"></div>
@@ -2314,7 +2442,7 @@
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge">✅ ขั้นที่ 3 จาก 3 • สรุปผล & บันทึก PDF</span>
+            <span class="step-num-badge"><span class="step-circle-num">3</span><span>ขั้นที่ 3 จาก 3 • สรุปผล & บันทึก PDF</span></span>
             <span class="card-badge">จบขั้นสุดท้าย</span>
           </div>
           <h2 class="card-title">ตรวจยอดกิโลพร้อมขาย บันทึก & ออกไฟล์ PDF / ปริ้น</h2>
@@ -2348,7 +2476,7 @@
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="field-label" id="lblTotalPlantsControl">1) ปรับจำนวนต้นรวม (กด − เพื่อลด หรือ + เพื่อเพิ่ม)</label>
+          <label class="field-label" id="lblTotalPlantsControl"><span class="inline-num-pill">1</span>ปรับจำนวนต้นรวม (กด − เพื่อลด หรือ + เพื่อเพิ่ม)</label>
           <div class="touch-counter-row">
             <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-10)">−10</button>
             <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-1)">−1</button>
@@ -2363,7 +2491,7 @@
 
         <div style="margin-bottom:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <label class="field-label" style="margin:0;">2) ขนาดต้นผักที่เห็น (เทียบต้นแบบ)</label>
+            <label class="field-label" style="margin:0;"><span class="inline-num-pill">2</span>ขนาดต้นผักที่เห็น (เทียบต้นแบบ)</label>
             <strong class="num" style="font-size:14.5px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
           </div>
           <div id="sizeGradeCards" class="grade-grid"></div>
@@ -2371,7 +2499,7 @@
 
         <div style="margin-bottom:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <label class="field-label" style="margin:0;color:var(--kb-gold-ink);">3) สภาพใบล่างที่ต้องเด็ดทิ้งก่อนชั่งขาย (FT Error)</label>
+            <label class="field-label" style="margin:0;color:var(--kb-gold-ink);"><span class="inline-num-pill">3</span>สภาพใบล่างที่ต้องเด็ดทิ้งก่อนชั่งขาย (FT Error)</label>
             <strong id="displayFtPctLabel" class="num" style="font-size:15.5px;color:var(--kb-gold-ink);">14.0%</strong>
           </div>
           <div class="chip-row" id="simpleFtPresetRow">
@@ -2482,20 +2610,21 @@
         </div>
 
         <div style="text-align:center;font-size:12.5px;color:var(--kb-muted);margin-top:8px;">
-          ดูรายการทั้งหมด บันทึก PDF รวม หรือสั่งปริ้นได้ที่เมนู <strong>④ ยอด/PDF</strong> มุมขวาล่าง
+          ดูรายการทั้งหมด บันทึก PDF รวม หรือสั่งปริ้นได้ที่เมนู <span class="inline-num-pill">4</span><strong>ยอด/PDF</strong> มุมขวาล่าง
         </div>
       </div>
 
     </section>
 
     <!-- ==================================================================
-         เมนูหลักที่ ②: ⚖️ ชั่งต้นแบบ (เทียบตาชั่งจริง 1 ต้น)
+         เมนูหลักที่ 2: ⚖️ ชั่งต้นแบบ (เทียบตาชั่งจริง 1 ต้น)
          ================================================================== -->
     <section id="tab-ref" class="tab-view" aria-label="เมนูที่ 2 ชั่งต้นแบบ">
 
       <div class="guide-intro-card">
-        <div class="guide-intro-title">
-          <span>💡 ขั้นที่ ② ชั่งต้นแบบ — หน้านี้เอาไว้ทำอะไร?</span>
+        <div class="guide-intro-title" style="justify-content:flex-start;gap:9px;">
+          <span class="step-circle-num">2</span>
+          <span>ขั้นที่ 2 • ชั่งต้นแบบ 1 ต้น (เทียบน้ำหนักตาชั่งจริง)</span>
         </div>
         <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
           ใช้ตอนเริ่มตัดผักรุ่นใหม่: ลองเอาผักจริง <strong>1 ต้น</strong> มาวางบนตาชั่ง <strong>ก่อนเด็ดใบล่าง</strong> และ <strong>หลังเด็ดใบล่าง 2–3 ใบ</strong> เพื่อให้แอปจำน้ำหนักผักจริงของสวนคุณ (บันทึกแยกเฉพาะบัญชีสวนของคุณ ไม่ปนกับสวนอื่นครับ)
@@ -2505,7 +2634,7 @@
       <div class="kb-card ft-calc-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge start">🟢 จุดเริ่ม • ขั้นที่ 1</span>
+            <span class="step-num-badge start"><span class="step-circle-num">1</span><span>จุดเริ่ม • ขั้นที่ 1 ชั่งหาค่าใบล่าง</span></span>
             <span class="card-badge gold">ทำหน้าตาชั่งดิจิทัล</span>
           </div>
           <h2 class="card-title">ชั่งผัก 1 ต้น เพื่อหาค่าหักใบล่าง (FT Error) จริง</h2>
@@ -2513,17 +2642,17 @@
         </div>
 
         <div style="margin-bottom:9px;">
-          <label class="field-label" for="calcVegSelect">1) เลือกชนิดผักที่นำมาชั่ง</label>
+          <label class="field-label" for="calcVegSelect"><span class="inline-num-pill">1</span>เลือกชนิดผักที่นำมาชั่ง</label>
           <select id="calcVegSelect" class="kb-select" onchange="App.onCalcFtInput()"></select>
         </div>
 
         <div class="two-col">
           <div>
-            <label class="field-label" for="calcGrossG">2) นน.ก่อนเด็ดใบ (กรัม)</label>
+            <label class="field-label" for="calcGrossG"><span class="inline-num-pill">2</span>นน.ก่อนเด็ดใบ (กรัม)</label>
             <input type="number" id="calcGrossG" class="kb-input num" value="150" min="1" step="1" oninput="App.onCalcFtInput()" />
           </div>
           <div>
-            <label class="field-label" for="calcNetG">3) นน.หลังเด็ด 2–3 ใบ (กรัม)</label>
+            <label class="field-label" for="calcNetG"><span class="inline-num-pill">3</span>นน.หลังเด็ด 2–3 ใบ (กรัม)</label>
             <input type="number" id="calcNetG" class="kb-input num" value="128" min="1" step="1" oninput="App.onCalcFtInput()" />
           </div>
         </div>
@@ -2546,7 +2675,7 @@
       <div class="kb-card" id="refFormCard">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge">📸 ขั้นที่ 2 (บันทึกเทียบไซส์ S/M/L/XL)</span>
+            <span class="step-num-badge"><span class="step-circle-num">2</span><span>ขั้นที่ 2 • บันทึกเทียบไซส์ S/M/L/XL</span></span>
           </div>
           <h2 class="card-title">บันทึกน้ำหนักและรูปต้นแบบ แยกไซส์ S / M / L / XL</h2>
           <p class="step-desc">บันทึกว่าผักไซส์เล็ก กลาง ใหญ่ พิเศษ ของสวนเราหนักต้นละกี่กรัม</p>
@@ -2554,7 +2683,7 @@
 
         <div class="two-col" style="margin-bottom:10px;">
           <div>
-            <label class="field-label" for="refVegSelect">1) ชนิดผัก</label>
+            <label class="field-label" for="refVegSelect"><span class="inline-num-pill">1</span>ชนิดผัก</label>
             <select id="refVegSelect" class="kb-select" onchange="App.onRefVegOrGradeChange()"></select>
           </div>
           <div>
@@ -2568,7 +2697,7 @@
           </div>
         </div>
 
-        <label class="field-label">2) ถ่ายรูปต้นผักบนตาชั่ง (ไม่บังคับ)</label>
+        <label class="field-label"><span class="inline-num-pill">2</span>ถ่ายรูปต้นผักบนตาชั่ง (ไม่บังคับ)</label>
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
           <div id="refPreviewBox" style="width:88px;height:88px;border-radius:14px;background:var(--kb-sage-soft);border:1.5px dashed var(--kb-leaf);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:28px;">
             ⚖️
@@ -2587,7 +2716,7 @@
 
         <div class="two-col" style="margin-bottom:10px;">
           <div>
-            <label class="field-label" for="refGrossGrams">3) นน.ก่อนเด็ดใบ (กรัม/ต้น)</label>
+            <label class="field-label" for="refGrossGrams"><span class="inline-num-pill">3</span>นน.ก่อนเด็ดใบ (กรัม/ต้น)</label>
             <input type="number" id="refGrossGrams" class="kb-input num" min="5" step="1" value="130" oninput="App.syncRefFtFields('GROSS')" />
           </div>
           <div>
@@ -2617,7 +2746,7 @@
         </button>
 
         <button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="App.switchTab('scan')">
-          ✅ ชั่งต้นแบบเสร็จแล้ว ➔ ไปขั้นที่ ③ สแกนผักหน้างาน
+          <span>✅ ชั่งต้นแบบเสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างาน</span>
         </button>
       </div>
 
@@ -2638,8 +2767,9 @@
     <section id="tab-history" class="tab-view" aria-label="เมนูที่ 4 ยอดขายจริง บันทึก PDF และสั่งปริ้น">
 
       <div class="guide-intro-card">
-        <div class="guide-intro-title">
-          <span>💡 ขั้นที่ ④ บันทึกไฟล์ PDF & สั่งปริ้น — เก็บเอกสารของสวนคุณ</span>
+        <div class="guide-intro-title" style="justify-content:flex-start;gap:9px;">
+          <span class="step-circle-num">4</span>
+          <span>ขั้นที่ 4 • บันทึกไฟล์ PDF & สั่งปริ้นใบรายงาน</span>
         </div>
         <div id="historyPolicyHint" style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
           กดปุ่ม <strong>"📄 บันทึกไฟล์ PDF"</strong> เพื่อดาวน์โหลดไฟล์เก็บลงมือถือ/คอมพิวเตอร์ หรือกด <strong>"🖨️ สั่งปริ้น"</strong> ออกกระดาษ A4 ได้ทันทีครับ
@@ -2749,8 +2879,9 @@
     <section id="tab-settings" class="tab-view" aria-label="เมนูตั้งค่าแปลงและบัญชีผู้ใช้">
 
       <div class="guide-intro-card">
-        <div class="guide-intro-title">
-          <span>💡 ขั้นที่ ① ตั้งค่าขนาดโต๊ะแปลง & กระบะของสวนคุณ</span>
+        <div class="guide-intro-title" style="justify-content:flex-start;gap:9px;">
+          <span class="step-circle-num">1</span>
+          <span>ขั้นที่ 1 • ตั้งค่าขนาดโต๊ะแปลง & กระบะของสวนคุณ</span>
         </div>
         <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
           หน้านี้ใช้บันทึกขนาด <strong>"โต๊ะแปลงปลูก / กระบะ กว้าง × ยาว กี่เมตร"</strong> เฉพาะของสวนคุณเอง (ไม่ล็อกชนิดผัก สลับปลูกผักหมุนเวียนได้ทุกรอบครับ)
@@ -2761,7 +2892,7 @@
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge start">🟢 ขั้นที่ 1 • ทะเบียนขนาดโต๊ะแปลงปลูก & กระบะ</span>
+            <span class="step-num-badge start"><span class="step-circle-num">1</span><span>ขั้นที่ 1 • ทะเบียนขนาดโต๊ะแปลงปลูก & กระบะ</span></span>
           </div>
           <h2 class="card-title">เพิ่ม / แก้ไขขนาดแปลงปลูก และ กระบะผัก</h2>
           <p class="step-desc">ระบุแค่ชื่อแปลงและความกว้าง × ความยาว (ไม่ผูกติดชนิดผัก สลับปลูกผักอะไรก็ได้ในแต่ละรอบ)</p>
@@ -2872,10 +3003,10 @@
 
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('ref')">
-            ✅ ตั้งแปลงเสร็จแล้ว ➔ ไปขั้นที่ ② ชั่งต้นแบบต่อ
+            <span>✅ ตั้งแปลงเสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ชั่งต้นแบบต่อ</span>
           </button>
           <button type="button" class="btn btn-primary btn-block" onclick="App.switchTab('scan')">
-            📸 หรือข้ามไป ขั้นที่ ③ สแกนผักหน้างานเลย
+            <span>📸 หรือข้ามไปขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างานเลย</span>
           </button>
         </div>
       </div>
@@ -2964,7 +3095,7 @@
       <!-- ส่วนที่ 2: จัดการกลุ่มที่ 1 พนักงานเกื้อบุญ -->
       <div class="kb-card">
         <div class="step-header-block">
-          <span class="step-num-badge">🌿 กลุ่มที่ 1 • พนักงานเกื้อบุญ (เก็บข้อมูลสแกน 3 เดือน)</span>
+          <span class="step-num-badge"><span class="step-circle-num">1</span><span>🌿 กลุ่มที่ 1 • พนักงานเกื้อบุญ (เก็บสแกน 3 เดือน)</span></span>
           <h2 class="card-title">ตั้งชื่อ User & ออกบัตร QR ให้พนักงานสวนเกื้อบุญ</h2>
           <p class="step-desc">พนักงานกลุ่มนี้จะใช้ข้อมูลแปลงของสวนเกื้อบุญร่วมกันเป็นทีมเดียว</p>
         </div>
@@ -3007,7 +3138,7 @@
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge" style="background:var(--kb-leaf);">🌱 กลุ่มที่ 2 • ทะเบียนสวนทั่วไป (เก็บถาวรตลอดไป)</span>
+            <span class="step-num-badge" style="background:var(--kb-leaf);"><span class="step-circle-num">2</span><span>🌱 กลุ่มที่ 2 • ทะเบียนสวนทั่วไป (เก็บถาวร)</span></span>
             <button type="button" class="btn btn-outline btn-sm" style="min-height:32px;padding:3px 10px;" onclick="App.printAdminUsersDirectory()">🖨️ ปริ้นรายชื่อสวน</button>
           </div>
           <h2 class="card-title">รายชื่อสวนผัก ที่อยู่ และเบอร์โทรที่ลงทะเบียนเข้ามา</h2>
@@ -3039,7 +3170,7 @@
 
   </main>
 
-  <!-- ==================== แถบเมนูหลักด้านล่าง 5 ปุ่ม ==================== -->
+  <!-- ==================== แถบเมนูหลักด้านล่าง 5 ปุ่ม (ตัวเลข 1-4 ขนาดใหญ่ชัดเจน!) ==================== -->
   <nav class="bottom-tabbar" aria-label="เมนูหลักเรียงตามลำดับขั้นตอน">
     <div class="tabbar-inner">
       <button type="button" class="nav-tab-btn active" data-tab="guide" onclick="App.switchTab('guide')">
@@ -3048,23 +3179,23 @@
         <span class="t-sub">ดูขั้นตอน</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="settings" onclick="App.switchTab('settings')">
-        <span class="t-icon">⚙️</span>
-        <span class="t-lbl">① ตั้งแปลง</span>
+        <span class="t-top"><span class="nav-num-badge">1</span><span class="t-icon">⚙️</span></span>
+        <span class="t-lbl">ตั้งแปลง</span>
         <span class="t-sub">กว้าง×ยาว</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="ref" onclick="App.switchTab('ref')">
-        <span class="t-icon">⚖️</span>
-        <span class="t-lbl">② ต้นแบบ</span>
+        <span class="t-top"><span class="nav-num-badge">2</span><span class="t-icon">⚖️</span></span>
+        <span class="t-lbl">ต้นแบบ</span>
         <span class="t-sub">ชั่ง 1 ต้น</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="scan" onclick="App.switchTab('scan')">
-        <span class="t-icon">📸</span>
-        <span class="t-lbl">③ สแกนผัก</span>
+        <span class="t-top"><span class="nav-num-badge">3</span><span class="t-icon">📸</span></span>
+        <span class="t-lbl">สแกนผัก</span>
         <span class="t-sub">ส่องกล้อง</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="history" onclick="App.switchTab('history')">
-        <span class="t-icon">📊</span>
-        <span class="t-lbl">④ ยอด/PDF</span>
+        <span class="t-top"><span class="nav-num-badge">4</span><span class="t-icon">📊</span></span>
+        <span class="t-lbl">ยอด/PDF</span>
         <span class="t-sub">เซฟ & ปริ้น</span>
       </button>
     </div>
@@ -3745,7 +3876,7 @@
             '<strong>⚠️ แจ้งเตือนการเก็บข้อมูล (บัญชีทั่วไป — เก็บ 1 อาทิตย์):</strong> ' +
             'หลังสแกนผักแล้ว กรุณากด <strong>「📄 บันทึกไฟล์ PDF」</strong> หรือ <strong>「🖨️ สั่งปริ้น」</strong> เก็บไว้ในเครื่องทุกครั้ง เพราะระบบจะลบประวัติสแกนที่เกิน <strong>' + (u.retentionDays || 7) + ' วัน</strong> อัตโนมัติ ' +
             '<em>(ข้อมูลชื่อสวนและบัญชีล็อกอินของคุณจะยังคงอยู่ตลอดไป)</em>' +
-            (expCount > 0 ? ('<div style="margin-top:4px;font-weight:800;color:#9B2C2C;">🚨 คุณมี ' + expCount + ' รายการที่ใกล้ครบ 7 วันแล้ว! กดไปเมนู ④ ยอด/PDF เพื่อบันทึกไฟล์เก็บไว้ก่อนถูกลบครับ</div>') : '');
+            (expCount > 0 ? ('<div style="margin-top:4px;font-weight:800;color:#9B2C2C;">🚨 คุณมี ' + expCount + ' รายการที่ใกล้ครบ 7 วันแล้ว! กดไปเมนูขั้นที่ 4 (ยอด/PDF) เพื่อบันทึกไฟล์เก็บไว้ก่อนถูกลบครับ</div>') : '');
         } else {
           warnBanner.style.display = 'none';
         }
@@ -4186,9 +4317,9 @@
       document.getElementById('btnModePlot').classList.toggle('active', state.mode === 'PLOT');
       document.getElementById('btnModeCrate').classList.toggle('active', state.mode === 'CRATE');
 
-      document.getElementById('dimSectionTitle').textContent = state.mode === 'CRATE'
-        ? 'เลือกกระบะผักที่จะสแกน'
-        : 'เลือกแปลงปลูกที่จะสแกน';
+      document.getElementById('dimSectionTitle').innerHTML = state.mode === 'CRATE'
+        ? '<span class="inline-num-pill">1</span>เลือกกระบะผักที่จะสแกน'
+        : '<span class="inline-num-pill">1</span>เลือกแปลงปลูกที่จะสแกน';
 
       document.getElementById('plotCalcSubPanel').style.display = state.mode === 'PLOT' ? 'block' : 'none';
       const crateRow = document.getElementById('crateBatchRow');
@@ -4198,9 +4329,9 @@
       updatePlantCountSubControlsVisibility();
       resetCapturedPoints();
 
-      document.getElementById('lblTotalPlantsControl').textContent = state.mode === 'CRATE'
-        ? '1) ปรับจำนวนหัวผักในกระบะ (กด − เพื่อลด หรือ + เพื่อเพิ่ม)'
-        : '1) ปรับจำนวนต้นรวมทั้งแปลง (กด − เพื่อลด หรือ + เพื่อเพิ่ม)';
+      document.getElementById('lblTotalPlantsControl').innerHTML = state.mode === 'CRATE'
+        ? '<span class="inline-num-pill">1</span>ปรับจำนวนหัวผักในกระบะ (กด − เพื่อลด หรือ + เพื่อเพิ่ม)'
+        : '<span class="inline-num-pill">1</span>ปรับจำนวนต้นรวมทั้งแปลง (กด − เพื่อลด หรือ + เพื่อเพิ่ม)';
 
       document.getElementById('hudReticleText').textContent = state.mode === 'CRATE'
         ? 'เล็งให้เห็นหัวผักในกระบะทั้งหมด'
@@ -4273,13 +4404,12 @@
     function renderPointSlots() {
       const grid = document.getElementById('pointSlotsGrid');
       if (!grid) return;
-      const circled = { 1: '①', 2: '②', 3: '③' };
 
       grid.innerHTML = [1, 2, 3].map(function(slot) {
         const pt = state.capturedPoints[slot];
         const isAct = state.activePointSlot === slot;
         const cls = 'point-slot-card num' + (isAct ? ' active' : '') + (pt ? ' done' : '');
-        const label = circled[slot] + ' ' + getPointSlotLabel(slot);
+        const labelHtml = '<span class="pt-num-circle">' + slot + '</span><span>' + getPointSlotLabel(slot) + '</span>';
         const statusHtml = pt
           ? ('✓ ' + pt.totalPlantsN + ' ต้น<br/>(' + pt.netWeightKg.toFixed(2) + ' กก.)')
           : (isAct ? '🎯 กำลังเลือกจุดนี้' : 'แตะเพื่อส่องจุดนี้');
@@ -4289,7 +4419,7 @@
 
         return '<div class="' + cls + '" onclick="App.selectPointSlot(' + slot + ')">' +
           clearBtn +
-          '<div class="p-title">' + label + '</div>' +
+          '<div class="p-title">' + labelHtml + '</div>' +
           '<div class="p-status">' + statusHtml + '</div>' +
           '</div>';
       }).join('');
@@ -4301,9 +4431,9 @@
           sumBox.style.display = 'none';
         } else {
           sumBox.style.display = 'block';
-          const names = capturedList.map(function(p) { return circled[p.slot] + p.label + ' (' + p.netWeightKg.toFixed(2) + 'กก.)'; }).join(' + ');
+          const names = capturedList.map(function(p) { return 'จุดที่ ' + p.slot + ' ' + p.label + ' (' + p.netWeightKg.toFixed(2) + 'กก.)'; }).join(' + ');
           sumBox.innerHTML = capturedList.length === 1
-            ? ('📌 <strong>เก็บแล้ว 1/3 จุด:</strong> ' + names + ' — กดบันทึกได้เลย หรือส่องจุดที่ ② ต่อเพื่อหาค่าเฉลี่ย')
+            ? ('📌 <strong>เก็บแล้ว 1/3 จุด:</strong> ' + names + ' — กดบันทึกได้เลย หรือส่องจุดที่ 2 ต่อเพื่อหาค่าเฉลี่ย')
             : ('📊 <strong>เฉลี่ยอัตโนมัติจาก ' + capturedList.length + '/3 จุด:</strong> ' + names);
         }
       }
@@ -4313,7 +4443,7 @@
         const nextEmpty = [1, 2, 3].find(function(s) { return !state.capturedPoints[s]; });
         if (nextEmpty) {
           nextBtn.style.display = 'inline-flex';
-          nextBtn.textContent = '➕ ส่องจุด ' + circled[nextEmpty] + ' ' + getPointSlotLabel(nextEmpty) + ' ต่อ';
+          nextBtn.textContent = '➕ ส่องจุดที่ ' + nextEmpty + ' (' + getPointSlotLabel(nextEmpty) + ') ต่อ';
         } else {
           nextBtn.style.display = 'none';
         }
@@ -4321,7 +4451,7 @@
 
       const phTitle = document.getElementById('camPlaceholderTitle');
       if (phTitle && !state.liveStream) {
-        phTitle.textContent = 'พร้อมส่องจุด ' + circled[state.activePointSlot] + ' ' + getPointSlotLabel(state.activePointSlot) + ' (ถ่ายแค่จุดเดียวก็บันทึกได้)';
+        phTitle.textContent = 'พร้อมส่องจุดที่ ' + state.activePointSlot + ' • ' + getPointSlotLabel(state.activePointSlot) + ' (ถ่ายแค่จุดเดียวก็บันทึกได้)';
       }
     }
 
@@ -4764,10 +4894,9 @@
         await video.play();
 
         state.liveSmoothedFrameCount = null;
-        const circled = { 1: '①', 2: '②', 3: '③' };
-        const curPtName = circled[state.activePointSlot] + ' ' + getPointSlotLabel(state.activePointSlot);
+        const curPtName = 'จุดที่ ' + state.activePointSlot + ' ' + getPointSlotLabel(state.activePointSlot);
         document.getElementById('liveCamBtnIcon').textContent = '📸';
-        document.getElementById('liveCamBtnText').textContent = 'ล็อกภาพจุด ' + curPtName;
+        document.getElementById('liveCamBtnText').textContent = 'ล็อกภาพ ' + curPtName;
         document.getElementById('visionEngineTag').textContent = '🟢 กำลังส่อง ' + curPtName;
         document.getElementById('hudReticleText').textContent = 'กำลังส่อง ' + curPtName + ' • ได้มุมชัดแล้วกดปุ่มเขียวด้านล่าง';
         startLiveGreenMeter();
@@ -5901,7 +6030,7 @@
 
       const bdBox = document.getElementById('dashVegBreakdown');
       if (vegRows.length === 0) {
-        bdBox.innerHTML = '<div style="font-size:13.5px;color:var(--kb-muted);">ยังไม่มีรายการสแกน เริ่มสแกนแปลงแรกได้ที่เมนู "📸 ③ สแกนผัก"</div>';
+        bdBox.innerHTML = '<div style="font-size:13.5px;color:var(--kb-muted);">ยังไม่มีรายการสแกน เริ่มสแกนแปลงแรกได้ที่เมนู "📸 ขั้นที่ 3 สแกนผัก"</div>';
       } else {
         bdBox.innerHTML = vegRows.map(function(item) {
           const vInfo = getVegCatalogItem(item.vegType);
@@ -5966,7 +6095,7 @@
           '<div class="e-icon">🌿</div>' +
           '<div style="font-weight:700;color:var(--kb-deep);">ยังไม่มีรายการสแกนในหมวดนี้</div>' +
           '<div style="font-size:13.5px;margin:4px 0 12px;">กดเข้าสแกนแปลงหรือกระบะผัก แล้วเซฟเป็นไฟล์ PDF ได้ทันทีครับ</div>' +
-          '<button type="button" class="btn btn-primary btn-sm" onclick="App.switchTab(\'scan\')">📸 ไปขั้นที่ ③ สแกนผัก</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="App.switchTab(\'scan\')">📸 ไปขั้นที่ 3 สแกนผัก</button>' +
           '</div>';
         return;
       }
