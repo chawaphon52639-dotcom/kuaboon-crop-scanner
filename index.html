@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
   /* ==========================================================================
-     Kueaboon UI & Interaction Design System (Modern Botanical Organic)
-     โปรเจกต์: สแกนประเมินน้ำหนักผักเกื้อบุญ (AI Crop Yield & FT Error Estimator)
-     เน้น Mobile-First ใช้งานมือเดียวหน้าแปลงผัก สู้แสงแดด คอนทราสต์สูง ลื่นไหล 60fps
+     Kueaboon Simple Guided UI (v3.0 — ใช้ง่าย บอกลำดับขั้นที่ 1-2-3 + กล้องคำนวณสดเรียลไทม์)
+     ธีม: Modern Botanical Organic (#1B4332, #2D6A4F, #52B788, #F8F9F4, #D4A373)
+     เน้นใช้งานหน้าแปลงมือเดียวง่ายที่สุด ตัวหนังสือใหญ่ มีคำอธิบายจุดเริ่มต้นทุกเมนู
      ========================================================================== */
 
   :root {
     --kb-deep: #1B4332;
-    --kb-deep-dark: #112C20;
+    --kb-deep-dark: #102A1F;
     --kb-leaf: #2D6A4F;
-    --kb-leaf-hover: #245740;
+    --kb-leaf-hover: #23553F;
     --kb-sage: #52B788;
     --kb-sage-light: #D8F3DC;
     --kb-sage-soft: #ECF8F0;
@@ -30,29 +30,29 @@
     --kb-danger: #C53030;
     --kb-danger-soft: #FFF5F5;
     --kb-ink: #10281E;
-    --kb-ink-secondary: #3D584B;
-    --kb-muted: #627B6E;
-    --kb-border: rgba(27, 67, 50, 0.11);
-    --kb-border-strong: rgba(27, 67, 50, 0.24);
+    --kb-ink-secondary: #355245;
+    --kb-muted: #5C7568;
+    --kb-border: rgba(27, 67, 50, 0.13);
+    --kb-border-strong: rgba(27, 67, 50, 0.28);
     --kb-shadow-sm: 0 4px 12px rgba(27, 67, 50, 0.05);
     --kb-shadow: 0 8px 24px rgba(27, 67, 50, 0.07);
-    --kb-shadow-lg: 0 14px 34px rgba(27, 67, 50, 0.14);
-    --kb-radius-card: 18px;
-    --kb-radius-btn: 13px;
+    --kb-shadow-lg: 0 14px 34px rgba(27, 67, 50, 0.15);
+    --kb-radius-card: 20px;
+    --kb-radius-btn: 14px;
     --kb-radius-pill: 999px;
     --kb-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --kb-tabbar-h: 64px;
+    --kb-tabbar-h: 72px;
   }
 
-  /* โหมดสู้แสงแดดจัดหน้าแปลง (High-Contrast Outdoor Sunlight Boost) */
+  /* โหมดสู้แสงแดดจัดหน้าแปลง */
   body.sunlight-mode {
     --kb-cream: #FFFFFF;
-    --kb-border: rgba(16, 40, 30, 0.38);
+    --kb-border: rgba(16, 40, 30, 0.45);
     --kb-border-strong: #1B4332;
     --kb-ink: #000000;
-    --kb-ink-secondary: #112C20;
-    --kb-muted: #264336;
-    --kb-shadow: 0 4px 0 rgba(27, 67, 50, 0.16);
+    --kb-ink-secondary: #0D261B;
+    --kb-muted: #1E3B2E;
+    --kb-shadow: 0 4px 0 rgba(27, 67, 50, 0.18);
   }
 
   * {
@@ -81,10 +81,10 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--kb-border);
+    border-bottom: 1.5px solid var(--kb-border);
     padding: 8px 14px;
   }
 
@@ -105,7 +105,7 @@
   }
 
   .brand-logo-box {
-    width: 68px;
+    width: 66px;
     height: 40px;
     border-radius: 10px;
     background: #FFFFFF;
@@ -138,9 +138,9 @@
 
   .brand-title {
     font-size: 15.5px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--kb-deep);
-    line-height: 1.25;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -168,14 +168,13 @@
     border-radius: var(--kb-radius-pill);
     padding: 5px 10px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 4px;
     min-height: 36px;
     font-family: inherit;
-    transition: transform 140ms ease-out, background 160ms ease;
   }
 
   .ai-status-pill.ai-ready {
@@ -196,7 +195,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 140ms ease-out, background 160ms ease;
   }
 
   body.sunlight-mode .icon-toggle-btn {
@@ -204,16 +202,16 @@
     color: #FFD166;
   }
 
-  /* ==================== Main App Container & Tabs ==================== */
+  /* ==================== Main App Container & Guided Banners ==================== */
   .app-main {
     max-width: 560px;
     margin: 0 auto;
-    padding: 12px 12px calc(var(--kb-tabbar-h) + env(safe-area-inset-bottom, 0px) + 24px);
+    padding: 12px 12px calc(var(--kb-tabbar-h) + env(safe-area-inset-bottom, 0px) + 26px);
   }
 
   .tab-view {
     display: none;
-    animation: tabFadeIn 240ms var(--kb-ease);
+    animation: tabFadeIn 220ms var(--kb-ease);
   }
 
   .tab-view.active {
@@ -221,47 +219,112 @@
   }
 
   @keyframes tabFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ==================== Card & Section Surfaces ==================== */
-  .kb-card {
-    background: var(--kb-surface);
-    border: 1px solid var(--kb-border);
-    border-radius: var(--kb-radius-card);
-    box-shadow: var(--kb-shadow);
-    padding: 15px;
+  /* กล่องนำทางจุดเริ่มต้น (บอกชัดเจนว่าหน้านี้ทำอะไร เริ่มตรงไหน ไปไหนต่อ) */
+  .guide-intro-card {
+    background: linear-gradient(135deg, #ECF8F0 0%, #FFFFFF 100%);
+    border: 2px solid #52B788;
+    border-radius: 18px;
+    padding: 12px 14px;
     margin-bottom: 13px;
+    box-shadow: var(--kb-shadow-sm);
   }
 
-  .card-head {
+  .guide-intro-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--kb-deep);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
+  }
+
+  .guide-steps-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .guide-mini-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(45, 106, 79, 0.22);
+    border-radius: 12px;
+    padding: 7px 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .guide-mini-box strong {
+    display: block;
+    color: var(--kb-deep);
+    font-size: 12.5px;
+    margin-bottom: 2px;
+  }
+
+  /* ==================== Step Cards (ขั้นที่ 1, ขั้นที่ 2, ขั้นที่ 3) ==================== */
+  .kb-card {
+    background: var(--kb-surface);
+    border: 1.5px solid var(--kb-border);
+    border-radius: var(--kb-radius-card);
+    box-shadow: var(--kb-shadow);
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
+  .step-header-block {
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--kb-border);
+  }
+
+  .step-pill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .step-num-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--kb-deep);
+    color: #FFE7C2;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  .step-num-badge.start {
+    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    border: 1.5px solid #D4A373;
   }
 
   .card-title {
-    font-size: 15.5px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 800;
     color: var(--kb-deep);
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 7px;
+    margin: 3px 0 0;
+    line-height: 1.35;
+  }
+
+  .step-desc {
+    font-size: 13.5px;
+    color: var(--kb-ink-secondary);
+    margin: 3px 0 0;
+    line-height: 1.45;
   }
 
   .card-badge {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     padding: 3px 10px;
     border-radius: var(--kb-radius-pill);
     background: var(--kb-sage-soft);
@@ -271,44 +334,61 @@
   .card-badge.gold {
     background: var(--kb-gold-soft);
     color: var(--kb-gold-ink);
-    border: 1px solid rgba(212, 163, 115, 0.35);
+    border: 1px solid rgba(212, 163, 115, 0.45);
   }
 
-  /* ==================== Giant Mode Switch (แปลง vs กระบะ) ==================== */
+  /* ==================== Giant Mode Switch with Clear Explanation ==================== */
   .mode-switch-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: #EDF2EE;
-    padding: 5px;
-    border-radius: 16px;
-    margin-bottom: 12px;
+    gap: 9px;
+    margin-bottom: 13px;
   }
 
   .mode-btn {
-    min-height: 52px;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--kb-ink-secondary);
+    min-height: 68px;
+    padding: 9px 10px;
+    border: 2px solid var(--kb-border-strong);
+    border-radius: 15px;
+    background: #FFFFFF;
+    color: var(--kb-ink);
     font-family: inherit;
-    font-size: 15.5px;
-    font-weight: 700;
     cursor: pointer;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    transition: transform 130ms ease-out, background 180ms var(--kb-ease), color 180ms ease, box-shadow 180ms ease;
+    gap: 2px;
+    transition: transform 130ms ease-out, background 160ms ease, border-color 160ms ease;
+  }
+
+  .mode-btn .m-main {
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mode-btn .m-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0.85;
   }
 
   .mode-btn.active {
     background: var(--kb-deep);
+    border-color: var(--kb-deep);
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(27, 67, 50, 0.22);
+    box-shadow: 0 6px 16px rgba(27, 67, 50, 0.24);
   }
 
-  /* ==================== Vegetable Capsule Pills (แสดงครบทุกชนิด ไม่ต้องเลื่อนซ้าย-ขวา) ==================== */
+  .mode-btn.active .m-sub {
+    color: #D8F3DC;
+    opacity: 1;
+  }
+
+  /* ==================== Vegetable Grid (แสดงครบ 8 ชนิด + บอกกรัมต่อต้นบนปุ่มเลย!) ==================== */
   .veg-pill-scroll {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -324,202 +404,88 @@
 
   .veg-pill {
     width: 100%;
-    min-height: 46px;
-    padding: 7px 10px;
+    min-height: 54px;
+    padding: 6px 8px;
     border-radius: 14px;
     border: 1.5px solid var(--kb-border-strong);
     background: var(--kb-surface);
     color: var(--kb-ink);
     font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: transform 130ms ease-out, background 160ms ease, border-color 160ms ease;
+    gap: 1px;
+    transition: transform 120ms ease-out, background 150ms ease, border-color 150ms ease;
+  }
+
+  .veg-pill .vp-top {
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .veg-pill .vp-sub {
+    font-size: 11px;
+    color: var(--kb-muted);
+    font-weight: 600;
   }
 
   .veg-pill.active {
     background: var(--kb-leaf);
     border-color: var(--kb-deep);
     color: #FFFFFF;
-    box-shadow: 0 5px 14px rgba(45, 106, 79, 0.25);
+    box-shadow: 0 5px 14px rgba(45, 106, 79, 0.26);
   }
 
-  .veg-ref-strip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--kb-sage-soft);
-    border: 1px solid rgba(45, 106, 79, 0.18);
-    border-radius: 13px;
-    padding: 8px 11px;
-    margin-top: 4px;
-    font-size: 13.5px;
+  .veg-pill.active .vp-sub {
+    color: #D8F3DC;
   }
 
-  .veg-ref-thumb {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--kb-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  .veg-ref-thumb img {
+  /* ==================== Expandable Advanced Drawer (ซ่อนความซับซ้อน ไม่ให้รกตา!) ==================== */
+  .drawer-toggle-btn {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* ==================== Inputs, Selects & Form Controls ==================== */
-  .field-label {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--kb-ink-secondary);
-    margin-bottom: 5px;
-  }
-
-  .kb-input, .kb-select {
-    width: 100%;
-    min-height: 48px;
-    padding: 10px 13px;
-    border-radius: var(--kb-radius-btn);
-    border: 1.5px solid var(--kb-border-strong);
-    background: #FFFFFF;
-    color: var(--kb-ink);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    outline: none;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
-  }
-
-  .kb-input:focus, .kb-select:focus {
-    border-color: var(--kb-leaf);
-    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.25);
-  }
-
-  .dim-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto;
-    align-items: end;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .dim-x {
-    padding-bottom: 12px;
-    font-weight: 700;
-    color: var(--kb-muted);
-  }
-
-  .area-pill-box {
-    min-height: 48px;
-    padding: 6px 11px;
-    border-radius: var(--kb-radius-btn);
-    background: var(--kb-sage-soft);
-    border: 1px solid rgba(45, 106, 79, 0.2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-width: 84px;
-  }
-
-  .area-pill-box .lbl {
-    font-size: 11px;
-    color: var(--kb-ink-secondary);
-    line-height: 1.1;
-  }
-
-  .area-pill-box .val {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--kb-deep);
-  }
-
-  .submode-box {
-    margin-top: 11px;
-    padding-top: 11px;
-    border-top: 1px dashed var(--kb-border-strong);
-  }
-
-  .pill-seg {
-    display: flex;
-    gap: 6px;
-    background: #F1F5F2;
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 9px;
-  }
-
-  .pill-seg button {
-    flex: 1;
     min-height: 42px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--kb-ink-secondary);
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 150ms ease, color 150ms ease;
-  }
-
-  .pill-seg button.active {
-    background: #FFFFFF;
+    margin-top: 8px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 1px dashed var(--kb-border-strong);
+    background: #F4F8F5;
     color: var(--kb-deep);
-    box-shadow: 0 2px 8px rgba(27, 67, 50, 0.1);
-    font-weight: 700;
-  }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .quick-chip {
-    min-height: 40px;
-    padding: 6px 12px;
-    border-radius: var(--kb-radius-pill);
-    border: 1px solid var(--kb-border-strong);
-    background: #FFFFFF;
-    color: var(--kb-ink);
     font-family: inherit;
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 120ms ease-out, background 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .quick-chip.active {
-    background: var(--kb-deep);
-    border-color: var(--kb-deep);
-    color: #FFFFFF;
+  .drawer-body {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #F8FBF9;
+    border: 1px solid var(--kb-border);
   }
 
-  /* ==================== Hybrid Smart Camera Viewport ==================== */
+  .drawer-body.open {
+    display: block;
+  }
+
+  /* ==================== Real-Time Smart Camera Stage (โชว์กิโลพร้อมขายสดบนจอกล้อง!) ==================== */
   .camera-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
     background: #0F231A;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    border: 2px solid var(--kb-deep);
+    border: 2.5px solid var(--kb-deep);
   }
 
   .camera-stage video,
@@ -553,26 +519,28 @@
     color: #ECF8F0;
     background: radial-gradient(circle at 50% 35%, #1E4A37 0%, #0D2118 100%);
     z-index: 2;
+    cursor: pointer;
   }
 
   .camera-placeholder.hidden {
     display: none;
   }
 
-  .cam-hero-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-    background: rgba(82, 183, 136, 0.2);
-    border: 1.5px solid rgba(82, 183, 136, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
+  .cam-hero-btn-big {
+    background: linear-gradient(135deg, #52B788 0%, #2D6A4F 100%);
+    color: #FFFFFF;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 16.5px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.45);
     margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  /* กรอบเล็งสัดส่วนแปลง + แถบวัดใบสีเขียวสด */
   .camera-hud {
     position: absolute;
     inset: 0;
@@ -588,18 +556,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .green-meter-badge {
-    background: rgba(15, 35, 26, 0.82);
+    background: rgba(12, 30, 22, 0.85);
     backdrop-filter: blur(6px);
     color: #FFFFFF;
     padding: 5px 11px;
     border-radius: var(--kb-radius-pill);
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid rgba(82, 183, 136, 0.55);
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid rgba(82, 183, 136, 0.6);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -615,41 +583,58 @@
 
   .hud-reticle {
     flex: 1;
-    margin: 10px 14px;
+    margin: 8px 10px;
     border: 2px dashed rgba(216, 243, 220, 0.72);
-    border-radius: 12px;
-    position: relative;
+    border-radius: 13px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     padding-bottom: 6px;
   }
 
-  .hud-reticle-label {
-    background: rgba(15, 35, 26, 0.72);
+  /* แถบโชว์น้ำหนักพร้อมขายสดๆ บนหน้าจอกล้องแบบเรียลไทม์! */
+  .hud-realtime-weight-bar {
+    background: rgba(16, 42, 31, 0.90);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #52B788;
+    border-radius: 13px;
+    padding: 7px 11px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hud-rt-left {
+    font-size: 12.5px;
     color: #D8F3DC;
-    font-size: 11.5px;
-    padding: 2px 10px;
-    border-radius: 999px;
+  }
+
+  .hud-rt-kg {
+    font-size: 18px;
+    font-weight: 800;
+    color: #95D5B2;
   }
 
   .green-progress-track {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.22);
+    height: 5px;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 999px;
     overflow: hidden;
+    margin-top: 5px;
   }
 
   .green-progress-fill {
     height: 100%;
     width: 0%;
     background: linear-gradient(90deg, #52B788, #95D5B2);
-    transition: width 180ms ease-out;
+    transition: width 160ms ease-out;
   }
 
   .camera-btn-grid {
     display: grid;
-    grid-template-columns: 1.35fr auto auto;
+    grid-template-columns: 1.5fr auto auto;
     gap: 8px;
     margin-top: 10px;
   }
@@ -690,7 +675,7 @@
     padding: 10px 12px;
     border-radius: 13px;
     background: linear-gradient(135deg, #ECF8F0, #F8F9F4);
-    border: 1px solid rgba(45, 106, 79, 0.28);
+    border: 1px solid rgba(45, 106, 79, 0.3);
     font-size: 13.5px;
     color: var(--kb-ink);
   }
@@ -699,14 +684,137 @@
     display: block;
   }
 
-  /* ==================== Buttons & Micro-Interactions ==================== */
-  .btn {
+  /* ==================== Inputs & Buttons ==================== */
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--kb-deep);
+    margin-bottom: 5px;
+  }
+
+  .field-hint {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--kb-muted);
+    margin-top: -3px;
+    margin-bottom: 6px;
+  }
+
+  .kb-input, .kb-select {
+    width: 100%;
     min-height: 48px;
+    padding: 10px 13px;
+    border-radius: var(--kb-radius-btn);
+    border: 1.5px solid var(--kb-border-strong);
+    background: #FFFFFF;
+    color: var(--kb-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .kb-input:focus, .kb-select:focus {
+    border-color: var(--kb-leaf);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.25);
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .dim-x {
+    padding-bottom: 12px;
+    font-weight: 700;
+    color: var(--kb-muted);
+  }
+
+  .area-pill-box {
+    min-height: 48px;
+    padding: 6px 11px;
+    border-radius: var(--kb-radius-btn);
+    background: var(--kb-sage-soft);
+    border: 1px solid rgba(45, 106, 79, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 86px;
+  }
+
+  .area-pill-box .lbl { font-size: 11px; color: var(--kb-ink-secondary); }
+  .area-pill-box .val { font-size: 15px; font-weight: 800; color: var(--kb-deep); }
+
+  .pill-seg {
+    display: flex;
+    gap: 6px;
+    background: #EAEFE9;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 9px;
+  }
+
+  .pill-seg button {
+    flex: 1;
+    min-height: 42px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--kb-ink-secondary);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pill-seg button.active {
+    background: #FFFFFF;
+    color: var(--kb-deep);
+    box-shadow: 0 2px 8px rgba(27, 67, 50, 0.12);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .quick-chip {
+    min-height: 44px;
+    padding: 7px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--kb-border-strong);
+    background: #FFFFFF;
+    color: var(--kb-ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+  }
+
+  .quick-chip.active {
+    background: var(--kb-deep);
+    border-color: var(--kb-deep);
+    color: #FFFFFF;
+  }
+
+  .btn {
+    min-height: 50px;
     padding: 10px 14px;
     border-radius: var(--kb-radius-btn);
     border: none;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -714,7 +822,7 @@
     justify-content: center;
     gap: 7px;
     text-decoration: none;
-    transition: transform 130ms ease-out, background 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+    transition: transform 120ms ease-out, background 150ms ease;
     user-select: none;
   }
 
@@ -727,69 +835,92 @@
     transform: scale(0.97);
   }
 
-  .btn:disabled {
-    opacity: 0.58;
-    cursor: not-allowed;
-  }
+  .btn:disabled { opacity: 0.58; cursor: not-allowed; }
+  .btn-primary { background: var(--kb-leaf); color: #FFFFFF; box-shadow: 0 6px 16px rgba(45, 106, 79, 0.24); }
+  .btn-deep { background: var(--kb-deep); color: #FFFFFF; box-shadow: 0 6px 18px rgba(27, 67, 50, 0.25); }
+  .btn-gold { background: linear-gradient(135deg, #D4A373, #B57F50); color: #FFFFFF; }
+  .btn-outline { background: #FFFFFF; color: var(--kb-deep); border: 1.5px solid var(--kb-border-strong); }
+  .btn-soft { background: var(--kb-sage-soft); color: var(--kb-deep); border: 1px solid rgba(45, 106, 79, 0.24); }
+  .btn-danger-soft { background: var(--kb-danger-soft); color: var(--kb-danger); border: 1px solid rgba(197, 48, 48, 0.24); }
+  .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 13.5px; border-radius: 11px; }
+  .btn-block { width: 100%; }
 
-  .btn-primary {
-    background: var(--kb-leaf);
+  /* ==================== Sunlight Result Hero Card (อยู่ติดใต้กล้องเลย ไม่ต้องเลื่อนไกล!) ==================== */
+  .result-hero-card {
+    background: linear-gradient(145deg, #1B4332 0%, #122E22 65%, #204E3A 100%);
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(45, 106, 79, 0.24);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--kb-shadow-lg);
+    margin-bottom: 14px;
   }
 
-  .btn-primary:hover:not(:disabled) {
-    background: var(--kb-leaf-hover);
-  }
-
-  .btn-deep {
-    background: var(--kb-deep);
-    color: #FFFFFF;
-    box-shadow: 0 6px 18px rgba(27, 67, 50, 0.25);
-  }
-
-  .btn-gold {
-    background: linear-gradient(135deg, #D4A373, #BC8A5F);
-    color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(188, 138, 95, 0.28);
-  }
-
-  .btn-outline {
-    background: #FFFFFF;
-    color: var(--kb-deep);
-    border: 1.5px solid var(--kb-border-strong);
-  }
-
-  .btn-soft {
-    background: var(--kb-sage-soft);
-    color: var(--kb-deep);
-    border: 1px solid rgba(45, 106, 79, 0.22);
-  }
-
-  .btn-danger-soft {
-    background: var(--kb-danger-soft);
-    color: var(--kb-danger);
-    border: 1px solid rgba(197, 48, 48, 0.22);
-  }
-
-  .btn-sm {
-    min-height: 40px;
-    padding: 6px 12px;
+  .hero-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-size: 13.5px;
-    border-radius: 11px;
+    color: #D8F3DC;
   }
 
-  .btn-block {
+  .hero-net-wrap {
+    margin: 6px 0 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .hero-net-number {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #FFFFFF;
+  }
+
+  .hero-net-unit {
+    font-size: 20px;
+    font-weight: 700;
+    color: #95D5B2;
+  }
+
+  .hero-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .hero-stat .s-lbl { font-size: 11.5px; color: #B7E4C7; }
+  .hero-stat .s-val { font-size: 16px; font-weight: 800; color: #FFFFFF; margin-top: 1px; }
+  .hero-stat .s-val.loss { color: #FFD166; }
+
+  .btn-save-hero {
     width: 100%;
+    min-height: 58px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(27, 67, 50, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
-  /* ==================== Quick Touch Controls (N, W_ref, FT Error) ==================== */
+  /* ==================== Simple 3-Row Quick Controls ==================== */
   .touch-counter-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
     gap: 7px;
     align-items: center;
-    margin-top: 6px;
+    margin-top: 5px;
   }
 
   .step-btn {
@@ -799,15 +930,14 @@
     background: #FFFFFF;
     color: var(--kb-deep);
     font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 16.5px;
+    font-weight: 800;
     cursor: pointer;
-    transition: transform 120ms ease-out, background 140ms ease;
   }
 
   .step-btn.plus {
     background: var(--kb-sage-soft);
-    border-color: rgba(45, 106, 79, 0.35);
+    border-color: rgba(45, 106, 79, 0.4);
   }
 
   .counter-center-box {
@@ -835,63 +965,40 @@
     padding: 0;
   }
 
-  .counter-unit {
-    font-size: 11px;
-    color: var(--kb-muted);
-    margin-top: -3px;
-  }
+  .counter-unit { font-size: 11px; color: var(--kb-muted); margin-top: -3px; }
 
-  /* S / M / L / XL Grade Selector Cards */
   .grade-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 8px 0 10px;
+    gap: 7px;
+    margin: 6px 0;
   }
 
   .grade-card {
-    min-height: 64px;
+    min-height: 62px;
     border-radius: 14px;
     border: 1.5px solid var(--kb-border-strong);
     background: #FFFFFF;
-    padding: 7px 4px;
+    padding: 6px 4px;
     text-align: center;
     cursor: pointer;
     position: relative;
     font-family: inherit;
-    transition: transform 120ms ease-out, border-color 150ms ease, background 150ms ease;
   }
 
   .grade-card.active {
     background: var(--kb-deep);
     border-color: var(--kb-deep);
     color: #FFFFFF;
-    box-shadow: 0 5px 14px rgba(27, 67, 50, 0.2);
   }
 
-  .grade-card .g-name {
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.15;
-  }
-
-  .grade-card .g-grams {
-    font-size: 12.5px;
-    opacity: 0.9;
-    margin-top: 2px;
-  }
-
+  .grade-card .g-name { font-size: 15px; font-weight: 800; }
+  .grade-card .g-grams { font-size: 12px; opacity: 0.9; margin-top: 2px; }
   .grade-calib-dot {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--kb-sage);
+    position: absolute; top: 5px; right: 5px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--kb-sage);
   }
 
-  /* Range Sliders (Thumb-Zone Friendly) */
   .kb-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -915,109 +1022,10 @@
     cursor: pointer;
   }
 
-  .kb-slider::-moz-range-thumb {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--kb-deep);
-    border: 3px solid #FFFFFF;
-    box-shadow: 0 3px 10px rgba(27, 67, 50, 0.35);
-    cursor: pointer;
-  }
-
-  /* ==================== Sunlight Hero Result Card ==================== */
-  .result-hero-card {
-    background: linear-gradient(145deg, #1B4332 0%, #133124 65%, #204E3A 100%);
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 18px 16px;
-    box-shadow: var(--kb-shadow-lg);
-    margin-bottom: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .hero-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13.5px;
-    color: #D8F3DC;
-  }
-
-  .hero-net-wrap {
-    margin: 8px 0 14px;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .hero-net-number {
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.5px;
-    color: #FFFFFF;
-  }
-
-  .hero-net-unit {
-    font-size: 19px;
-    font-weight: 700;
-    color: #95D5B2;
-  }
-
-  .hero-breakdown-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 10px;
-    margin-bottom: 13px;
-  }
-
-  .hero-stat .s-lbl {
-    font-size: 11.5px;
-    color: #B7E4C7;
-  }
-
-  .hero-stat .s-val {
-    font-size: 16px;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-top: 1px;
-  }
-
-  .hero-stat .s-val.loss {
-    color: #FFD166;
-  }
-
-  .btn-save-hero {
-    width: 100%;
-    min-height: 56px;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(135deg, #52B788 0%, #40916C 100%);
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: transform 130ms ease-out, filter 150ms ease;
-  }
-
-  .btn-save-hero:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  /* ==================== Tab 2: Reference Library & Scale FT Calculator ==================== */
+  /* ==================== Tab 2 & Tab 3 Surfaces ==================== */
   .ft-calc-card {
     background: linear-gradient(135deg, #FDF6EC 0%, #FFFFFF 100%);
-    border: 1.5px solid rgba(212, 163, 115, 0.45);
+    border: 1.5px solid rgba(212, 163, 115, 0.5);
   }
 
   .ft-result-box {
@@ -1029,6 +1037,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .ref-grid {
@@ -1047,7 +1057,7 @@
   }
 
   .ref-item-img {
-    height: 104px;
+    height: 100px;
     background: var(--kb-sage-soft);
     display: flex;
     align-items: center;
@@ -1056,34 +1066,19 @@
     overflow: hidden;
   }
 
-  .ref-item-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .ref-item-img img { width: 100%; height: 100%; object-fit: cover; }
 
   .ref-grade-tag {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    background: var(--kb-deep);
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 12.5px;
-    padding: 2px 9px;
-    border-radius: 999px;
+    position: absolute; top: 7px; left: 7px;
+    background: var(--kb-deep); color: #FFFFFF;
+    font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px;
   }
 
   .ref-item-body {
-    padding: 10px;
-    font-size: 13px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 10px; font-size: 13px; flex: 1;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
 
-  /* ==================== Tab 3: Dashboard & Scan History ==================== */
   .kpi-grid-3 {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr;
@@ -1096,7 +1091,6 @@
     border: 1px solid var(--kb-border-strong);
     border-radius: 16px;
     padding: 11px 10px;
-    box-shadow: var(--kb-shadow-sm);
   }
 
   .kpi-tile.primary {
@@ -1105,17 +1099,8 @@
     border-color: var(--kb-deep);
   }
 
-  .kpi-tile .k-lbl {
-    font-size: 12px;
-    opacity: 0.85;
-  }
-
-  .kpi-tile .k-val {
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-top: 3px;
-  }
+  .kpi-tile .k-lbl { font-size: 12px; opacity: 0.88; }
+  .kpi-tile .k-val { font-size: 21px; font-weight: 800; line-height: 1.2; margin-top: 3px; }
 
   .history-card {
     background: #FFFFFF;
@@ -1123,61 +1108,36 @@
     border-radius: 16px;
     padding: 12px;
     margin-bottom: 10px;
-    box-shadow: var(--kb-shadow-sm);
   }
 
-  .history-top {
-    display: flex;
-    gap: 11px;
-    align-items: flex-start;
-  }
+  .history-top { display: flex; gap: 11px; align-items: flex-start; }
 
   .history-thumb {
-    width: 68px;
-    height: 68px;
-    border-radius: 12px;
-    background: var(--kb-sage-soft);
-    border: 1px solid var(--kb-border);
-    flex-shrink: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    cursor: pointer;
+    width: 66px; height: 66px; border-radius: 12px;
+    background: var(--kb-sage-soft); border: 1px solid var(--kb-border);
+    flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer;
   }
 
-  .history-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .history-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
   .acc-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    background: #D8F3DC;
-    color: #1B4332;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: #D8F3DC; color: #1B4332;
   }
 
-  /* ==================== Bottom Tab Navigation (Thumb-Zone) ==================== */
+  /* ==================== Bottom Tab Navigation (มีเลขลำดับ ① ② ③ ④ + คำอธิบายย่อยชัดเจน!) ==================== */
   .bottom-tabbar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 0; right: 0; bottom: 0;
     z-index: 60;
-    background: rgba(255, 255, 255, 0.97);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--kb-border-strong);
+    border-top: 2px solid var(--kb-border-strong);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: 0 -6px 20px rgba(27, 67, 50, 0.06);
+    box-shadow: 0 -6px 22px rgba(27, 67, 50, 0.08);
   }
 
   .tabbar-inner {
@@ -1186,11 +1146,12 @@
     height: var(--kb-tabbar-h);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    padding: 4px 6px;
+    padding: 5px 6px;
+    gap: 4px;
   }
 
   .nav-tab-btn {
-    border: none;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--kb-muted);
     font-family: inherit;
@@ -1198,199 +1159,99 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    border-radius: 13px;
+    gap: 1px;
+    border-radius: 14px;
     cursor: pointer;
-    position: relative;
-    transition: color 160ms ease, background 160ms ease, transform 120ms ease-out;
+    padding: 3px 2px;
   }
 
-  .nav-tab-btn .t-icon {
-    font-size: 20px;
-    line-height: 1.1;
-  }
-
-  .nav-tab-btn .t-lbl {
-    font-size: 11.5px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .nav-tab-btn .t-icon { font-size: 19px; line-height: 1.05; }
+  .nav-tab-btn .t-lbl { font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1.15; }
+  .nav-tab-btn .t-sub { font-size: 9.5px; opacity: 0.82; white-space: nowrap; line-height: 1.1; }
 
   .nav-tab-btn.active {
-    color: var(--kb-deep);
-    background: var(--kb-sage-soft);
+    color: #FFFFFF;
+    background: var(--kb-deep);
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
   }
 
-  .nav-tab-btn.active .t-lbl {
-    font-weight: 800;
+  .nav-tab-btn.active .t-sub {
+    color: #B7E4C7;
+    opacity: 1;
   }
 
-  /* ==================== Floating Toast & Modal Bottom Sheet ==================== */
+  /* ==================== Toast & Modals ==================== */
   .toast-container {
     position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 50%; transform: translateX(-50%);
     bottom: calc(var(--kb-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
     z-index: 120;
-    width: calc(100% - 24px);
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    pointer-events: none;
+    width: calc(100% - 24px); max-width: 480px;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
   }
 
   .kb-toast {
     pointer-events: auto;
-    background: var(--kb-deep-dark);
-    color: #FFFFFF;
-    padding: 12px 15px;
-    border-radius: 14px;
-    font-size: 14.5px;
-    font-weight: 600;
+    background: var(--kb-deep-dark); color: #FFFFFF;
+    padding: 12px 15px; border-radius: 14px;
+    font-size: 14.5px; font-weight: 600;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    animation: toastSlideUp 220ms var(--kb-ease);
+    display: flex; align-items: center; gap: 10px;
   }
 
-  .kb-toast.error {
-    background: #9B2C2C;
-  }
-
-  .kb-toast.gold {
-    background: #6B4226;
-  }
-
-  @keyframes toastSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
+  .kb-toast.error { background: #9B2C2C; }
+  .kb-toast.gold { background: #6B4226; }
 
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(16, 40, 30, 0.55);
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(16, 40, 30, 0.58);
     backdrop-filter: blur(3px);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 12px;
+    display: none; align-items: flex-end; justify-content: center; padding: 12px;
   }
 
-  .modal-backdrop.open {
-    display: flex;
-  }
+  .modal-backdrop.open { display: flex; }
 
   .modal-sheet {
-    width: 100%;
-    max-width: 520px;
-    background: #FFFFFF;
+    width: 100%; max-width: 520px; background: #FFFFFF;
     border-radius: 22px;
     padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.22);
-    animation: sheetUp 240ms var(--kb-ease);
-    max-height: 88vh;
-    overflow-y: auto;
+    max-height: 88vh; overflow-y: auto;
   }
 
-  @keyframes sheetUp {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* ==================== Skeleton & Spinners ==================== */
   .spinner {
-    width: 18px;
-    height: 18px;
+    width: 18px; height: 18px;
     border: 2.5px solid rgba(255, 255, 255, 0.35);
-    border-top-color: #FFFFFF;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    display: inline-block;
+    border-top-color: #FFFFFF; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block;
   }
 
-  .spinner.dark {
-    border-color: rgba(27, 67, 50, 0.2);
-    border-top-color: var(--kb-deep);
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .skeleton-bar {
-    height: 16px;
-    border-radius: 8px;
+    height: 16px; border-radius: 8px;
     background: linear-gradient(90deg, #EAEFE9 25%, #F5F8F5 50%, #EAEFE9 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.3s infinite;
+    background-size: 200% 100%; animation: shimmer 1.3s infinite;
   }
 
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-  .empty-state {
-    text-align: center;
-    padding: 26px 16px;
-    color: var(--kb-muted);
-  }
+  .empty-state { text-align: center; padding: 24px 16px; color: var(--kb-muted); }
+  .empty-state .e-icon { font-size: 38px; margin-bottom: 6px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .divider { height: 1px; background: var(--kb-border); margin: 12px 0; }
 
-  .empty-state .e-icon {
-    font-size: 38px;
-    margin-bottom: 6px;
-  }
-
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .divider {
-    height: 1px;
-    background: var(--kb-border);
-    margin: 12px 0;
-  }
-
-  @media (max-width: 390px) {
-    .camera-btn-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .camera-btn-grid .btn-gallery-only {
-      grid-column: span 2;
-    }
-    .hero-net-number {
-      font-size: 38px;
-    }
-    .kpi-grid-3 {
-      grid-template-columns: 1fr 1fr;
-    }
-    .kpi-tile.primary {
-      grid-column: span 2;
-    }
+  @media (max-width: 410px) {
+    .camera-btn-grid { grid-template-columns: 1fr 1fr; }
+    .camera-btn-grid .btn-gallery-only { grid-column: span 2; }
+    .hero-net-number { font-size: 40px; }
+    .kpi-grid-3 { grid-template-columns: 1fr 1fr; }
+    .kpi-tile.primary { grid-column: span 2; }
+    .guide-steps-mini { grid-template-columns: 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -1409,142 +1270,188 @@
         </div>
         <div class="brand-text">
           <div class="brand-title">สแกนประเมินน้ำหนักผัก</div>
-          <div id="headerFarmName" class="brand-sub">สวนเกื้อบุญ • Smart Farm</div>
+          <div id="headerFarmName" class="brand-sub">สวนเกื้อบุญ • ใช้ง่ายใน 3 ขั้นตอน</div>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="btnAiBadge" class="ai-status-pill" onclick="App.switchTab('settings')">
+        <button type="button" id="btnAiBadge" class="ai-status-pill" onclick="App.switchTab('settings')" title="สถานะระบบวิเคราะห์ภาพ">
           <span id="aiBadgeIcon">🌿</span>
           <span id="aiBadgeText">โหมดใบเขียว</span>
         </button>
-        <button type="button" id="btnSunlightMode" class="icon-toggle-btn" title="สลับโหมดสู้แสงแดดกลางแจ้ง" aria-label="โหมดสู้แดด" onclick="App.toggleSunlightMode()">
+        <button type="button" id="btnSunlightMode" class="icon-toggle-btn" title="กดเพื่อเพิ่มความชัดกลางแดดจ้า" aria-label="โหมดสู้แดด" onclick="App.toggleSunlightMode()">
           ☀️
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== Main Content (4 Tabs) ==================== -->
+  <!-- ==================== Main Content (4 เมนูหลัก เรียงตามการใช้งานจริง) ==================== -->
   <main class="app-main">
 
     <!-- ==================================================================
-         แท็บที่ 1: 📸 สแกนคำนวณ (หน้าหลัก — จบครบในหน้าเดียว)
+         เมนูหลักที่ ①: 📸 สแกนหน้างาน (จุดเริ่มต้นใช้งานทุกวัน — 3 ขั้นง่ายๆ)
          ================================================================== -->
-    <section id="tab-scan" class="tab-view active" aria-label="สแกนคำนวณน้ำหนักผัก">
+    <section id="tab-scan" class="tab-view active" aria-label="เมนูที่ 1 สแกนหน้างาน">
 
-      <!-- แบนเนอร์แจ้งสลับออกนอกกรอบ Google Apps Script เพื่อเปิดกล้องจริง 100% (แสดงเฉพาะเมื่ออยู่ใน iframe) -->
+      <!-- แบนเนอร์แจ้งออกนอกกรอบ Google (แสดงเฉพาะเมื่อเปิดจากลิงก์เก่า script.google.com) -->
       <div id="iframeCameraBanner" class="iframe-cam-alert">
         <div>
-          <strong>📸 แนะนำเปิดโหมดกล้องจริงเต็มจอ:</strong> กรอบของ Google บล็อกกล้องสด กดปุ่มนี้เพื่อเปิดกล้องจริงถ่ายแปลงผักได้ทันทีครับ
+          <strong>📸 กดปุ่มนี้เพื่อเปิดกล้องจริงเต็มจอ:</strong> กรอบของ Google บล็อกกล้องสด
         </div>
         <a id="linkOpenTopCamera" href="https://chawaphon52639-dotcom.github.io/kuaboon-crop-scanner/" target="_top" class="btn btn-deep btn-sm" style="white-space:nowrap;">
-          🚀 เปิดหน้ากล้องจริงเต็มจอ
+          🚀 เปิดกล้องจริงเต็มจอ
         </a>
       </div>
 
-      <!-- 1. สวิตช์เลือกโหมดขนาดใหญ่ -->
-      <div class="mode-switch-grid" role="tablist" aria-label="โหมดการสแกน">
-        <button type="button" id="btnModePlot" class="mode-btn active" onclick="App.setScanMode('PLOT')">
-          <span>🌱</span> <span>สแกนในแปลง</span>
-        </button>
-        <button type="button" id="btnModeCrate" class="mode-btn" onclick="App.setScanMode('CRATE')">
-          <span>🧺</span> <span>สแกนในกระบะ</span>
-        </button>
+      <!-- กล่องแนะนำจุดเริ่มต้น (บอกทันทีว่าต้องทำอะไร 1 -> 2 -> 3 พับเก็บได้) -->
+      <div class="guide-intro-card">
+        <div class="guide-intro-title">
+          <span>🧭 จุดเริ่มต้น: ใช้งานหน้าแปลงง่ายๆ แค่ 3 ขั้นตอน</span>
+          <button type="button" id="btnToggleGuide" class="btn btn-outline btn-sm" style="min-height:30px;padding:2px 9px;font-size:12px;" onclick="App.toggleQuickGuide()">ซ่อน</button>
+        </div>
+        <div id="quickGuideBody">
+          <div class="guide-steps-mini">
+            <div class="guide-mini-box">
+              <strong>ขั้นที่ 1 • เลือกผัก</strong>
+              จิ้มเลือก "ในแปลง" หรือ "ในกระบะ" แล้วจิ้มเลือกชนิดผัก
+            </div>
+            <div class="guide-mini-box">
+              <strong>ขั้นที่ 2 • เปิดกล้องส่อง</strong>
+              ส่องกล้องดูน้ำหนักกิโลสดๆ บนจอ แล้วกดล็อกภาพ
+            </div>
+            <div class="guide-mini-box">
+              <strong>ขั้นที่ 3 • กดบันทึก</strong>
+              ตรวจยอดกิโลพร้อมขายด้านล่าง (กด −/+ ปรับได้) แล้วบันทึก
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--kb-ink-secondary);margin-top:7px;">
+            💡 <em>หมายเหตุวันแรก: หากต้องการเพิ่มชื่อแปลงใหม่ กดเมนู <strong>④ ตั้งค่าแปลง</strong> ด้านล่าง หรือเทียบน้ำหนักผักบนตาชั่งที่เมนู <strong>② ชั่งต้นแบบ</strong></em>
+          </div>
+        </div>
       </div>
 
-      <!-- 2. เลือกชนิดผัก + แสดงต้นแบบอ้างอิง -->
+      <!-- ==================== ขั้นที่ 1: เลือกจุดที่จะสแกน ชนิดผัก และแปลง ==================== -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🥬 1. เลือกชนิดผักที่จะประเมิน</h2>
-          <span id="selectedVegFtBadge" class="card-badge gold num">FT Error 14%</span>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge start">🟢 จุดเริ่ม • ขั้นที่ 1 จาก 3</span>
+            <span id="selectedVegFtBadge" class="card-badge gold num">หักใบล่าง 14%</span>
+          </div>
+          <h2 class="card-title">เลือกจุดที่จะสแกน และ ชนิดผัก</h2>
+          <p class="step-desc">1) จิ้มเลือกว่าส่องผักในแปลงหรือในกระบะ ➔ 2) จิ้มเลือกผัก ➔ 3) เลือกชื่อแปลง</p>
         </div>
+
+        <!-- 1.1 สวิตช์เลือกโหมด พร้อมคำอธิบายชัดเจนในปุ่ม -->
+        <div class="mode-switch-grid" role="tablist" aria-label="เลือกจุดสแกน">
+          <button type="button" id="btnModePlot" class="mode-btn active" onclick="App.setScanMode('PLOT')">
+            <span class="m-main">🌱 สแกนในแปลงปลูก</span>
+            <span class="m-sub">ประเมินน้ำหนักทั้งแปลงก่อนตัด</span>
+          </button>
+          <button type="button" id="btnModeCrate" class="mode-btn" onclick="App.setScanMode('CRATE')">
+            <span class="m-main">🧺 สแกนในกระบะ</span>
+            <span class="m-sub">นับหัวผักที่ตัดใส่กระบะแล้ว</span>
+          </button>
+        </div>
+
+        <!-- 1.2 ปุ่มเลือกชนิดผัก ครบ 8 ชนิด เห็นน้ำหนักต่อต้นบนปุ่มทันที -->
+        <label class="field-label">จิ้มเลือกชนิดผัก (ตัวเลขในวงเล็บ = น้ำหนักต้นแบบก่อนเด็ดใบ)</label>
         <div id="vegPillBar" class="veg-pill-scroll">
-          <div class="skeleton-bar" style="width:100%;height:44px;"></div>
+          <div class="skeleton-bar" style="width:100%;height:48px;"></div>
         </div>
-        <div id="selectedVegRefStrip" class="veg-ref-strip">
-          <div id="vegStripThumb" class="veg-ref-thumb">🥬</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:700;color:var(--kb-deep);" id="vegStripTitle">กรีนโอ๊ค • ต้นแบบมาตรฐาน</div>
-            <div class="num" style="font-size:12.5px;color:var(--kb-ink-secondary);" id="vegStripSub">
-              S 90g • M 130g • L 170g • XL 215g (ก่อนเด็ดใบล่าง)
+
+        <!-- แถบข้อมูลต้นแบบย่อ (ซ่อนรายละเอียดซับซ้อน แต่กดไปเทียบชั่งได้) -->
+        <div id="selectedVegRefStrip" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-sage-soft);padding:8px 11px;border-radius:12px;margin-bottom:11px;font-size:13px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span id="vegStripThumb" style="font-size:20px;">🥬</span>
+            <div style="min-width:0;">
+              <strong id="vegStripTitle" style="color:var(--kb-deep);display:block;line-height:1.25;">กรีนโอ๊ค</strong>
+              <span id="vegStripSub" class="num" style="font-size:12px;color:var(--kb-ink-secondary);">S 90g • M 130g • L 170g • XL 215g</span>
             </div>
           </div>
-          <button type="button" class="btn btn-soft btn-sm" onclick="App.openCalibrateForCurrentVeg()">⚖️ เทียบชั่ง</button>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:12px;flex-shrink:0;" onclick="App.openCalibrateForCurrentVeg()">
+            ⚖️ แก้น้ำหนักต้นแบบ
+          </button>
+        </div>
+
+        <!-- 1.3 เลือกแปลงหรือกระบะในช่องเดียวจบ! -->
+        <label class="field-label" id="dimSectionTitle" for="plotSelect">เลือกแปลงปลูกที่จะสแกน</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="plotSelect" class="kb-select" style="flex:1;" onchange="App.onPlotSelectChange()"></select>
+          <span class="card-badge num" id="areaHeaderBadge" style="padding:8px 11px;font-size:13px;white-space:nowrap;">12.00 ตร.ม.</span>
+        </div>
+
+        <!-- พับเก็บช่องแก้ขนาด กว้าง×ยาว / กรอบส่อง ไม่ให้รกตาสำหรับการใช้งานปกติ -->
+        <button type="button" class="drawer-toggle-btn" onclick="App.toggleDrawer('dimAdvancedDrawer', 'dimDrawerArrow')">
+          <span>⚙️ เปลี่ยนขนาด กว้าง × ยาว หรือกรอบส่องเอง (กดเมื่อต้องการปรับ)</span>
+          <span id="dimDrawerArrow">▼</span>
+        </button>
+
+        <div id="dimAdvancedDrawer" class="drawer-body">
+          <div class="dim-grid">
+            <div>
+              <label class="field-label" for="inputWidthM">กว้าง (เมตร)</label>
+              <input type="number" id="inputWidthM" class="kb-input num" step="0.05" min="0.1" value="1.20" oninput="App.onDimensionChange()" />
+            </div>
+            <div class="dim-x">×</div>
+            <div>
+              <label class="field-label" for="inputLengthM">ยาว (เมตร)</label>
+              <input type="number" id="inputLengthM" class="kb-input num" step="0.1" min="0.1" value="10.00" oninput="App.onDimensionChange()" />
+            </div>
+            <div class="area-pill-box">
+              <span class="lbl">พื้นที่รวม</span>
+              <span id="displayTotalAreaSqM" class="val num">12.00 ตร.ม.</span>
+            </div>
+          </div>
+
+          <div id="plotCalcSubPanel" style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--kb-border-strong);">
+            <label class="field-label">วิธีคิดจำนวนต้นทั้งแปลง</label>
+            <div class="pill-seg">
+              <button type="button" id="btnPlotMethodFrame" class="active" onclick="App.setPlotCountMethod('FRAME')">
+                🔲 ส่องกรอบตัวแทน (เช่น 1×1 ม.)
+              </button>
+              <button type="button" id="btnPlotMethodDensity" onclick="App.setPlotCountMethod('DENSITY')">
+                🕳️ คิดจากระยะหลุมปลูก
+              </button>
+            </div>
+
+            <div id="panelMethodFrame">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:13px;font-weight:600;">ขนาดพื้นที่ในกรอบกล้อง (ตร.ม.):</span>
+                <input type="number" id="inputSampleAreaSqM" class="kb-input num" style="width:105px;min-height:38px;padding:5px 8px;text-align:center;" step="0.05" min="0.1" value="1.00" oninput="App.onSampleAreaChange()" />
+              </div>
+              <div class="chip-row">
+                <button type="button" class="quick-chip num" data-sample="0.25" onclick="App.setQuickSampleArea(0.25)">0.5×0.5 ม.</button>
+                <button type="button" class="quick-chip num active" data-sample="1" onclick="App.setQuickSampleArea(1.0)">1×1 ม. (มาตรฐาน)</button>
+                <button type="button" class="quick-chip num" data-sample="1.2" onclick="App.setQuickSampleArea(1.2)">1.2×1 ม.</button>
+                <button type="button" class="quick-chip num" data-sample="FULL" onclick="App.setQuickSampleArea('FULL')">ส่องเต็มแปลง</button>
+              </div>
+            </div>
+
+            <div id="panelMethodDensity" style="display:none;">
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="inputPlantsPerSqM">หลุมปลูก / ตร.ม.</label>
+                  <input type="number" id="inputPlantsPerSqM" class="kb-input num" step="1" min="1" value="16" oninput="App.recalculateFromDensity()" />
+                </div>
+                <div>
+                  <label class="field-label" for="inputEmptyHolePct">หลุมว่าง / ต้นเสีย (%)</label>
+                  <input type="number" id="inputEmptyHolePct" class="kb-input num" step="1" min="0" max="90" value="5" oninput="App.recalculateFromDensity()" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 3. เลือกแปลง/กระบะ และขนาด กว้าง × ยาว -->
+      <!-- ==================== ขั้นที่ 2: เปิดกล้องส่องดูน้ำหนักสดแบบเรียลไทม์ ==================== -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title" id="dimSectionTitle">📐 2. ขนาดแปลงปลูก (กว้าง × ยาว)</h2>
-          <span class="card-badge num" id="areaHeaderBadge">12.00 ตร.ม.</span>
-        </div>
-
-        <label class="field-label" for="plotSelect">เลือกแปลง/กระบะที่บันทึกไว้ หรือกำหนดขนาดเอง</label>
-        <select id="plotSelect" class="kb-select" onchange="App.onPlotSelectChange()"></select>
-
-        <div class="dim-grid">
-          <div>
-            <label class="field-label" for="inputWidthM">กว้าง (เมตร)</label>
-            <input type="number" id="inputWidthM" class="kb-input num" step="0.05" min="0.1" value="1.20" oninput="App.onDimensionChange()" />
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge">📸 ขั้นที่ 2 จาก 3 • คำนวณสดเรียลไทม์</span>
+            <span id="visionEngineTag" class="card-badge">รอกดเปิดกล้อง</span>
           </div>
-          <div class="dim-x">×</div>
-          <div>
-            <label class="field-label" for="inputLengthM">ยาว (เมตร)</label>
-            <input type="number" id="inputLengthM" class="kb-input num" step="0.1" min="0.1" value="10.00" oninput="App.onDimensionChange()" />
-          </div>
-          <div class="area-pill-box">
-            <span class="lbl">พื้นที่รวม</span>
-            <span id="displayTotalAreaSqM" class="val num">12.00 ตร.ม.</span>
-          </div>
-        </div>
-
-        <!-- ตัวเลือกย่อยเฉพาะโหมดสแกนในแปลง -->
-        <div id="plotCalcSubPanel" class="submode-box">
-          <div class="pill-seg">
-            <button type="button" id="btnPlotMethodFrame" class="active" onclick="App.setPlotCountMethod('FRAME')">
-              🔲 ส่องกรอบตัวแทน
-            </button>
-            <button type="button" id="btnPlotMethodDensity" onclick="App.setPlotCountMethod('DENSITY')">
-              🕳️ คำนวณจากระยะหลุมปลูก
-            </button>
-          </div>
-
-          <!-- โหมดกรอบตัวแทน -->
-          <div id="panelMethodFrame">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span class="field-label" style="margin:0;">พื้นที่กรอบที่กล้องส่อง (ตร.ม.)</span>
-              <input type="number" id="inputSampleAreaSqM" class="kb-input num" style="width:110px;min-height:40px;padding:6px 10px;text-align:center;" step="0.05" min="0.1" value="1.00" oninput="App.onSampleAreaChange()" />
-            </div>
-            <div class="chip-row">
-              <button type="button" class="quick-chip num" data-sample="0.25" onclick="App.setQuickSampleArea(0.25)">0.5×0.5 ม. (0.25)</button>
-              <button type="button" class="quick-chip num active" data-sample="1" onclick="App.setQuickSampleArea(1.0)">1.0×1.0 ม. (1.0)</button>
-              <button type="button" class="quick-chip num" data-sample="1.2" onclick="App.setQuickSampleArea(1.2)">1.2×1.0 ม. (1.2)</button>
-              <button type="button" class="quick-chip num" data-sample="FULL" onclick="App.setQuickSampleArea('FULL')">เต็มแปลง</button>
-            </div>
-          </div>
-
-          <!-- โหมดระยะหลุมปลูกมาตรฐาน -->
-          <div id="panelMethodDensity" style="display:none;">
-            <div class="two-col">
-              <div>
-                <label class="field-label" for="inputPlantsPerSqM">จำนวนหลุมมาตรฐาน / ตร.ม.</label>
-                <input type="number" id="inputPlantsPerSqM" class="kb-input num" step="1" min="1" value="16" oninput="App.recalculateFromDensity()" />
-              </div>
-              <div>
-                <label class="field-label" for="inputEmptyHolePct">หักหลุมว่าง / ต้นเสีย (%)</label>
-                <input type="number" id="inputEmptyHolePct" class="kb-input num" step="1" min="0" max="90" value="5" oninput="App.recalculateFromDensity()" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. หน้าจอกล้องอัจฉริยะ (Hybrid Live Camera + Native Fallback) -->
-      <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">📸 3. สแกนภาพผักด้วยกล้องอัจฉริยะ</h2>
-          <span id="visionEngineTag" class="card-badge">พร้อมสแกน</span>
+          <h2 class="card-title">เปิดกล้องส่องผัก (คำนวณกิโลสดๆ บนจอทันที!)</h2>
+          <p class="step-desc">กดปุ่มเปิดกล้องแล้วถือส่องไปที่ผัก ตัวเลขต้นและกิโลกรัมพร้อมขายจะขึ้นสดๆ บนจอกล้อง เมื่อได้มุมที่ชัดให้กด <strong>"ล็อกภาพนี้"</strong> เพื่อไปขั้นที่ 3</p>
         </div>
 
         <div class="camera-stage" id="cameraStage">
@@ -1552,14 +1459,17 @@
           <canvas id="photoCanvas" style="display:none;"></canvas>
           <canvas id="greenMaskCanvas"></canvas>
 
-          <div id="cameraPlaceholder" class="camera-placeholder" onclick="App.handleLiveCameraBtn()" style="cursor:pointer;">
-            <div class="cam-hero-icon">📸</div>
-            <div id="camPlaceholderTitle" style="font-size:16.5px;font-weight:700;">แตะเพื่อเปิดกล้องจริงสแกนผักสด</div>
-            <div id="camPlaceholderSub" style="font-size:12.5px;opacity:0.88;margin-top:4px;max-width:340px;">
-              เปิดกล้องหลังสดแบบเรียลไทม์พร้อมกรอบเล็งและตัววัดใบสีเขียว (ไม่เด้งไปหน้าคลังรูป)
+          <div id="cameraPlaceholder" class="camera-placeholder" onclick="App.handleLiveCameraBtn()">
+            <div class="cam-hero-btn-big">
+              <span>📸</span> <span>แตะตรงนี้เพื่อเปิดกล้องส่องผัก</span>
+            </div>
+            <div id="camPlaceholderTitle" style="font-size:15px;font-weight:700;">ส่องปุ๊บ เห็นจำนวนต้นและกิโลกรัมพร้อมขายแบบเรียลไทม์ทันที</div>
+            <div id="camPlaceholderSub" style="font-size:12.5px;opacity:0.85;margin-top:3px;max-width:340px;">
+              (หรือหากถ่ายรูปเก็บไว้แล้ว กดปุ่ม "🖼️ รูปที่เก็บไว้" ด้านล่าง)
             </div>
           </div>
 
+          <!-- จอแสดงตัวเลขเรียลไทม์บนกล้องขณะส่อง! -->
           <div class="camera-hud">
             <div class="hud-top-bar">
               <div class="green-meter-badge num">
@@ -1567,289 +1477,326 @@
                 <span>ใบสีเขียว: <strong id="liveGreenPct">0.0</strong>%</span>
               </div>
               <div id="hudFrameHint" class="green-meter-badge num" style="font-size:12px;">
-                กรอบ 1.00 ตร.ม.
+                ส่องกรอบ 1.00 ตร.ม.
               </div>
             </div>
+
             <div class="hud-reticle">
-              <span id="hudReticleText" class="hud-reticle-label">เล็งให้เห็นทรงพุ่มผักเต็มกรอบสัดส่วน</span>
+              <span id="hudReticleText" style="background:rgba(15,35,26,0.75);color:#D8F3DC;font-size:12px;padding:3px 11px;border-radius:999px;">
+                เล็งให้เห็นหัวผักเต็มกรอบเส้นประ
+              </span>
             </div>
-            <div class="green-progress-track">
-              <div id="greenProgressFill" class="green-progress-fill"></div>
+
+            <div>
+              <div class="hud-realtime-weight-bar num">
+                <div class="hud-rt-left" id="hudLiveCountText">ประเมินสด: <strong>192 ต้น</strong></div>
+                <div class="hud-rt-kg">พร้อมขาย <span id="hudLiveNetKg">21.47</span> กก.</div>
+              </div>
+              <div class="green-progress-track">
+                <div id="greenProgressFill" class="green-progress-fill"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- ปุ่มควบคุมกล้องจริง WebRTC (แยกปุ่มกล้องจริงออกจากปุ่มคลังรูปชัดเจน) -->
+        <!-- ปุ่มกล้องขนาดใหญ่เข้าใจง่าย -->
         <div class="camera-btn-grid">
           <button type="button" id="btnLiveCamera" class="btn btn-primary" onclick="App.handleLiveCameraBtn()">
             <span id="liveCamBtnIcon">📸</span>
-            <span id="liveCamBtnText">เปิดกล้องจริงสแกนผัก</span>
+            <span id="liveCamBtnText">เปิดกล้องส่องผักสด</span>
           </button>
 
           <button type="button" id="btnSwitchCamera" class="btn btn-soft" onclick="App.switchCameraFacing()" title="สลับกล้องหลัง / กล้องหน้า">
             🔄 สลับกล้อง
           </button>
 
-          <label for="galleryFileInput" class="btn btn-outline btn-gallery-only" style="margin:0;" title="เลือกรูปภาพที่ถ่ายเก็บไว้ในเครื่อง">
+          <label for="galleryFileInput" class="btn btn-outline btn-gallery-only" style="margin:0;">
             🖼️ รูปที่เก็บไว้
           </label>
           <input type="file" id="galleryFileInput" accept="image/*" hidden onchange="App.onPhotoFileSelected(event)" />
         </div>
 
-        <!-- แถบเครื่องมือหลังถ่ายภาพ -->
+        <!-- แถบเครื่องมือเสริมหลังล็อกภาพ -->
         <div id="visionActionStrip" class="vision-strip">
+          <button type="button" class="btn btn-primary btn-sm" onclick="App.restartLiveCamera()">
+            🎥 เปิดกล้องส่องใหม่
+          </button>
           <button type="button" id="btnToggleMask" class="btn btn-soft btn-sm" onclick="App.toggleGreenMask()">
-            👁️ ดูเลเยอร์จับใบเขียว
+            👁️ ดูพื้นที่ใบเขียวที่จับได้
           </button>
           <button type="button" id="btnRunGemini" class="btn btn-gold btn-sm" onclick="App.runGeminiVisionAnalysis()">
-            ✨ วิเคราะห์แม่นยำด้วย Gemini AI
+            ✨ ให้ Gemini AI ช่วยนับซ้ำ
           </button>
           <button type="button" class="btn btn-outline btn-sm" onclick="App.clearCapturedPhoto()">
-            🔄 ถ่ายใหม่
+            ✕ ล้างรูป
           </button>
         </div>
 
-        <!-- กล่องสรุปคำวิเคราะห์ AI / Canvas -->
         <div id="aiAnalysisBanner" class="ai-note-banner"></div>
       </div>
 
-      <!-- 5. แผงปรับค่าไวแบบไม่ต้องพิมพ์ (Quick Touch Controls) -->
+      <!-- ==================== ขั้นที่ 3: ดูยอดกิโลพร้อมขาย ปรับง่ายๆ & กดบันทึก ==================== -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🎛️ 4. ปรับละเอียดไวด้วยนิ้วโป้ง</h2>
-          <span class="card-badge">คำนวณสดทันที</span>
-        </div>
-
-        <!-- 5.1 จำนวนต้นในกรอบ (แสดงเมื่ออยู่โหมดแปลง + กรอบตัวแทน) -->
-        <div id="frameCountSubRow" style="display:flex;align-items:center;justify-content:space-between;background:var(--kb-sage-soft);padding:8px 12px;border-radius:12px;margin-bottom:10px;">
-          <div>
-            <div style="font-size:13px;font-weight:700;color:var(--kb-deep);">ต้นที่พบในกรอบส่อง (<span id="lblSampleAreaInline" class="num">1.00</span> ตร.ม.)</div>
-            <div style="font-size:11.5px;color:var(--kb-ink-secondary);">คูณขยายเป็นจำนวนต้นทั้งแปลงอัตโนมัติ</div>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge">✅ ขั้นที่ 3 จาก 3 • สรุปผล & บันทึก</span>
+            <span class="card-badge">จบขั้นสุดท้าย</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm num" style="min-width:42px;" onclick="App.adjustFrameCount(-1)">−1</button>
-            <strong id="displayFrameCount" class="num" style="font-size:19px;min-width:34px;text-align:center;color:var(--kb-deep);">16</strong>
-            <button type="button" class="btn btn-primary btn-sm num" style="min-width:42px;" onclick="App.adjustFrameCount(1)">+1</button>
+          <h2 class="card-title">ตรวจยอดกิโลพร้อมขาย และ กดบันทึก</h2>
+          <p class="step-desc">ดูตัวเลขกิโลกรัมในกล่องสีเขียวเข้มด้านล่าง หากจำนวนต้นหรือขนาดผักต่างจากที่เห็น กดปุ่ม <strong>− / +</strong> ปรับแก้ตัวเลขได้ทันทีครับ</p>
+        </div>
+
+        <!-- โชว์การ์ดผลลัพธ์ตัวเลขใหญ่ขึ้นมาข้างบนสุดของขั้นที่ 3 เลย เห็นชัดทันที! -->
+        <div class="result-hero-card" id="resultHeroCard">
+          <div class="hero-top-row">
+            <span>✨ น้ำหนักสุทธิพร้อมขายจริง (หักใบล่างออกแล้ว)</span>
+            <span id="resVegPlotTag" style="font-weight:700;">กรีนโอ๊ค • แปลง A1</span>
           </div>
-        </div>
-
-        <!-- จำนวนต้นรวมทั้งหมด N -->
-        <label class="field-label" id="lblTotalPlantsControl">จำนวนต้นรวมทั้งหมดในแปลง (N ต้น)</label>
-        <div class="touch-counter-row">
-          <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-10)">−10</button>
-          <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-1)">−1</button>
-          <div class="counter-center-box">
-            <input type="number" id="inputTotalPlantsN" class="num" min="0" step="1" value="192" oninput="App.onManualTotalPlantsInput()" />
-            <span class="counter-unit">ต้นรวม</span>
+          <div class="hero-net-wrap">
+            <div id="resNetWeightKg" class="hero-net-number num">21.47</div>
+            <div class="hero-net-unit">กิโลกรัม</div>
           </div>
-          <button type="button" class="step-btn plus num" onclick="App.adjustTotalPlants(1)">+1</button>
-          <button type="button" class="step-btn plus num" onclick="App.adjustTotalPlants(10)">+10</button>
-        </div>
 
-        <div class="divider"></div>
-
-        <!-- 5.2 ขนาดเทียบต้นแบบชั่งจริง (W_ref กรัม/ต้น) -->
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span class="field-label" style="margin:0;">ขนาดเทียบต้นแบบก่อนเด็ดใบ (กรัม/ต้น)</span>
-          <strong class="num" style="font-size:16px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
-        </div>
-
-        <div id="sizeGradeCards" class="grade-grid"></div>
-
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm num" onclick="App.adjustRefGrams(-5)">−5g</button>
-          <input type="range" id="sliderRefGrams" class="kb-slider" min="30" max="500" step="1" value="130" oninput="App.onRefGramsSlider(this.value)" style="margin:0;flex:1;" />
-          <button type="button" class="btn btn-outline btn-sm num" onclick="App.adjustRefGrams(5)">+5g</button>
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- 5.3 แถบเลื่อนและโหมดคำนวณ FT ERROR (การเด็ดใบล่าง 2-3 ใบทิ้ง) -->
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <span class="field-label" style="margin:0;color:var(--kb-gold-ink);font-weight:700;">
-            🍂 หักค่า FT ERROR (เด็ดใบล่าง/ตัดโคน)
-          </span>
-          <strong id="displayFtPctLabel" class="num" style="font-size:17px;color:var(--kb-gold-ink);">14.0%</strong>
-        </div>
-
-        <div class="pill-seg">
-          <button type="button" id="btnFtModePct" class="active" onclick="App.setFtCalcMode('PCT')">
-            โหมดเปอร์เซ็นต์ (%)
-          </button>
-          <button type="button" id="btnFtModeLeaf" onclick="App.setFtCalcMode('LEAF')">
-            โหมดรายใบ (ใบ × กรัม)
-          </button>
-        </div>
-
-        <!-- โหมดเปอร์เซ็นต์ -->
-        <div id="panelFtModePct">
-          <div class="chip-row">
-            <button type="button" class="quick-chip num" data-ft="10" onclick="App.setQuickFtPct(10, 'เด็ด 1-2 ใบ')">เด็ด 1–2 ใบ (10%)</button>
-            <button type="button" class="quick-chip num" data-ft="15" onclick="App.setQuickFtPct(15, 'ปกติ 2-3 ใบ')">ปกติ 2–3 ใบ (15%)</button>
-            <button type="button" class="quick-chip num" data-ft="22" onclick="App.setQuickFtPct(22, 'เด็ด 3-4 ใบ')">เด็ด 3–4 ใบ (22%)</button>
-            <button type="button" id="btnBreedDefaultFt" class="quick-chip num active" onclick="App.resetToBreedDefaultFt()">ค่าพันธุ์นี้ (14%)</button>
-          </div>
-          <input type="range" id="sliderFtErrorPct" class="kb-slider" min="0" max="35" step="0.5" value="14" oninput="App.onFtSliderInput(this.value)" />
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--kb-muted);" class="num">
-            <span>0% (ไม่เด็ดใบ)</span>
-            <span>15% (มาตรฐาน 2–3 ใบ)</span>
-            <span>35% (ใบล่างเสียมาก)</span>
-          </div>
-        </div>
-
-        <!-- โหมดรายใบ -->
-        <div id="panelFtModeLeaf" style="display:none;">
-          <div class="two-col">
-            <div>
-              <label class="field-label">จำนวนใบล่างที่เด็ด / ต้น</label>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('leaves', -0.5)">−</button>
-                <input type="number" id="inputLeavesRemoved" class="kb-input num" style="text-align:center;" step="0.5" min="0" max="10" value="2.5" oninput="App.recalcLeafMode()" />
-                <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('leaves', 0.5)">+</button>
-              </div>
+          <div class="hero-breakdown-grid num">
+            <div class="hero-stat">
+              <div class="s-lbl">จำนวนต้นรวม</div>
+              <div id="resTotalPlantsN" class="s-val">192 ต้น</div>
             </div>
-            <div>
-              <label class="field-label">น้ำหนักเฉลี่ย (กรัม/ใบ)</label>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('grams', -0.5)">−</button>
-                <input type="number" id="inputGramsPerLeaf" class="kb-input num" style="text-align:center;" step="0.5" min="0.5" max="50" value="6.0" oninput="App.recalcLeafMode()" />
-                <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('grams', 0.5)">+</button>
-              </div>
+            <div class="hero-stat">
+              <div class="s-lbl">นน.ก่อนเด็ดใบ</div>
+              <div id="resGrossWeightKg" class="s-val">24.96 กก.</div>
+            </div>
+            <div class="hero-stat">
+              <div class="s-lbl">หักใบล่างทิ้ง</div>
+              <div id="resTrimLossKg" class="s-val loss">-3.49 กก.</div>
             </div>
           </div>
-          <div style="font-size:12.5px;color:var(--kb-ink-secondary);margin-top:7px;" id="leafModeSummaryText" class="num">
-            เด็ดออกเฉลี่ย 15.0 กรัม/ต้น (คิดเป็น FT Error 11.5%)
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. การ์ดผลลัพธ์ตัวเลขใหญ่สู้แดด -->
-      <div class="result-hero-card" id="resultHeroCard">
-        <div class="hero-top-row">
-          <span>✨ น้ำหนักสุทธิพร้อมขายจริง (หักใบล่างแล้ว)</span>
-          <span id="resVegPlotTag" style="font-weight:700;">กรีนโอ๊ค</span>
-        </div>
-        <div class="hero-net-wrap">
-          <div id="resNetWeightKg" class="hero-net-number num">21.46</div>
-          <div class="hero-net-unit">กิโลกรัม</div>
         </div>
 
-        <div class="hero-breakdown-grid num">
-          <div class="hero-stat">
-            <div class="s-lbl">จำนวนต้นรวม</div>
-            <div id="resTotalPlantsN" class="s-val">192 ต้น</div>
-          </div>
-          <div class="hero-stat">
-            <div class="s-lbl">ก่อนเด็ดใบล่าง</div>
-            <div id="resGrossWeightKg" class="s-val">24.96 กก.</div>
-          </div>
-          <div class="hero-stat">
-            <div class="s-lbl">หัก FT Error</div>
-            <div id="resTrimLossKg" class="s-val loss">-3.49 กก.</div>
+        <!-- แผงปรับง่ายๆ แค่ 3 ข้อที่คนหน้าแปลงใช้จริง -->
+        <div style="margin-bottom:12px;">
+          <label class="field-label" id="lblTotalPlantsControl">1) ปรับจำนวนต้นรวม (กด − เพื่อลด หรือ + เพื่อเพิ่ม)</label>
+          <div class="touch-counter-row">
+            <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-10)">−10</button>
+            <button type="button" class="step-btn num" onclick="App.adjustTotalPlants(-1)">−1</button>
+            <div class="counter-center-box">
+              <input type="number" id="inputTotalPlantsN" class="num" min="0" step="1" value="192" oninput="App.onManualTotalPlantsInput()" />
+              <span class="counter-unit">ต้นรวม</span>
+            </div>
+            <button type="button" class="step-btn plus num" onclick="App.adjustTotalPlants(1)">+1</button>
+            <button type="button" class="step-btn plus num" onclick="App.adjustTotalPlants(10)">+10</button>
           </div>
         </div>
 
-        <input type="text" id="inputScanNote" class="kb-input" placeholder="โน้ตสั้นๆ (เช่น พร้อมตัดส่งพรุ่งนี้เช้า / รุ่นที่ 4)" style="margin-bottom:11px;background:rgba(255,255,255,0.95);min-height:44px;font-size:14.5px;" />
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label class="field-label" style="margin:0;">2) ขนาดต้นผักที่เห็น (เทียบต้นแบบ)</label>
+            <strong class="num" style="font-size:14.5px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
+          </div>
+          <div id="sizeGradeCards" class="grade-grid"></div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label class="field-label" style="margin:0;color:var(--kb-gold-ink);">3) สภาพใบล่างที่ต้องเด็ดทิ้งก่อนชั่งขาย (FT Error)</label>
+            <strong id="displayFtPctLabel" class="num" style="font-size:15.5px;color:var(--kb-gold-ink);">14.0%</strong>
+          </div>
+          <div class="chip-row" id="simpleFtPresetRow">
+            <button type="button" class="quick-chip num" data-ft="10" onclick="App.setQuickFtPct(10, 'ใบสวย เด็ด 1-2 ใบ')">🌿 ใบสวย เด็ดน้อย (10%)</button>
+            <button type="button" id="btnBreedDefaultFt" class="quick-chip num active" onclick="App.resetToBreedDefaultFt()">👍 ปกติ 2–3 ใบ (14%)</button>
+            <button type="button" class="quick-chip num" data-ft="22" onclick="App.setQuickFtPct(22, 'ใบช้ำ เด็ด 3-4 ใบ')">🍂 ใบล่างช้ำ เด็ดเยอะ (22%)</button>
+          </div>
+        </div>
+
+        <!-- พับเก็บตัวปรับละเอียดขั้นสูง (ต้นในกรอบ, แถบเลื่อนกรัม, แถบเลื่อน %, โหมดรายใบ) ไม่ให้รกหน้าจอหลัก! -->
+        <button type="button" class="drawer-toggle-btn" style="margin-bottom:12px;" onclick="App.toggleDrawer('fineTuneAdvancedDrawer', 'fineTuneDrawerArrow')">
+          <span>🔧 ปรับละเอียดเพิ่มเติม (แถบเลื่อนกรัม / คำนวณรายใบ / ต้นในกรอบ)</span>
+          <span id="fineTuneDrawerArrow">▼</span>
+        </button>
+
+        <div id="fineTuneAdvancedDrawer" class="drawer-body" style="margin-bottom:14px;">
+          <!-- จำนวนต้นในกรอบส่อง -->
+          <div id="frameCountSubRow" style="display:flex;align-items:center;justify-content:space-between;background:var(--kb-sage-soft);padding:8px 11px;border-radius:11px;margin-bottom:10px;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--kb-deep);">จำนวนต้นเฉพาะในกรอบส่อง (<span id="lblSampleAreaInline" class="num">1.00</span> ตร.ม.)</div>
+              <div style="font-size:11.5px;color:var(--kb-ink-secondary);">ระบบคูณขยายเป็นจำนวนต้นทั้งแปลงให้</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm num" onclick="App.adjustFrameCount(-1)">−1</button>
+              <strong id="displayFrameCount" class="num" style="font-size:18px;min-width:30px;text-align:center;">16</strong>
+              <button type="button" class="btn btn-primary btn-sm num" onclick="App.adjustFrameCount(1)">+1</button>
+            </div>
+          </div>
+
+          <!-- ปรับกรัมต่อต้นละเอียด -->
+          <label class="field-label">เลื่อนปรับน้ำหนักต่อต้นแบบละเอียด (กรัม/ต้น)</label>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+            <button type="button" class="btn btn-outline btn-sm num" onclick="App.adjustRefGrams(-5)">−5g</button>
+            <input type="range" id="sliderRefGrams" class="kb-slider" min="30" max="500" step="1" value="130" oninput="App.onRefGramsSlider(this.value)" style="margin:0;flex:1;" />
+            <button type="button" class="btn btn-outline btn-sm num" onclick="App.adjustRefGrams(5)">+5g</button>
+          </div>
+
+          <!-- โหมดคำนวณ FT Error % vs รายใบ -->
+          <label class="field-label">วิธีคิดน้ำหนักใบล่างที่เด็ดทิ้ง</label>
+          <div class="pill-seg">
+            <button type="button" id="btnFtModePct" class="active" onclick="App.setFtCalcMode('PCT')">
+              คิดเป็นเปอร์เซ็นต์ (%)
+            </button>
+            <button type="button" id="btnFtModeLeaf" onclick="App.setFtCalcMode('LEAF')">
+              คิดตามจำนวนใบ (ใบ × กรัม)
+            </button>
+          </div>
+
+          <div id="panelFtModePct">
+            <input type="range" id="sliderFtErrorPct" class="kb-slider" min="0" max="35" step="0.5" value="14" oninput="App.onFtSliderInput(this.value)" />
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--kb-muted);" class="num">
+              <span>0% (ไม่เด็ด)</span>
+              <span>15% (เด็ด 2–3 ใบ)</span>
+              <span>35% (เด็ดเยอะ)</span>
+            </div>
+          </div>
+
+          <div id="panelFtModeLeaf" style="display:none;">
+            <div class="two-col">
+              <div>
+                <label class="field-label">เด็ดออกกี่ใบ / ต้น</label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('leaves', -0.5)">−</button>
+                  <input type="number" id="inputLeavesRemoved" class="kb-input num" style="text-align:center;" step="0.5" min="0" max="10" value="2.5" oninput="App.recalcLeafMode()" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('leaves', 0.5)">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label">หนักใบละกี่กรัม</label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('grams', -0.5)">−</button>
+                  <input type="number" id="inputGramsPerLeaf" class="kb-input num" style="text-align:center;" step="0.5" min="0.5" max="50" value="6.0" oninput="App.recalcLeafMode()" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.adjustLeafMode('grams', 0.5)">+</button>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:var(--kb-ink-secondary);margin-top:7px;" id="leafModeSummaryText" class="num">
+              เด็ดออกเฉลี่ย 15.0 กรัม/ต้น (คิดเป็น FT Error 11.5%)
+            </div>
+          </div>
+        </div>
+
+        <input type="text" id="inputScanNote" class="kb-input" placeholder="พิมพ์หมายเหตุสั้นๆ (ถ้ามี เช่น พร้อมตัดพรุ่งนี้เช้า)" style="margin-bottom:11px;min-height:46px;font-size:14.5px;" />
 
         <button type="button" id="btnSaveScan" class="btn-save-hero" onclick="App.saveCurrentScan()">
           <span>💾</span>
-          <span>บันทึกผลประเมินลงระบบ</span>
+          <span>บันทึกยอดผักนี้ลงระบบ</span>
         </button>
+
+        <div style="text-align:center;font-size:12.5px;color:var(--kb-muted);margin-top:8px;">
+          เมื่อบันทึกเสร็จแล้ว ดูยอดรวมทุกแปลงหรือออกรายงาน PDF ได้ที่เมนู <strong>③ ยอดขายจริง & PDF</strong> ด้านล่าง
+        </div>
       </div>
 
     </section>
 
     <!-- ==================================================================
-         แท็บที่ 2: ⚖️ ต้นแบบชั่งจริง (Reference Calibration Library)
+         เมนูหลักที่ ②: ⚖️ ชั่งต้นแบบ (เทียบตาชั่งจริง 1 ต้น — มีป้ายบอกขั้นตอนชัดเจน)
          ================================================================== -->
-    <section id="tab-ref" class="tab-view" aria-label="คลังภาพต้นแบบชั่งจริง">
+    <section id="tab-ref" class="tab-view" aria-label="เมนูที่ 2 ชั่งต้นแบบ">
 
-      <!-- พิเศษ: เครื่องคิดเลขหาค่า FT Error จริงหน้าตาชั่ง -->
-      <div class="kb-card ft-calc-card">
-        <div class="card-head">
-          <h2 class="card-title">🧮 เครื่องคิดเลขหาค่า FT Error หน้าตาชั่ง</h2>
-          <span class="card-badge gold">แนะนำก่อนตัดขาย</span>
+      <div class="guide-intro-card">
+        <div class="guide-intro-title">
+          <span>💡 เมนู ② ชั่งต้นแบบ — หน้านี้เอาไว้ทำอะไร?</span>
         </div>
-        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-bottom:10px;">
-          ชั่งผัก 1 ต้นก่อนเด็ดใบล่าง ➔ เด็ดใบล่าง/ใบเสีย 2–3 ใบออกแล้วชั่งซ้ำ ระบบคำนวณ % FT Error จริงให้ทันที
+        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
+          ใช้ตอนเริ่มตัดผักรุ่นใหม่: ลองเอาผักจริง <strong>1 ต้น</strong> มาวางบนตาชั่ง <strong>ก่อนเด็ดใบล่าง</strong> และ <strong>หลังเด็ดใบล่าง 2–3 ใบ</strong> เพื่อให้แอปจำน้ำหนักผักจริงของสวนเกื้อบุญ (ไม่ต้องทำทุกวัน ทำเฉพาะตอนอยากอัปเดตน้ำหนักต้นแบบครับ)
+        </div>
+      </div>
+
+      <!-- ขั้นที่ 1 ของหน้าชั่งต้นแบบ: เครื่องคิดเลขหาค่า FT Error หน้าตาชั่ง -->
+      <div class="kb-card ft-calc-card">
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge start">🟢 จุดเริ่ม • ขั้นที่ 1</span>
+            <span class="card-badge gold">ทำหน้าตาชั่งดิจิทัล</span>
+          </div>
+          <h2 class="card-title">ชั่งผัก 1 ต้น เพื่อหาค่าหักใบล่าง (FT Error) จริง</h2>
+          <p class="step-desc">วางชั่งทั้งต้นก่อนเด็ดใบ ➔ เด็ดใบล่าง 2–3 ใบออกแล้วชั่งซ้ำ ระบบจะคิดเป็น % ให้เองอัตโนมัติ</p>
         </div>
 
         <div style="margin-bottom:9px;">
-          <label class="field-label" for="calcVegSelect">ชนิดผักที่ชั่งทดสอบ</label>
+          <label class="field-label" for="calcVegSelect">1) เลือกชนิดผักที่นำมาชั่ง</label>
           <select id="calcVegSelect" class="kb-select" onchange="App.onCalcFtInput()"></select>
         </div>
 
         <div class="two-col">
           <div>
-            <label class="field-label" for="calcGrossG">ก่อนเด็ดใบล่าง (กรัม)</label>
+            <label class="field-label" for="calcGrossG">2) นน.ก่อนเด็ดใบ (กรัม)</label>
             <input type="number" id="calcGrossG" class="kb-input num" value="150" min="1" step="1" oninput="App.onCalcFtInput()" />
           </div>
           <div>
-            <label class="field-label" for="calcNetG">หลังเด็ด 2–3 ใบ (กรัม)</label>
+            <label class="field-label" for="calcNetG">3) นน.หลังเด็ด 2–3 ใบ (กรัม)</label>
             <input type="number" id="calcNetG" class="kb-input num" value="128" min="1" step="1" oninput="App.onCalcFtInput()" />
           </div>
         </div>
 
         <div class="ft-result-box num">
           <div>
-            <div style="font-size:12.5px;color:var(--kb-muted);">น้ำหนักใบล่างที่หายไป: <strong id="calcLostG">22.0</strong> กรัม</div>
-            <div style="font-size:18px;font-weight:800;color:var(--kb-deep);">FT Error จริง = <span id="calcFtResultPct" style="color:var(--kb-gold-ink);">14.7%</span></div>
+            <div style="font-size:12.5px;color:var(--kb-muted);">เสียใบล่างไป: <strong id="calcLostG">22.0</strong> กรัม</div>
+            <div style="font-size:18px;font-weight:800;color:var(--kb-deep);">ต้องหักใบล่าง = <span id="calcFtResultPct" style="color:var(--kb-gold-ink);">14.7%</span></div>
           </div>
           <button type="button" id="btnApplyCalcFt" class="btn btn-gold btn-sm" onclick="App.saveCalculatedFtAsStandard()">
-            ✨ ตั้งเป็นค่ามาตรฐาน
+            ✨ บันทึกค่า % นี้ไว้ใช้เลย
           </button>
         </div>
 
         <button type="button" class="btn btn-soft btn-sm btn-block" onclick="App.sendCalcToRefForm()">
-          ⬇️ ส่งตัวเลขชุดนี้ลงฟอร์มบันทึกภาพต้นแบบด้านล่าง
+          ⬇️ ส่งตัวเลขนี้ลงไปบันทึกคู่กับรูปถ่ายในขั้นที่ 2 ด้านล่าง
         </button>
       </div>
 
-      <!-- ฟอร์มบันทึกภาพต้นแบบน้ำหนักต่อต้น 3 คลิก -->
+      <!-- ขั้นที่ 2 ของหน้าชั่งต้นแบบ: ถ่ายรูปเก็บไว้เทียบไซส์ S/M/L/XL -->
       <div class="kb-card" id="refFormCard">
-        <div class="card-head">
-          <h2 class="card-title">📸 บันทึกภาพต้นแบบชั่งจริง (3 คลิก)</h2>
-          <span class="card-badge">Reference Library</span>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge">📸 ขั้นที่ 2 (ถ้าต้องการเก็บรูปเทียบไซส์)</span>
+          </div>
+          <h2 class="card-title">บันทึกน้ำหนักและรูปต้นแบบ แยกไซส์ S / M / L / XL</h2>
+          <p class="step-desc">บันทึกว่าผักไซส์เล็ก กลาง ใหญ่ พิเศษ ของสวนเราหนักต้นละกี่กรัม</p>
         </div>
 
         <div class="two-col" style="margin-bottom:10px;">
           <div>
-            <label class="field-label" for="refVegSelect">1. ชนิดผัก</label>
+            <label class="field-label" for="refVegSelect">1) ชนิดผัก</label>
             <select id="refVegSelect" class="kb-select" onchange="App.onRefVegOrGradeChange()"></select>
           </div>
           <div>
-            <label class="field-label" for="refGradeSelect">ไซส์อ้างอิง</label>
+            <label class="field-label" for="refGradeSelect">เลือกขนาดไซส์</label>
             <select id="refGradeSelect" class="kb-select" onchange="App.onRefVegOrGradeChange()">
               <option value="S">ไซส์ S (ต้นเล็ก)</option>
-              <option value="M" selected>ไซส์ M (มาตรฐาน)</option>
+              <option value="M" selected>ไซส์ M (ขนาดกลางมาตรฐาน)</option>
               <option value="L">ไซส์ L (ต้นใหญ่)</option>
-              <option value="XL">ไซส์ XL (คัดพิเศษ)</option>
+              <option value="XL">ไซส์ XL (ใหญ่พิเศษ)</option>
             </select>
           </div>
         </div>
 
-        <!-- 2. ถ่ายรูปต้นแบบบนตาชั่ง -->
-        <label class="field-label">2. ถ่ายรูปต้นผักตัวอย่างบนตาชั่ง (วัดดัชนีใบเขียวอัตโนมัติ)</label>
+        <label class="field-label">2) ถ่ายรูปต้นผักบนตาชั่ง (ไม่บังคับ แต่ช่วยให้เทียบขนาดแม่นขึ้น)</label>
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
-          <div id="refPreviewBox" style="width:92px;height:92px;border-radius:14px;background:var(--kb-sage-soft);border:1.5px dashed var(--kb-leaf);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:28px;">
+          <div id="refPreviewBox" style="width:88px;height:88px;border-radius:14px;background:var(--kb-sage-soft);border:1.5px dashed var(--kb-leaf);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:28px;">
             ⚖️
           </div>
           <div style="flex:1;">
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="App.openRefLiveCameraModal()">📸 เปิดกล้องจริงถ่ายบนตาชั่ง</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="App.openRefLiveCameraModal()">📸 เปิดกล้องถ่ายบนตาชั่ง</button>
               <label for="refGalleryInput" class="btn btn-outline btn-sm" style="margin:0;">🖼️ รูปที่เก็บไว้</label>
               <input type="file" id="refGalleryInput" accept="image/*" hidden onchange="App.onRefPhotoSelected(event)" />
             </div>
-            <div class="num" style="font-size:12.5px;color:var(--kb-ink-secondary);margin-top:6px;">
-              ดัชนีทรงพุ่มสีเขียวภาพต้นแบบ: <strong id="refMeasuredGreenPct">48.0</strong>%
+            <div class="num" style="font-size:12px;color:var(--kb-ink-secondary);margin-top:6px;">
+              ความแน่นใบเขียวของต้นแบบ: <strong id="refMeasuredGreenPct">48.0</strong>%
             </div>
           </div>
         </div>
 
-        <!-- 3. น้ำหนักชั่งจริง -->
         <div class="two-col" style="margin-bottom:10px;">
           <div>
-            <label class="field-label" for="refGrossGrams">3. นน.ก่อนเด็ดใบ (กรัม/ต้น)</label>
+            <label class="field-label" for="refGrossGrams">3) นน.ก่อนเด็ดใบ (กรัม/ต้น)</label>
             <input type="number" id="refGrossGrams" class="kb-input num" min="5" step="1" value="130" oninput="App.syncRefFtFields('GROSS')" />
           </div>
           <div>
@@ -1860,29 +1807,34 @@
 
         <div class="two-col" style="margin-bottom:10px;">
           <div>
-            <label class="field-label" for="refFtErrorPct">ค่า FT Error ที่วัดได้ (%)</label>
+            <label class="field-label" for="refFtErrorPct">คิดเป็น % หักใบล่าง</label>
             <input type="number" id="refFtErrorPct" class="kb-input num" min="0" max="60" step="0.5" value="14.0" oninput="App.syncRefFtFields('PCT')" />
           </div>
           <div>
-            <label class="field-label" for="refCanopyCm">เส้นผ่านศูนย์กลางพุ่ม (ซม.)</label>
+            <label class="field-label" for="refCanopyCm">ความกว้างทรงพุ่ม (ซม.)</label>
             <input type="number" id="refCanopyCm" class="kb-input num" min="5" max="80" step="1" value="20" />
           </div>
         </div>
 
         <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;cursor:pointer;">
           <input type="checkbox" id="refApplyDefaultCheck" checked style="width:20px;height:20px;accent-color:var(--kb-leaf);" />
-          <span>ใช้ค่า FT Error นี้เป็นค่าเริ่มต้นของผักชนิดนี้ด้วย</span>
+          <span>ตั้งค่า % หักใบล่างนี้เป็นค่าหลักของผักชนิดนี้ด้วย</span>
         </label>
 
         <button type="button" id="btnSaveRefPlant" class="btn btn-deep btn-block" onclick="App.saveReferencePlantForm()">
-          💾 บันทึกต้นแบบชั่งจริงลงคลัง
+          💾 บันทึกต้นแบบไซส์นี้เก็บไว้
+        </button>
+
+        <button type="button" class="btn btn-soft btn-block" style="margin-top:8px;" onclick="App.switchTab('scan')">
+          ✅ ชั่งต้นแบบเสร็จแล้ว ➔ ไปหน้า ① สแกนหน้างาน
         </button>
       </div>
 
-      <!-- แสดงคลังภาพต้นแบบแต่ละพันธุ์ -->
+      <!-- ดูคลังต้นแบบที่มีอยู่ -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">📚 คลังต้นแบบแยกตามชนิดผัก (S / M / L / XL)</h2>
+        <div class="step-header-block">
+          <h2 class="card-title">📚 ดูค่าน้ำหนักต้นแบบที่บันทึกไว้แล้ว (S / M / L / XL)</h2>
+          <p class="step-desc">จิ้มเลือกชนิดผักเพื่อดูว่าตอนนี้แต่ละไซส์ตั้งน้ำหนักไว้กี่กรัม</p>
         </div>
         <div id="refFilterPills" class="veg-pill-scroll" style="margin-bottom:10px;"></div>
         <div id="refLibraryGrid" class="ref-grid"></div>
@@ -1891,11 +1843,22 @@
     </section>
 
     <!-- ==================================================================
-         แท็บที่ 3: 📊 ประวัติ & แม่นยำ (Dashboard & Actual Harvest Feedback)
+         เมนูหลักที่ ③: 📊 ยอดขายจริง & PDF (ดูสรุปยอด + เทียบตาชั่งจริง + ออก PDF)
          ================================================================== -->
-    <section id="tab-history" class="tab-view" aria-label="ประวัติและความแม่นยำ">
+    <section id="tab-history" class="tab-view" aria-label="เมนูที่ 3 ยอดขายจริงและรายงาน PDF">
 
-      <!-- KPI Cards สรุปยอดพร้อมตัด -->
+      <div class="guide-intro-card">
+        <div class="guide-intro-title">
+          <span>💡 เมนู ③ ยอดขายจริง & PDF — หน้านี้ทำอะไรตามลำดับ?</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
+          <strong>1) ดูยอดรวมวันนี้:</strong> ว่ามีผักพร้อมตัดขายทั้งหมดกี่กิโลกรัม<br/>
+          <strong>2) หลังตัดผักไปชั่งขายจริงเสร็จ:</strong> กดปุ่มสีเขียว <strong>"✅ กรอกน้ำหนักตัดขายจริง"</strong> ในรายการด้านล่าง เพื่อให้ระบบคำนวณความแม่นยำ<br/>
+          <strong>3) ออกใบรายงาน:</strong> กดปุ่มออกไฟล์ <strong>PDF</strong> หรือเปิดตาราง <strong>Google Sheets</strong>
+        </div>
+      </div>
+
+      <!-- ส่วนที่ 1: สรุปตัวเลขรวมวันนี้ -->
       <div class="kpi-grid-3 num">
         <div class="kpi-tile primary">
           <div class="k-lbl">ผักพร้อมขายวันนี้</div>
@@ -1903,122 +1866,110 @@
           <div style="font-size:11.5px;color:#B7E4C7;margin-top:2px;" id="dashTodayMeta">0 รายการ • 0 ต้น</div>
         </div>
         <div class="kpi-tile">
-          <div class="k-lbl">สะสมทั้งหมด</div>
+          <div class="k-lbl">ยอดสะสมทั้งหมด</div>
           <div class="k-val" style="color:var(--kb-deep);"><span id="dashTotalNetKg">0.00</span> กก.</div>
           <div style="font-size:11.5px;color:var(--kb-muted);margin-top:2px;" id="dashTotalCountMeta">0 รอบสแกน</div>
         </div>
         <div class="kpi-tile">
-          <div class="k-lbl">ความแม่นยำจริง</div>
+          <div class="k-lbl">ความแม่นยำเฉลี่ย</div>
           <div class="k-val" style="color:var(--kb-leaf);" id="dashAvgAccuracy">-</div>
           <div style="font-size:11.5px;color:var(--kb-muted);margin-top:2px;" id="dashVerifiedMeta">เทียบตาชั่งขายจริง</div>
         </div>
       </div>
 
-      <!-- สรุปยอดแยกตามชนิดผัก + Export รายงาน Smart Farm -->
-      <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🥗 สรุปยอดผักพร้อมขายตามสายพันธุ์</h2>
-          <span class="card-badge" id="dashTodayDateBadge">วันนี้</span>
-        </div>
-        <div id="dashVegBreakdown" style="margin-bottom:12px;"></div>
-
-        <div class="divider"></div>
-        <div style="font-size:13px;font-weight:700;color:var(--kb-deep);margin-bottom:8px;">
-          📑 ออกรายงานผลงานนวัตกรรม Smart Farm
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" id="btnExportPdfToday" class="btn btn-primary btn-sm" onclick="App.exportPdfReport('TODAY')">
-            📄 รายงาน PDF (วันนี้)
-          </button>
-          <button type="button" id="btnExportPdfAll" class="btn btn-deep btn-sm" onclick="App.exportPdfReport('ALL')">
-            📑 รายงาน PDF (สรุปรวม)
-          </button>
-          <a id="linkOpenSheets" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-            📗 เปิด Google Sheets
-          </a>
-        </div>
-      </div>
-
-      <!-- คำแนะนำปรับจูนค่า FT Error อัตโนมัติจากข้อมูลตัดขายจริง -->
+      <!-- คำแนะนำปรับจูนค่า FT Error อัตโนมัติ -->
       <div id="dashTuningCard" class="kb-card ft-calc-card" style="display:none;">
-        <div class="card-head">
-          <h2 class="card-title">🎯 แนะนำปรับจูนค่า FT Error จากยอดชั่งจริง</h2>
-          <span class="card-badge gold">Smart Calibration</span>
+        <div class="step-header-block">
+          <span class="step-num-badge start">🎯 ระบบช่วยปรับความแม่นยำอัตโนมัติ</span>
+          <h2 class="card-title">แนะนำปรับค่าหักใบล่าง (FT Error) จากยอดที่ชั่งขายจริง</h2>
         </div>
         <div id="dashTuningList"></div>
       </div>
 
-      <!-- รายการประวัติการสแกน + ปุ่มกรอกน้ำหนักตัดขายจริง -->
+      <!-- ส่วนที่ 2: รายการที่สแกนไว้ (จุดกดกรอกน้ำหนักตัดขายจริง!) -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🕒 ประวัติสแกนแปลง & กระบะ</h2>
-          <button type="button" class="btn btn-soft btn-sm" onclick="App.refreshData()">🔄 รีเฟรช</button>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge start">🟢 จุดสำคัญหลังตัดผักเสร็จ</span>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:32px;padding:3px 10px;" onclick="App.refreshData()">🔄 โหลดใหม่</button>
+          </div>
+          <h2 class="card-title">รายการที่สแกนไว้ (กดกรอกน้ำหนักที่ชั่งขายจริงตรงนี้)</h2>
+          <p class="step-desc">เมื่อตัดผักแปลงไหนไปชั่งกิโลขายเสร็จแล้ว ให้กดปุ่ม <strong>"✅ กรอกน้ำหนักตัดขายจริง"</strong> ของแปลงนั้นครับ</p>
         </div>
 
         <div class="chip-row" style="margin-bottom:12px;">
-          <button type="button" class="quick-chip active" data-hfilter="ALL" onclick="App.setHistoryFilter('ALL')">ทั้งหมด</button>
+          <button type="button" class="quick-chip active" data-hfilter="ALL" onclick="App.setHistoryFilter('ALL')">ดูทั้งหมด</button>
           <button type="button" class="quick-chip" data-hfilter="TODAY" onclick="App.setHistoryFilter('TODAY')">เฉพาะวันนี้</button>
-          <button type="button" class="quick-chip" data-hfilter="PENDING" onclick="App.setHistoryFilter('PENDING')">รอกรอกน้ำหนักจริง</button>
-          <button type="button" class="quick-chip" data-hfilter="VERIFIED" onclick="App.setHistoryFilter('VERIFIED')">เทียบชั่งจริงแล้ว</button>
+          <button type="button" class="quick-chip" data-hfilter="PENDING" onclick="App.setHistoryFilter('PENDING')">รอชั่งขายจริง</button>
+          <button type="button" class="quick-chip" data-hfilter="VERIFIED" onclick="App.setHistoryFilter('VERIFIED')">ชั่งจริงแล้ว</button>
         </div>
 
         <div id="historyListContainer"></div>
       </div>
 
-    </section>
-
-    <!-- ==================================================================
-         แท็บที่ 4: ⚙️ ตั้งค่าแปลง & AI (Settings, Plots, VegCatalog & Gemini Key)
-         ================================================================== -->
-    <section id="tab-settings" class="tab-view" aria-label="ตั้งค่าแปลงและระบบ AI">
-
-      <!-- 1. ตั้งค่า Gemini Flash Vision API Key (เก็บฝั่ง Server เท่านั้น) -->
+      <!-- ส่วนที่ 3: สรุปแยกตามพันธุ์ & ปุ่มออกรายงาน PDF / Sheets -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">✨ ตั้งค่า Gemini Flash Vision AI</h2>
-          <span id="settingsAiStatusBadge" class="card-badge">ตรวจสอบ...</span>
-        </div>
-        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-bottom:10px;">
-          API Key จะถูกเก็บอย่างปลอดภัยใน <code>Script Properties</code> ฝั่ง Server เท่านั้น (หากยังไม่ใส่ ระบบวัดใบสีเขียวบนมือถือยังทำงานได้ฟรี 100%)
-        </div>
-
-        <div id="currentMaskedKeyBox" style="display:none;background:var(--kb-sage-soft);padding:8px 12px;border-radius:11px;font-size:13px;margin-bottom:10px;" class="num">
-          🔑 คีย์ที่บันทึกไว้: <strong id="maskedKeyText"></strong>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge">📑 ออกเอกสารรายงาน Smart Farm</span>
+            <span class="card-badge" id="dashTodayDateBadge">วันนี้</span>
+          </div>
+          <h2 class="card-title">สรุปแยกตามชนิดผัก & พิมพ์รายงาน PDF</h2>
         </div>
 
-        <label class="field-label" for="inputGeminiKey">วาง Gemini API Key (จาก Google AI Studio)</label>
-        <div style="display:flex;gap:7px;margin-bottom:10px;">
-          <input type="password" id="inputGeminiKey" class="kb-input" placeholder="AIzaSy..." autocomplete="off" />
-          <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleKeyVisibility()" style="min-width:52px;">👁️</button>
-        </div>
+        <div id="dashVegBreakdown" style="margin-bottom:12px;"></div>
 
+        <div class="divider"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" id="btnSaveGeminiKey" class="btn btn-deep btn-sm" onclick="App.saveGeminiKey()">
-            🔒 บันทึก API Key
+          <button type="button" id="btnExportPdfToday" class="btn btn-primary btn-sm" onclick="App.exportPdfReport('TODAY')">
+            📄 ออกรายงาน PDF (วันนี้)
           </button>
-          <button type="button" id="btnTestGemini" class="btn btn-primary btn-sm" onclick="App.testGeminiApi()">
-            🔌 ทดสอบการเชื่อมต่อ AI
+          <button type="button" id="btnExportPdfAll" class="btn btn-deep btn-sm" onclick="App.exportPdfReport('ALL')">
+            📑 ออกรายงาน PDF (สรุปรวม)
           </button>
+          <a id="linkOpenSheets" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            📗 เปิดตาราง Google Sheets
+          </a>
         </div>
       </div>
 
-      <!-- 2. จัดการทะเบียนแปลงปลูก & กระบะมาตรฐาน -->
+    </section>
+
+    <!-- ==================================================================
+         เมนูหลักที่ ④: ⚙️ ตั้งค่าแปลง (เรียงสิ่งที่คนสวนใช้จริงขึ้นก่อน: แปลง ➔ ผัก ➔ AI)
+         ================================================================== -->
+    <section id="tab-settings" class="tab-view" aria-label="เมนูที่ 4 ตั้งค่าแปลงและระบบ">
+
+      <div class="guide-intro-card">
+        <div class="guide-intro-title">
+          <span>💡 เมนู ④ ตั้งค่าแปลง — ตั้งค่าแค่ครั้งแรกครั้งเดียว!</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
+          ใช้เพิ่มชื่อแปลงปลูกหรือขนาดกระบะของสวนเรา เพื่อให้ตอนสแกนในเมนู ① กดเลือกชื่อแปลงได้ทันทีโดยไม่ต้องพิมพ์กว้าง×ยาวใหม่ทุกครั้งครับ
+        </div>
+      </div>
+
+      <!-- ขั้นที่ 1: จัดการทะเบียนแปลงปลูก & กระบะมาตรฐาน (เอาขึ้นบนสุดเพราะชาวสวนใช้จริง!) -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🌱 ทะเบียนแปลงปลูก & กระบะมาตรฐาน</h2>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge start">🟢 ขั้นที่ 1 • ตั้งขนาดแปลงและกระบะของสวน</span>
+          </div>
+          <h2 class="card-title">เพิ่ม / แก้ไขชื่อแปลงปลูก และ กระบะผัก</h2>
+          <p class="step-desc">กรอกชื่อแปลงและความกว้าง × ความยาว (เมตร) แล้วกดปุ่มบันทึกสีเขียว</p>
         </div>
 
         <input type="hidden" id="editPlotId" value="" />
         <div class="two-col" style="margin-bottom:9px;">
           <div>
-            <label class="field-label" for="plotFormName">ชื่อแปลง / กระบะ</label>
+            <label class="field-label" for="plotFormName">ชื่อแปลง / ชื่อกระบะ</label>
             <input type="text" id="plotFormName" class="kb-input" placeholder="เช่น แปลง A3 / กระบะดำ" />
           </div>
           <div>
-            <label class="field-label" for="plotFormType">ประเภท</label>
+            <label class="field-label" for="plotFormType">เป็นแปลง หรือ กระบะ</label>
             <select id="plotFormType" class="kb-select">
-              <option value="PLOT">🌱 แปลงปลูก</option>
-              <option value="CRATE">🧺 กระบะผัก</option>
+              <option value="PLOT">🌱 แปลงปลูกผัก</option>
+              <option value="CRATE">🧺 กระบะใส่ผัก</option>
             </select>
           </div>
         </div>
@@ -2036,102 +1987,138 @@
 
         <div class="two-col" style="margin-bottom:11px;">
           <div>
-            <label class="field-label" for="plotFormDensity">หลุมปลูก / ตร.ม. (ถ้ามี)</label>
+            <label class="field-label" for="plotFormDensity">จำนวนหลุม / ตร.ม. (ถ้าทราบ)</label>
             <input type="number" id="plotFormDensity" class="kb-input num" step="1" min="0" value="16" />
           </div>
           <div>
-            <label class="field-label" for="plotFormVeg">ผักที่ปลูกประจำ</label>
+            <label class="field-label" for="plotFormVeg">ผักที่ปลูกในแปลงนี้บ่อย</label>
             <select id="plotFormVeg" class="kb-select"></select>
           </div>
         </div>
 
         <div style="display:flex;gap:8px;margin-bottom:14px;">
           <button type="button" id="btnSavePlot" class="btn btn-primary btn-block" onclick="App.savePlotForm()">
-            ➕ บันทึกแปลง / กระบะ
+            ➕ บันทึกเพิ่มแปลง / กระบะนี้
           </button>
           <button type="button" id="btnCancelPlotEdit" class="btn btn-outline" style="display:none;" onclick="App.resetPlotForm()">
             ยกเลิก
           </button>
         </div>
 
+        <label class="field-label">รายการแปลงและกระบะที่มีในระบบตอนนี้:</label>
         <div id="settingsPlotList"></div>
       </div>
 
-      <!-- 3. จัดการชนิดผักของสวนเกื้อบุญ (8 ชนิด + เพิ่มใหม่ได้) -->
+      <!-- ขั้นที่ 2: จัดการชนิดผักของสวนเกื้อบุญ -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🥬 ชนิดผัก & ค่าเริ่มต้น FT Error</h2>
+        <div class="step-header-block">
+          <span class="step-num-badge">🥬 ขั้นที่ 2 • รายชื่อผักในสวนเกื้อบุญ</span>
+          <h2 class="card-title">ตั้งค่าชนิดผัก & เปอร์เซ็นต์หักใบล่างเริ่มต้น</h2>
+          <p class="step-desc">ปรับแก้ % หักใบล่างของแต่ละพันธุ์ หรือพิมพ์เพิ่มผักพันธุ์ใหม่เข้าสวนได้ตรงนี้</p>
         </div>
         <div id="settingsVegList" style="margin-bottom:12px;"></div>
 
         <div class="divider"></div>
-        <div style="font-size:13.5px;font-weight:700;color:var(--kb-deep);margin-bottom:8px;">เพิ่มชนิดผักใหม่เข้าสวน</div>
+        <label class="field-label">เพิ่มชนิดผักพันธุ์ใหม่เข้าสวน</label>
         <div class="two-col" style="margin-bottom:9px;">
           <input type="text" id="newVegName" class="kb-input" placeholder="ชื่อผัก (เช่น ร็อกเก็ต)" />
-          <input type="number" id="newVegFtPct" class="kb-input num" placeholder="FT Error % (เช่น 14)" value="14" min="0" max="50" step="0.5" />
+          <input type="number" id="newVegFtPct" class="kb-input num" placeholder="หักใบล่าง % (เช่น 14)" value="14" min="0" max="50" step="0.5" />
         </div>
         <button type="button" class="btn btn-soft btn-sm btn-block" onclick="App.addNewVegType()">
           ➕ เพิ่มชนิดผักใหม่
         </button>
       </div>
 
-      <!-- 4. ข้อมูลองค์กร โลโก้ และระบบสำรองข้อมูล Google Drive -->
+      <!-- ขั้นที่ 3: Gemini AI & ข้อมูลสวน (สำหรับผู้ดูแลระบบ) -->
       <div class="kb-card">
-        <div class="card-head">
-          <h2 class="card-title">🏢 ข้อมูลสวน โลโก้ & สำรองข้อมูล</h2>
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge">✨ ขั้นที่ 3 (ตัวเลือกเสริม) • ระบบ AI & ข้อมูลสวน</span>
+            <span id="settingsAiStatusBadge" class="card-badge">โหมดใบเขียวฟรี</span>
+          </div>
+          <h2 class="card-title">เชื่อมต่อ Gemini AI ช่วยนับต้น & สำรองข้อมูล</h2>
+          <p class="step-desc">ไม่ใส่คีย์ก็สแกนด้วยโหมดใบเขียวฟรี 100% ได้ทันที (ใส่เฉพาะเมื่อต้องการให้ AI ช่วยนับหัวผักละเอียดขึ้น)</p>
         </div>
 
+        <div id="currentMaskedKeyBox" style="display:none;background:var(--kb-sage-soft);padding:8px 12px;border-radius:11px;font-size:13px;margin-bottom:10px;" class="num">
+          🔑 เชื่อมต่อคีย์แล้ว: <strong id="maskedKeyText"></strong>
+        </div>
+
+        <label class="field-label" for="inputGeminiKey">รหัส Gemini API Key (ขอฟรีจาก Google AI Studio)</label>
+        <div style="display:flex;gap:7px;margin-bottom:10px;">
+          <input type="password" id="inputGeminiKey" class="kb-input" placeholder="วางรหัส AIzaSy... ที่นี่" autocomplete="off" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleKeyVisibility()" style="min-width:52px;">👁️</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button type="button" id="btnSaveGeminiKey" class="btn btn-deep btn-sm" onclick="App.saveGeminiKey()">
+            🔒 บันทึก API Key
+          </button>
+          <button type="button" id="btnTestGemini" class="btn btn-primary btn-sm" onclick="App.testGeminiApi()">
+            🔌 ทดสอบการเชื่อมต่อ AI
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
         <div style="margin-bottom:9px;">
-          <label class="field-label" for="inputFarmName">ชื่อสวน / บริษัท</label>
+          <label class="field-label" for="inputFarmName">ชื่อสวน / บริษัท (แสดงบนหัวแอปและใบรายงาน PDF)</label>
           <input type="text" id="inputFarmName" class="kb-input" value="สวนเกื้อบุญ / บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด" />
         </div>
 
         <div style="margin-bottom:10px;">
-          <label class="field-label">เปลี่ยนโลโก้ (อัปโหลดรูปใหม่ หรือเว้นว่างเพื่อใช้โลโก้เกื้อบุญมาตรฐาน)</label>
+          <label class="field-label">โลโก้สวนเกื้อบุญ (มีโลโก้มาตรฐานให้แล้ว อัปโหลดเปลี่ยนใหม่ได้)</label>
           <div style="display:flex;gap:8px;align-items:center;">
-            <label for="inputLogoFile" class="btn btn-outline btn-sm" style="margin:0;">🖼️ อัปโหลดโลโก้</label>
+            <label for="inputLogoFile" class="btn btn-outline btn-sm" style="margin:0;">🖼️ เลือกรูปโลโก้</label>
             <input type="file" id="inputLogoFile" accept="image/*" hidden onchange="App.onLogoFileSelected(event)" />
-            <input type="text" id="inputLogoUrl" class="kb-input" placeholder="หรือวาง URL โลโก้ (ถ้ามี)" style="min-height:40px;font-size:13.5px;" />
+            <input type="text" id="inputLogoUrl" class="kb-input" placeholder="หรือวางลิงก์รูปโลโก้" style="min-height:40px;font-size:13.5px;" />
           </div>
         </div>
 
         <button type="button" id="btnSaveGeneralSettings" class="btn btn-deep btn-block" style="margin-bottom:12px;" onclick="App.saveGeneralSettings()">
-          💾 บันทึกตั้งค่าสวนเกื้อบุญ
+          💾 บันทึกชื่อสวนและโลโก้
         </button>
 
-        <div class="divider"></div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <a id="linkOpenDriveFolder" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-            📁 โฟลเดอร์รูป & PDF ใน Drive
+            📁 เปิดโฟลเดอร์รูป & PDF ใน Drive
           </a>
           <button type="button" id="btnBackupNow" class="btn btn-soft btn-sm" onclick="App.triggerAnnualBackup()">
-            🛡️ สำรองฐานข้อมูลทันที (Backup)
+            🛡️ สำรองฐานข้อมูลเก็บไว้ทันที
           </button>
         </div>
+
+        <button type="button" class="btn btn-primary btn-block" onclick="App.switchTab('scan')">
+          ✅ ตั้งค่าเสร็จแล้ว ➔ กลับไปหน้า ① สแกนหน้างาน
+        </button>
       </div>
 
     </section>
 
   </main>
 
-  <!-- ==================== Bottom Tab Bar (Thumb-Zone 64px) ==================== -->
-  <nav class="bottom-tabbar" aria-label="เมนูหลัก">
+  <!-- ==================== แถบเมนูหลักด้านล่าง (บอกเลขลำดับ ① ② ③ ④ + คำอธิบายย่อยชัดเจน!) ==================== -->
+  <nav class="bottom-tabbar" aria-label="เมนูหลัก 4 ขั้นตอน">
     <div class="tabbar-inner">
       <button type="button" class="nav-tab-btn active" data-tab="scan" onclick="App.switchTab('scan')">
         <span class="t-icon">📸</span>
-        <span class="t-lbl">สแกนคำนวณ</span>
+        <span class="t-lbl">① สแกนหน้างาน</span>
+        <span class="t-sub">ส่องกล้องดูน้ำหนัก</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="ref" onclick="App.switchTab('ref')">
         <span class="t-icon">⚖️</span>
-        <span class="t-lbl">ต้นแบบชั่งจริง</span>
+        <span class="t-lbl">② ชั่งต้นแบบ</span>
+        <span class="t-sub">เทียบตาชั่ง 1 ต้น</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="history" onclick="App.switchTab('history')">
         <span class="t-icon">📊</span>
-        <span class="t-lbl">ประวัติ & แม่นยำ</span>
+        <span class="t-lbl">③ ยอดขาย & PDF</span>
+        <span class="t-sub">กรอกกิโลจริง/รายงาน</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="settings" onclick="App.switchTab('settings')">
         <span class="t-icon">⚙️</span>
-        <span class="t-lbl">ตั้งค่าแปลง & AI</span>
+        <span class="t-lbl">④ ตั้งค่าแปลง</span>
+        <span class="t-sub">ขนาดแปลง & AI</span>
       </button>
     </div>
   </nav>
@@ -2140,22 +2127,22 @@
   <div id="actualHarvestModal" class="modal-backdrop" onclick="if(event.target===this)App.closeActualModal()">
     <div class="modal-sheet">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;color:var(--kb-deep);font-size:17px;">✅ บันทึกน้ำหนักตัดขายจริง</h3>
+        <h3 style="margin:0;color:var(--kb-deep);font-size:17px;">✅ กรอกน้ำหนักที่ชั่งขายได้จริง</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.closeActualModal()">✕</button>
       </div>
       <div id="actualModalInfo" style="background:var(--kb-sage-soft);padding:10px 12px;border-radius:13px;font-size:13.5px;margin-bottom:12px;"></div>
 
       <input type="hidden" id="actualModalScanId" value="" />
-      <label class="field-label" for="inputActualHarvestKg">น้ำหนักสุทธิที่ตัดและชั่งขายได้จริง (กิโลกรัม)</label>
-      <input type="number" id="inputActualHarvestKg" class="kb-input num" step="0.01" min="0.01" placeholder="เช่น 21.80" style="font-size:22px;font-weight:800;text-align:center;color:var(--kb-deep);margin-bottom:10px;" oninput="App.previewActualAccuracy()" />
+      <label class="field-label" for="inputActualHarvestKg">ชั่งขายจริงได้ทั้งหมดกี่กิโลกรัม? (หลังเด็ดใบล่างแล้ว)</label>
+      <input type="number" id="inputActualHarvestKg" class="kb-input num" step="0.01" min="0.01" placeholder="เช่น 21.80" style="font-size:24px;font-weight:800;text-align:center;color:var(--kb-deep);margin-bottom:10px;" oninput="App.previewActualAccuracy()" />
 
       <div id="actualLivePreview" class="num" style="font-size:14px;color:var(--kb-ink-secondary);margin-bottom:10px;text-align:center;"></div>
 
-      <label class="field-label" for="inputActualNote">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
-      <input type="text" id="inputActualNote" class="kb-input" placeholder="เช่น ชั่งส่งห้องเย็นรอบเช้า" style="margin-bottom:14px;" />
+      <label class="field-label" for="inputActualNote">หมายเหตุ (ถ้ามี)</label>
+      <input type="text" id="inputActualNote" class="kb-input" placeholder="เช่น ชั่งส่งลูกค้ารอบเช้า" style="margin-bottom:14px;" />
 
       <button type="button" id="btnSubmitActualHarvest" class="btn btn-primary btn-block" onclick="App.submitActualHarvest()">
-        💾 บันทึกน้ำหนักจริง & คำนวณความแม่นยำ
+        💾 บันทึกกิโลขายจริง & ดูความแม่นยำ
       </button>
     </div>
   </div>
@@ -2164,7 +2151,7 @@
   <div id="refLiveCameraModal" class="modal-backdrop" onclick="if(event.target===this)App.closeRefLiveCameraModal()">
     <div class="modal-sheet">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;color:var(--kb-deep);font-size:17px;">📸 ถ่ายภาพต้นแบบบนตาชั่ง (กล้องสด)</h3>
+        <h3 style="margin:0;color:var(--kb-deep);font-size:17px;">📸 ส่องถ่ายต้นผักบนตาชั่ง</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.closeRefLiveCameraModal()">✕</button>
       </div>
       <div style="position:relative;width:100%;aspect-ratio:4/3;background:#0F231A;border-radius:16px;overflow:hidden;border:2px solid var(--kb-deep);margin-bottom:12px;">
@@ -2281,10 +2268,11 @@
       // สถานะแท็บที่ 4 (โลโก้ใหม่)
       pendingLogoBase64: '',
 
-      // สถานะกล้องสด WebRTC
+      // สถานะกล้องสด WebRTC & ตัวคำนวณเรียลไทม์
       cameraFacing: 'environment',
       liveStream: null,
       liveMeterTimer: null,
+      liveSmoothedFrameCount: null,
       refLiveStream: null
     };
 
@@ -2385,6 +2373,18 @@
       try {
         if (localStorage.getItem('kb_sunlight_mode') === '1') {
           document.body.classList.add('sunlight-mode');
+        }
+      } catch (e) {}
+
+      // โหลดสถานะการพับกล่องคำแนะนำด้านบน
+      try {
+        if (localStorage.getItem('kb_hide_guide') === '1') {
+          const gb = document.getElementById('quickGuideBody');
+          const btn = document.getElementById('btnToggleGuide');
+          if (gb && btn) {
+            gb.style.display = 'none';
+            btn.textContent = 'แสดงวิธีใช้';
+          }
         }
       } catch (e) {}
 
@@ -2509,6 +2509,26 @@
       showToast(enabled ? '☀️ เปิดโหมดคอนทราสต์สูงสู้แดดกลางแจ้ง' : '🌿 สลับกลับโหมดสีธรรมชาติสวนเกื้อบุญ');
     }
 
+    function toggleQuickGuide() {
+      const body = document.getElementById('quickGuideBody');
+      const btn = document.getElementById('btnToggleGuide');
+      if (!body || !btn) return;
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'ซ่อน' : 'แสดงวิธีใช้';
+      try {
+        localStorage.setItem('kb_hide_guide', isHidden ? '0' : '1');
+      } catch (e) {}
+    }
+
+    function toggleDrawer(drawerId, arrowId) {
+      const el = document.getElementById(drawerId);
+      const arrow = document.getElementById(arrowId);
+      if (!el) return;
+      const opened = el.classList.toggle('open');
+      if (arrow) arrow.textContent = opened ? '▲' : '▼';
+    }
+
     /* ==================== Tab 1: Mode, Veg & Plot Selection ==================== */
     function setScanMode(mode) {
       state.mode = mode === 'CRATE' ? 'CRATE' : 'PLOT';
@@ -2516,19 +2536,19 @@
       document.getElementById('btnModeCrate').classList.toggle('active', state.mode === 'CRATE');
 
       document.getElementById('dimSectionTitle').textContent = state.mode === 'CRATE'
-        ? '🧺 2. ขนาดกระบะผัก (กว้าง × ยาว)'
-        : '📐 2. ขนาดแปลงปลูก (กว้าง × ยาว)';
+        ? 'เลือกกระบะผักที่จะสแกน'
+        : 'เลือกแปลงปลูกที่จะสแกน';
 
       document.getElementById('plotCalcSubPanel').style.display = state.mode === 'PLOT' ? 'block' : 'none';
       updatePlantCountSubControlsVisibility();
 
       document.getElementById('lblTotalPlantsControl').textContent = state.mode === 'CRATE'
-        ? 'จำนวนต้นจริงในกระบะ (N ต้น)'
-        : 'จำนวนต้นรวมทั้งหมดในแปลง (N ต้น)';
+        ? '1) ปรับจำนวนหัวผักในกระบะ (กด − เพื่อลด หรือ + เพื่อเพิ่ม)'
+        : '1) ปรับจำนวนต้นรวมทั้งแปลง (กด − เพื่อลด หรือ + เพื่อเพิ่ม)';
 
       document.getElementById('hudReticleText').textContent = state.mode === 'CRATE'
-        ? 'เล็งให้เห็นขอบกระบะและหัวผักทั้งหมดในภาพ'
-        : 'เล็งมุมกดให้เห็นทรงพุ่มผักเต็มกรอบสัดส่วนแปลง';
+        ? 'เล็งให้เห็นหัวผักในกระบะทั้งหมด'
+        : 'เล็งให้เห็นหัวผักเต็มกรอบเส้นประ';
 
       renderPlotDropdown(true);
       updateHudHint();
@@ -2564,9 +2584,13 @@
       const bar = document.getElementById('vegPillBar');
       bar.innerHTML = catalog.map(function(v) {
         const activeCls = v.name === state.selectedVeg ? 'veg-pill active' : 'veg-pill';
+        const refs = getRefsForVeg(v.name);
+        const mRef = refs.find(function(r) { return r.sizeGrade === 'M'; }) || refs[0];
+        const mGrams = mRef ? Math.round(mRef.grossGrams) : 130;
+        const ft = v.defaultFtErrorPct || 14;
         return '<button type="button" class="' + activeCls + '" onclick="App.selectVeg(\'' + escapeJs(v.name) + '\')">' +
-          '<span>' + (v.icon || '🥬') + '</span>' +
-          '<span>' + escapeHtml(v.name) + '</span>' +
+          '<span class="vp-top"><span>' + (v.icon || '🥬') + '</span><span>' + escapeHtml(v.name) + '</span></span>' +
+          '<span class="vp-sub num">~' + mGrams + 'g/ต้น • หัก ' + ft + '%</span>' +
           '</button>';
       }).join('');
     }
@@ -2591,22 +2615,22 @@
                    refs[0];
 
       const defaultFt = vegInfo ? parseFloat(vegInfo.defaultFtErrorPct) || 14 : 14;
-      document.getElementById('selectedVegFtBadge').textContent = 'FT Error ' + defaultFt.toFixed(1).replace(/\.0$/, '') + '%';
-      document.getElementById('btnBreedDefaultFt').textContent = 'ค่าพันธุ์นี้ (' + defaultFt.toFixed(1).replace(/\.0$/, '') + '%)';
+      document.getElementById('selectedVegFtBadge').textContent = 'หักใบล่าง ' + defaultFt.toFixed(1).replace(/\.0$/, '') + '%';
+      document.getElementById('btnBreedDefaultFt').textContent = '👍 ปกติ 2–3 ใบ (' + defaultFt.toFixed(1).replace(/\.0$/, '') + '%)';
 
       // อัปเดตแถบข้อมูลต้นแบบใต้แคปซูล
       const photoRef = refs.find(function(r) { return r.photoUrl; });
       const thumbEl = document.getElementById('vegStripThumb');
       if (photoRef && photoRef.photoUrl) {
-        thumbEl.innerHTML = '<img src="' + escapeHtml(photoRef.photoUrl) + '" alt="' + escapeHtml(state.selectedVeg) + '" />';
+        thumbEl.innerHTML = '<img src="' + escapeHtml(photoRef.photoUrl) + '" alt="' + escapeHtml(state.selectedVeg) + '" style="width:28px;height:28px;border-radius:7px;object-fit:cover;vertical-align:middle;" />';
       } else {
         thumbEl.textContent = (vegInfo && vegInfo.icon) ? vegInfo.icon : '🥬';
       }
 
-      document.getElementById('vegStripTitle').textContent = state.selectedVeg + ' • ' + (photoRef ? 'มีภาพชั่งจริงในคลัง' : 'ต้นแบบมาตรฐานสวนเกื้อบุญ');
+      document.getElementById('vegStripTitle').textContent = state.selectedVeg + (photoRef ? ' (ชั่งจริงแล้ว)' : ' (ค่ามาตรฐานสวน)');
       document.getElementById('vegStripSub').textContent = refs.map(function(r) {
         return r.sizeGrade + ' ' + Math.round(r.grossGrams) + 'g';
-      }).join(' • ') + ' (ก่อนเด็ดใบล่าง)';
+      }).join(' • ');
 
       if (!keepCurrentNumbers) {
         if (mRef) {
@@ -2629,13 +2653,14 @@
 
     function renderSizeGradeCards() {
       const refs = getRefsForVeg(state.selectedVeg);
+      const thaiNames = { S: 'เล็ก (S)', M: 'กลาง (M)', L: 'ใหญ่ (L)', XL: 'พิเศษ (XL)' };
       const container = document.getElementById('sizeGradeCards');
       container.innerHTML = refs.map(function(r) {
         const isAct = r.sizeGrade === state.selectedGrade;
         const calibDot = r.photoUrl ? '<span class="grade-calib-dot" title="มีภาพชั่งจริงแล้ว"></span>' : '';
         return '<button type="button" class="grade-card num' + (isAct ? ' active' : '') + '" onclick="App.selectSizeGrade(\'' + r.sizeGrade + '\')">' +
           calibDot +
-          '<div class="g-name">' + escapeHtml(r.sizeGrade) + '</div>' +
+          '<div class="g-name">' + escapeHtml(thaiNames[r.sizeGrade] || r.sizeGrade) + '</div>' +
           '<div class="g-grams">' + Math.round(r.grossGrams) + ' กรัม</div>' +
           '</button>';
       }).join('');
@@ -2690,6 +2715,12 @@
       const val = document.getElementById('plotSelect').value;
       if (val === '__CUSTOM__') {
         state.selectedPlotId = '';
+        const drawer = document.getElementById('dimAdvancedDrawer');
+        const arrow = document.getElementById('dimDrawerArrow');
+        if (drawer && !drawer.classList.contains('open')) {
+          drawer.classList.add('open');
+          if (arrow) arrow.textContent = '▲';
+        }
         return;
       }
       const plot = state.plotsAndCrates.find(function(p) { return p.plotId === val; });
@@ -2875,9 +2906,11 @@
         video.style.display = 'block';
         await video.play();
 
+        state.liveSmoothedFrameCount = null;
         document.getElementById('liveCamBtnIcon').textContent = '📸';
-        document.getElementById('liveCamBtnText').textContent = 'กดถ่ายภาพ & คำนวณ';
-        document.getElementById('visionEngineTag').textContent = '🎥 กล้องสด LIVE';
+        document.getElementById('liveCamBtnText').textContent = 'ล็อกภาพนี้ & สรุปน้ำหนัก';
+        document.getElementById('visionEngineTag').textContent = '🟢 กำลังคำนวณสดเรียลไทม์';
+        document.getElementById('hudReticleText').textContent = 'ส่องค้างไว้ ตัวเลขกิโลด้านล่างจะคำนวณสดทันที (กดปุ่มเขียวเพื่อล็อกภาพ)';
         startLiveGreenMeter();
       } catch (err) {
         stopLiveCamera();
@@ -2906,16 +2939,28 @@
       stopLiveGreenMeter();
       const video = document.getElementById('cameraVideo');
       const miniCanvas = document.createElement('canvas');
-      miniCanvas.width = 120;
-      miniCanvas.height = 90;
+      miniCanvas.width = 160;
+      miniCanvas.height = 120;
       const ctx = miniCanvas.getContext('2d', { willReadFrequently: true });
 
       state.liveMeterTimer = setInterval(function() {
         if (!state.liveStream || video.readyState < 2) return;
-        ctx.drawImage(video, 0, 0, 120, 90);
-        const stats = analyzeExcessGreenOnContext(ctx, 120, 90, state.selectedVeg, null);
+        ctx.drawImage(video, 0, 0, 160, 120);
+        const stats = analyzeExcessGreenOnContext(ctx, 160, 120, state.selectedVeg, null);
+        state.greenCoveragePct = stats.greenCoveragePct;
+        state.visionMethod = 'CANVAS';
         updateGreenHudDisplay(stats.greenCoveragePct);
-      }, 220);
+
+        // คำนวณจำนวนต้นและน้ำหนักพร้อมขายแบบเรียลไทม์สดๆ บนจอกล้องทันทีขณะส่อง!
+        if (stats.estimatedPlantCount > 0) {
+          if (state.liveSmoothedFrameCount === null) {
+            state.liveSmoothedFrameCount = stats.estimatedPlantCount;
+          } else {
+            state.liveSmoothedFrameCount = Math.round(state.liveSmoothedFrameCount * 0.62 + stats.estimatedPlantCount * 0.38);
+          }
+          matchCanvasMetricsToVeg(stats.greenCoveragePct, state.liveSmoothedFrameCount);
+        }
+      }, 260);
     }
 
     function stopLiveGreenMeter() {
@@ -2937,7 +2982,12 @@
         video.style.display = 'none';
       }
       document.getElementById('liveCamBtnIcon').textContent = '📸';
-      document.getElementById('liveCamBtnText').textContent = 'เปิดกล้องจริงสแกนผัก';
+      document.getElementById('liveCamBtnText').textContent = 'เปิดกล้องส่องผักสด';
+    }
+
+    async function restartLiveCamera() {
+      clearCapturedPhoto();
+      await handleLiveCameraBtn();
     }
 
     function captureFromLiveVideo() {
@@ -3218,8 +3268,8 @@
       const mask = document.getElementById('greenMaskCanvas');
       mask.classList.toggle('visible', state.showGreenMask);
       document.getElementById('btnToggleMask').textContent = state.showGreenMask
-        ? '🙈 ซ่อนเลเยอร์ใบเขียว'
-        : '👁️ ดูเลเยอร์จับใบเขียว';
+        ? '🙈 ซ่อนพื้นที่ใบเขียว'
+        : '👁️ ดูพื้นที่ใบเขียวที่จับได้';
     }
 
     function clearCapturedPhoto() {
@@ -3317,7 +3367,7 @@
         showToast('⚠️ AI ขัดข้องชั่วคราว ระบบคงค่าจากการวัดใบสีเขียวให้ใช้งานต่อได้ทันที', 'gold');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '✨ วิเคราะห์แม่นยำด้วย Gemini AI';
+        btn.innerHTML = '✨ ให้ Gemini AI ช่วยนับซ้ำ';
       }
     }
 
@@ -3400,7 +3450,7 @@
     }
 
     function highlightFtChip(pct, isBreedBtn) {
-      document.querySelectorAll('#panelFtModePct .quick-chip').forEach(function(btn) {
+      document.querySelectorAll('#simpleFtPresetRow .quick-chip').forEach(function(btn) {
         if (btn.id === 'btnBreedDefaultFt') {
           btn.classList.toggle('active', Boolean(isBreedBtn));
         } else {
@@ -3473,6 +3523,16 @@
         : (state.mode === 'CRATE' ? 'กระบะผัก' : 'แปลงปลูก');
       document.getElementById('resVegPlotTag').textContent = state.selectedVeg + ' • ' + plotText;
 
+      // อัปเดตแถบตัวเลขเรียลไทม์บนหน้าจอกล้องให้ตรงกันเสมอ!
+      const hudCountEl = document.getElementById('hudLiveCountText');
+      const hudKgEl = document.getElementById('hudLiveNetKg');
+      if (hudCountEl) {
+        hudCountEl.innerHTML = (state.liveStream ? '🟢 ส่องพบสด: ' : 'ประเมินรวม: ') + '<strong>' + N.toLocaleString() + ' ต้น</strong>';
+      }
+      if (hudKgEl) {
+        hudKgEl.textContent = wNet.toFixed(2);
+      }
+
       return {
         N: N,
         wRef: wRef,
@@ -3527,7 +3587,7 @@
         showToast('⚠️ เกิดข้อผิดพลาดขณะบันทึก: ' + (err.message || err), 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>💾</span> <span>บันทึกผลประเมินลงระบบ</span>';
+        btn.innerHTML = '<span>💾</span> <span>บันทึกยอดผักนี้ลงระบบ</span>';
       }
     }
 
@@ -4500,6 +4560,8 @@
     return {
       switchTab: switchTab,
       toggleSunlightMode: toggleSunlightMode,
+      toggleQuickGuide: toggleQuickGuide,
+      toggleDrawer: toggleDrawer,
       setScanMode: setScanMode,
       selectVeg: selectVeg,
       openCalibrateForCurrentVeg: openCalibrateForCurrentVeg,
@@ -4510,6 +4572,7 @@
       onSampleAreaChange: onSampleAreaChange,
       recalculateFromDensity: recalculateFromDensity,
       handleLiveCameraBtn: handleLiveCameraBtn,
+      restartLiveCamera: restartLiveCamera,
       switchCameraFacing: switchCameraFacing,
       onPhotoFileSelected: onPhotoFileSelected,
       openRefLiveCameraModal: openRefLiveCameraModal,
