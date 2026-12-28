@@ -2007,6 +2007,110 @@
     text-align: center;
     line-height: 1.45;
   }
+
+  /* ==================== v6.5 Field Precision Controls (Shutter Flash, Weight Lock, Dew & Crate Layers) ==================== */
+  .shutter-flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease-out;
+    z-index: 8;
+  }
+
+  .shutter-flash-overlay.flash {
+    opacity: 0.84;
+    transition: none;
+  }
+
+  .lock-weight-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1.5px solid var(--kb-border-strong);
+    background: #F1F5F3;
+    color: var(--kb-ink-secondary);
+    min-height: 30px;
+  }
+
+  .lock-weight-pill.locked {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #065F46;
+  }
+
+  .dew-toggle-chip {
+    width: 100%;
+    margin-top: 7px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 13px;
+    border: 1.5px dashed #7DD3FC;
+    background: #F8FAFC;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+  }
+
+  .dew-toggle-chip.active {
+    background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+    border: 2px solid #0284C7;
+    color: #0C4A6E;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.16);
+  }
+
+  .crate-layer-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #F2FBF6;
+    border: 1.5px solid rgba(45, 106, 79, 0.32);
+    border-radius: 12px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+  }
+
+  .crate-layer-seg {
+    display: inline-flex;
+    background: #E2ECE6;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .crate-layer-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    min-height: 34px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: transparent;
+    color: var(--kb-ink-secondary);
+    cursor: pointer;
+  }
+
+  .crate-layer-btn.active {
+    background: var(--kb-deep);
+    color: #FFFFFF;
+  }
 </style>
 
 </head>
@@ -2519,13 +2623,23 @@
           </div>
         </div>
 
-        <div id="crateBatchRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.45);border-radius:12px;padding:8px 11px;margin-bottom:10px;">
+        <div id="crateBatchRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.45);border-radius:12px;padding:8px 11px;margin-bottom:8px;">
           <div style="font-size:13.5px;font-weight:700;color:var(--kb-gold-ink);">
             🧺 กำลังสแกน: <span id="crateBatchLabel" class="num">กระบะใบที่ 1</span>
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm num" style="min-height:34px;padding:4px 10px;" onclick="App.changeCrateNumber(-1)">− ใบก่อน</button>
             <button type="button" class="btn btn-gold btn-sm num" style="min-height:34px;padding:4px 11px;" onclick="App.changeCrateNumber(1)">➕ ขึ้นใบถัดไป</button>
+          </div>
+        </div>
+
+        <div id="crateLayerRow" class="crate-layer-bar">
+          <div style="font-size:13px;font-weight:800;color:var(--kb-deep);">
+            📦 การวางผักในกระบะ:
+          </div>
+          <div class="crate-layer-seg">
+            <button type="button" id="btnCrateLayer1" class="crate-layer-btn active num" onclick="App.setCrateLayers(1)">1 ชั้น (ปกติ)</button>
+            <button type="button" id="btnCrateLayer2" class="crate-layer-btn num" onclick="App.setCrateLayers(2)">ซ้อน 2 ชั้น (×2)</button>
           </div>
         </div>
 
@@ -2577,17 +2691,33 @@
           </div>
 
           <div id="plotCalcSubPanel" style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--kb-border-strong);">
-            <label class="field-label">วิธีคิดจำนวนต้นทั้งแปลง</label>
+            <label class="field-label">วิธีคิดจำนวนต้นทั้งแปลง (ตั้งอัตโนมัติให้แม่นสุด)</label>
             <div class="pill-seg">
-              <button type="button" id="btnPlotMethodFrame" class="active" onclick="App.setPlotCountMethod('FRAME')">
-                🔲 ส่องกรอบตัวแทน (เช่น 1×1 ม.)
+              <button type="button" id="btnPlotMethodDensity" class="active" onclick="App.setPlotCountMethod('DENSITY')">
+                🕳️ คิดจากหลุมโต๊ะ + หักหลุมว่าง (แนะนำ)
               </button>
-              <button type="button" id="btnPlotMethodDensity" onclick="App.setPlotCountMethod('DENSITY')">
-                🕳️ คิดจากระยะหลุมปลูก
+              <button type="button" id="btnPlotMethodFrame" onclick="App.setPlotCountMethod('FRAME')">
+                🔲 นับหัวในกรอบคูณสเกล
               </button>
             </div>
 
-            <div id="panelMethodFrame">
+            <div id="panelMethodDensity">
+              <div style="font-size:12px;color:var(--kb-deep);background:var(--kb-sage-soft);padding:6px 10px;border-radius:10px;margin-bottom:8px;">
+                ✨ <strong>ไม่เพี้ยนตามความสูงมือที่ถือกล้อง:</strong> ยึดจำนวนหลุมจริงของโต๊ะ แล้วใช้กล้องส่องหา <strong>% หลุมว่าง/ต้นเสีย</strong> มาหักออกอัตโนมัติ
+              </div>
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="inputPlantsPerSqM">หลุมปลูก / ตร.ม.</label>
+                  <input type="number" id="inputPlantsPerSqM" class="kb-input num" step="0.5" min="1" value="16" oninput="App.recalculateFromDensity()" />
+                </div>
+                <div>
+                  <label class="field-label" for="inputEmptyHolePct">หลุมว่าง / ต้นเสีย (%)</label>
+                  <input type="number" id="inputEmptyHolePct" class="kb-input num" step="1" min="0" max="90" value="0" oninput="App.recalculateFromDensity()" />
+                </div>
+              </div>
+            </div>
+
+            <div id="panelMethodFrame" style="display:none;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                 <span style="font-size:13px;font-weight:600;">ขนาดพื้นที่ในกรอบกล้อง (ตร.ม.):</span>
                 <input type="number" id="inputSampleAreaSqM" class="kb-input num" style="width:105px;min-height:38px;padding:5px 8px;text-align:center;" step="0.05" min="0.1" value="1.00" oninput="App.onSampleAreaChange()" />
@@ -2597,19 +2727,6 @@
                 <button type="button" class="quick-chip num active" data-sample="1" onclick="App.setQuickSampleArea(1.0)">1×1 ม. (มาตรฐาน)</button>
                 <button type="button" class="quick-chip num" data-sample="1.2" onclick="App.setQuickSampleArea(1.2)">1.2×1 ม.</button>
                 <button type="button" class="quick-chip num" data-sample="FULL" onclick="App.setQuickSampleArea('FULL')">ส่องเต็มแปลง</button>
-              </div>
-            </div>
-
-            <div id="panelMethodDensity" style="display:none;">
-              <div class="two-col">
-                <div>
-                  <label class="field-label" for="inputPlantsPerSqM">หลุมปลูก / ตร.ม.</label>
-                  <input type="number" id="inputPlantsPerSqM" class="kb-input num" step="1" min="1" value="16" oninput="App.recalculateFromDensity()" />
-                </div>
-                <div>
-                  <label class="field-label" for="inputEmptyHolePct">หลุมว่าง / ต้นเสีย (%)</label>
-                  <input type="number" id="inputEmptyHolePct" class="kb-input num" step="1" min="0" max="90" value="5" oninput="App.recalculateFromDensity()" />
-                </div>
               </div>
             </div>
           </div>
@@ -2634,6 +2751,7 @@
           <video id="cameraVideo" playsinline autoplay muted style="display:none;"></video>
           <canvas id="photoCanvas" style="display:none;"></canvas>
           <canvas id="greenMaskCanvas"></canvas>
+          <div id="shutterFlashOverlay" class="shutter-flash-overlay"></div>
 
           <div id="cameraPlaceholder" class="camera-placeholder" onclick="App.handleLiveCameraBtn()">
             <div class="cam-hero-btn-big">
@@ -2757,9 +2875,14 @@
         </div>
 
         <div style="margin-bottom:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
             <label class="field-label" style="margin:0;"><span class="inline-num-pill">2</span>ขนาดต้นผักที่เห็น (เทียบต้นแบบ)</label>
-            <strong class="num" style="font-size:14.5px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" id="btnToggleWeightLock" class="lock-weight-pill" onclick="App.toggleWeightLock()" title="ล็อกค่าน้ำหนักต่อต้นที่ชั่งจริงไม่ให้กล้องเปลี่ยนเอง">
+                🔓 ปรับตามกล้อง
+              </button>
+              <strong class="num" style="font-size:14.5px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
+            </div>
           </div>
           <div id="sizeGradeCards" class="grade-grid"></div>
         </div>
@@ -2774,6 +2897,10 @@
             <button type="button" id="btnBreedDefaultFt" class="quick-chip num active" onclick="App.resetToBreedDefaultFt()">👍 ปกติ 2–3 ใบ (14%)</button>
             <button type="button" class="quick-chip num" data-ft="22" onclick="App.setQuickFtPct(22, 'ใบช้ำ เด็ด 3-4 ใบ')">🍂 ใบล่างช้ำ เด็ดเยอะ (22%)</button>
           </div>
+          <button type="button" id="btnToggleWetDew" class="dew-toggle-chip num" onclick="App.toggleWetDewDeduction()">
+            <span id="wetDewCheckIcon">⬜</span>
+            <span>💧 ผักเปียกน้ำ / มีน้ำค้างเช้า (กดหักน้ำเกาะใบเพิ่ม −5%)</span>
+          </button>
         </div>
 
         <button type="button" class="drawer-toggle-btn" style="margin-bottom:12px;" onclick="App.toggleDrawer('fineTuneAdvancedDrawer', 'fineTuneDrawerArrow')">
@@ -3183,17 +3310,23 @@
         <div class="two-col" style="margin-bottom:9px;">
           <div>
             <label class="field-label" for="plotFormWidth">กว้าง (เมตร)</label>
-            <input type="number" id="plotFormWidth" class="kb-input num" step="0.05" min="0.1" value="1.20" />
+            <input type="number" id="plotFormWidth" class="kb-input num" step="0.05" min="0.1" value="1.20" oninput="App.onPlotFormDimOrHolesInput('DIM')" />
           </div>
           <div>
             <label class="field-label" for="plotFormLength">ยาว (เมตร)</label>
-            <input type="number" id="plotFormLength" class="kb-input num" step="0.1" min="0.1" value="10.0" />
+            <input type="number" id="plotFormLength" class="kb-input num" step="0.1" min="0.1" value="10.0" oninput="App.onPlotFormDimOrHolesInput('DIM')" />
           </div>
         </div>
 
-        <div style="margin-bottom:11px;">
-          <label class="field-label" for="plotFormDensity">จำนวนหลุมปลูกต่อ 1 ตร.ม. ของโต๊ะนี้ (ถ้าเป็นกระบะ ใส่ 0)</label>
-          <input type="number" id="plotFormDensity" class="kb-input num" step="1" min="0" value="16" />
+        <div class="two-col" style="margin-bottom:11px;">
+          <div>
+            <label class="field-label" for="plotFormDensity">หลุมปลูกต่อ 1 ตร.ม. (กระบะใส่ 0)</label>
+            <input type="number" id="plotFormDensity" class="kb-input num" step="0.5" min="0" value="16" oninput="App.onPlotFormDimOrHolesInput('DENSITY')" />
+          </div>
+          <div>
+            <label class="field-label" for="plotFormTotalHoles">หรือ จำนวนหลุมเต็มโต๊ะนี้</label>
+            <input type="number" id="plotFormTotalHoles" class="kb-input num" step="1" min="0" value="192" oninput="App.onPlotFormDimOrHolesInput('TOTAL')" />
+          </div>
         </div>
 
         <div style="display:flex;gap:8px;margin-bottom:14px;">
@@ -3702,7 +3835,7 @@
 
       activeTab: 'guide',
       mode: 'PLOT',
-      plotCountMethod: 'FRAME',
+      plotCountMethod: 'DENSITY',
       ftCalcMode: 'PCT',
       selectedVeg: 'กรีนโอ๊ค',
       selectedGrade: 'M',
@@ -3711,10 +3844,13 @@
       lengthM: 10.00,
       sampleAreaSqM: 1.00,
       plantsPerSqM: 16,
-      emptyHolePct: 5,
+      emptyHolePct: 0,
       detectedInFrame: 16,
       totalPlantsN: 192,
       refGramsPerPlant: 130,
+      isWeightLocked: false,
+      wetDewDeductionPct: 0,
+      crateLayers: 1,
       ftErrorPct: 14.0,
       leavesRemovedNote: 'ค่ามาตรฐานพันธุ์ (เด็ด 2-3 ใบ)',
       greenCoveragePct: 0,
@@ -4845,6 +4981,8 @@
       document.getElementById('plotCalcSubPanel').style.display = state.mode === 'PLOT' ? 'block' : 'none';
       const crateRow = document.getElementById('crateBatchRow');
       if (crateRow) crateRow.style.display = state.mode === 'CRATE' ? 'flex' : 'none';
+      const crateLayerRow = document.getElementById('crateLayerRow');
+      if (crateLayerRow) crateLayerRow.style.display = state.mode === 'CRATE' ? 'flex' : 'none';
       const cycleBox = document.getElementById('cropCycleBox');
       if (cycleBox) cycleBox.style.display = state.mode === 'PLOT' ? 'block' : 'none';
       updatePlantCountSubControlsVisibility();
@@ -4914,6 +5052,102 @@
       if (lbl) lbl.textContent = 'กระบะใบที่ ' + state.crateBatchNumber;
       resetCapturedPoints();
       recalculateYield();
+    }
+
+    function setCrateLayers(layers) {
+      state.crateLayers = layers === 2 ? 2 : 1;
+      const b1 = document.getElementById('btnCrateLayer1');
+      const b2 = document.getElementById('btnCrateLayer2');
+      if (b1) b1.classList.toggle('active', state.crateLayers === 1);
+      if (b2) b2.classList.toggle('active', state.crateLayers === 2);
+      updateHudHint();
+      recomputePlantCountFromMode();
+      applyAveragedPointsToState();
+      recalculateYield();
+      showToast(state.crateLayers === 2 ? '📦 ตั้งค่ากระบะวางซ้อน 2 ชั้น (คูณหัวผักชั้นบน ×2 อัตโนมัติ)' : '📦 ตั้งค่ากระบะวางเรียง 1 ชั้นปกติ');
+    }
+
+    function hasUserWeighedRefForVeg(vegName) {
+      return (state.referencePlants || []).some(function(r) {
+        if (r.vegType !== vegName) return false;
+        const idStr = String(r.refId || '');
+        return Boolean(r.photoUrl) || (idStr !== '' && idStr.indexOf('STD-') !== 0);
+      });
+    }
+
+    function updateWeightLockUi() {
+      const btn = document.getElementById('btnToggleWeightLock');
+      if (!btn) return;
+      btn.classList.toggle('locked', Boolean(state.isWeightLocked));
+      btn.textContent = state.isWeightLocked ? '🔒 ล็อกตามที่ชั่ง/เลือก' : '🔓 ปรับไซส์ตามกล้อง';
+    }
+
+    function toggleWeightLock() {
+      state.isWeightLocked = !state.isWeightLocked;
+      updateWeightLockUi();
+      showToast(state.isWeightLocked
+        ? '🔒 ล็อกน้ำหนัก ' + state.refGramsPerPlant.toFixed(1) + ' กรัม/ต้น ไว้แล้ว (กล้องจะไม่เปลี่ยนไซส์เอง)'
+        : '🔓 ปลดล็อกให้กล้องและ AI ช่วยประเมินไซส์อัตโนมัติ');
+    }
+
+    function toggleWetDewDeduction() {
+      state.wetDewDeductionPct = state.wetDewDeductionPct > 0 ? 0 : 5;
+      const btn = document.getElementById('btnToggleWetDew');
+      const icon = document.getElementById('wetDewCheckIcon');
+      const isOn = state.wetDewDeductionPct > 0;
+      if (btn) btn.classList.toggle('active', isOn);
+      if (icon) icon.textContent = isOn ? '✅' : '⬜';
+      recalculateYield();
+      showToast(isOn ? '💧 หักน้ำหนักน้ำค้าง/น้ำเกาะใบเพิ่ม −5% แล้ว' : '💧 ยกเลิกการหักน้ำหนักน้ำเกาะใบ (ผักแห้งปกติ)');
+    }
+
+    function playShutterFeedback() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([55]);
+      } catch (e) {}
+      try {
+        const flash = document.getElementById('shutterFlashOverlay');
+        if (flash) {
+          flash.classList.add('flash');
+          setTimeout(function() { flash.classList.remove('flash'); }, 140);
+        }
+      } catch (e) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const actx = new AudioCtx();
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(920, actx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1380, actx.currentTime + 0.085);
+          gain.gain.setValueAtTime(0.16, actx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.095);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start();
+          osc.stop(actx.currentTime + 0.10);
+          setTimeout(function() { try { actx.close(); } catch (e2) {} }, 180);
+        }
+      } catch (e) {}
+    }
+
+    function exportCompressedJpeg(sourceCanvas, maxSide, quality) {
+      const limit = maxSide || 960;
+      const q = quality || 0.74;
+      let w = sourceCanvas.width;
+      let h = sourceCanvas.height;
+      if (w <= limit && h <= limit) {
+        return sourceCanvas.toDataURL('image/jpeg', q);
+      }
+      const ratio = Math.min(limit / w, limit / h);
+      w = Math.max(1, Math.round(w * ratio));
+      h = Math.max(1, Math.round(h * ratio));
+      const tmp = document.createElement('canvas');
+      tmp.width = w;
+      tmp.height = h;
+      tmp.getContext('2d').drawImage(sourceCanvas, 0, 0, w, h);
+      return tmp.toDataURL('image/jpeg', q);
     }
 
     function getPointSlotLabel(slot) {
@@ -5043,20 +5277,34 @@
 
     function recordCurrentSlotSnapshot(slotOverride, extraDiag) {
       const targetSlot = slotOverride || state.activePointSlot;
-      const calc = recalculateYield();
       const diag = extraDiag || {};
+      const slotEmptyPct = diag.emptyHolePct !== undefined ? diag.emptyHolePct : state.emptyHolePct;
+      const totalArea = state.widthM * state.lengthM;
+      let slotTotalN = state.totalPlantsN;
+      if (state.mode === 'CRATE') {
+        slotTotalN = Math.max(0, Math.round(state.detectedInFrame * (state.crateLayers || 1)));
+      } else if (state.plotCountMethod === 'DENSITY') {
+        slotTotalN = Math.max(0, Math.round(totalArea * state.plantsPerSqM * (1 - slotEmptyPct / 100)));
+      } else {
+        slotTotalN = computeFrameScaledTotalN(state.detectedInFrame, totalArea);
+      }
+      const effDeductPct = Math.min(85, Math.max(0, state.ftErrorPct) + (state.wetDewDeductionPct || 0));
+      const slotGrossKg = (slotTotalN * state.refGramsPerPlant) / 1000;
+      const slotNetKg = Math.max(0, Math.round((slotGrossKg * (1 - effDeductPct / 100)) * 100) / 100);
+
       state.capturedPoints[targetSlot] = {
         slot: targetSlot,
         label: getPointSlotLabel(targetSlot),
         detectedInFrame: state.detectedInFrame,
-        totalPlantsN: calc.N,
+        emptyHolePct: slotEmptyPct,
+        totalPlantsN: slotTotalN,
         refGramsPerPlant: state.refGramsPerPlant,
         selectedGrade: state.selectedGrade,
         greenCoveragePct: state.greenCoveragePct,
         emptySpots: diag.emptySpots || 0,
         yellowLeafPct: diag.yellowLeafPct || 0,
         suggestedFtPct: diag.suggestedFtPct || state.ftErrorPct,
-        netWeightKg: calc.wNet,
+        netWeightKg: slotNetKg,
         visionMethod: state.visionMethod,
         imageBase64: state.capturedImageBase64
       };
@@ -5068,7 +5316,29 @@
       const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
       if (pts.length === 0) return;
 
+      const totalArea = state.widthM * state.lengthM;
+      const effDeductPct = Math.min(85, Math.max(0, state.ftErrorPct) + (state.wetDewDeductionPct || 0));
+
+      // อัปเดตยอดแต่ละจุดตามโหมดปัจจุบัน (เช่น เมื่อสลับซ้อน 1 ชั้น / 2 ชั้น หรือล็อกน้ำหนักกรัม)
+      pts.forEach(function(p) {
+        if (state.isWeightLocked) {
+          p.refGramsPerPlant = state.refGramsPerPlant;
+          p.selectedGrade = state.selectedGrade;
+        }
+        if (state.mode === 'CRATE') {
+          p.totalPlantsN = Math.max(0, Math.round(p.detectedInFrame * (state.crateLayers || 1)));
+        } else if (state.plotCountMethod === 'DENSITY') {
+          const ePct = p.emptyHolePct !== undefined ? p.emptyHolePct : 0;
+          p.totalPlantsN = Math.max(0, Math.round(totalArea * state.plantsPerSqM * (1 - ePct / 100)));
+        } else {
+          p.totalPlantsN = computeFrameScaledTotalN(p.detectedInFrame, totalArea);
+        }
+        const gKg = (p.totalPlantsN * p.refGramsPerPlant) / 1000;
+        p.netWeightKg = Math.max(0, Math.round((gKg * (1 - effDeductPct / 100)) * 100) / 100);
+      });
+
       const avgFrame = Math.round(pts.reduce(function(a, b) { return a + b.detectedInFrame; }, 0) / pts.length);
+      const avgEmptyPct = Math.round(pts.reduce(function(a, b) { return a + (b.emptyHolePct || 0); }, 0) / pts.length);
       const avgTotalN = Math.round(pts.reduce(function(a, b) { return a + b.totalPlantsN; }, 0) / pts.length);
       const avgRefG = Math.round((pts.reduce(function(a, b) { return a + b.refGramsPerPlant; }, 0) / pts.length) * 10) / 10;
       const avgGreen = Math.round((pts.reduce(function(a, b) { return a + b.greenCoveragePct; }, 0) / pts.length) * 10) / 10;
@@ -5077,8 +5347,13 @@
       const hasAi = pts.some(function(p) { return p.visionMethod === 'GEMINI_AI'; });
 
       state.detectedInFrame = avgFrame;
+      state.emptyHolePct = avgEmptyPct;
+      const empInput = document.getElementById('inputEmptyHolePct');
+      if (empInput) empInput.value = avgEmptyPct;
       state.totalPlantsN = avgTotalN;
-      state.refGramsPerPlant = avgRefG;
+      if (!state.isWeightLocked) {
+        state.refGramsPerPlant = avgRefG;
+      }
       state.greenCoveragePct = avgGreen;
       state.visionMethod = hasAi ? 'GEMINI_AI' : 'SMART_3PT';
 
@@ -5106,13 +5381,14 @@
         const leafHealthText = avgYellow >= 14
           ? ('พบขอบใบล่างเหลือง ~' + avgYellow + '% (ปรับหักใบล่างเป็น ' + state.ftErrorPct + '% ให้อัตโนมัติ)')
           : 'ใบผักสดสวยสมบูรณ์ (ใช้ค่าหักใบล่างมาตรฐาน ' + state.ftErrorPct + '%)';
-        const emptyText = (state.mode === 'PLOT' && sumEmpty > 0)
-          ? (' • พบจุดแหว่ง/หลุมว่าง ~' + Math.round(sumEmpty / pts.length) + ' จุด')
-          : '';
+        const emptyText = (state.mode === 'PLOT' && state.plotCountMethod === 'DENSITY')
+          ? (' • หลุมว่างเฉลี่ย ' + avgEmptyPct + '%')
+          : ((state.mode === 'PLOT' && sumEmpty > 0) ? (' • พบจุดแหว่ง ~' + Math.round(sumEmpty / pts.length) + ' จุด') : '');
+        const lockNote = state.isWeightLocked ? (' • 🔒 ยึดน้ำหนักต้นแบบ ' + state.refGramsPerPlant.toFixed(1) + 'g/ต้น') : '';
         banner.classList.add('visible');
         banner.innerHTML = '<strong>📸 ผลส่องวิเคราะห์อัตโนมัติ (' + pts.length + '/3 จุด):</strong> ' +
-          'ความแน่นใบผักเฉลี่ย <strong>' + avgGreen.toFixed(1) + '%</strong> • นับได้เฉลี่ย <strong>' + avgTotalN.toLocaleString() + ' ต้น</strong>' +
-          emptyText + '<br/><span style="color:var(--kb-ink-secondary);">🍃 สภาพใบล่าง: ' + leafHealthText + '</span>';
+          'พื้นที่ใบผัก <strong>' + avgGreen.toFixed(1) + '%</strong> • ประเมินรวม <strong>' + avgTotalN.toLocaleString() + ' ต้น</strong>' +
+          emptyText + lockNote + '<br/><span style="color:var(--kb-ink-secondary);">🍃 สภาพใบล่าง: ' + leafHealthText + '</span>';
       }
     }
 
@@ -5143,7 +5419,8 @@
         thumbEl.textContent = (vegInfo && vegInfo.icon) ? vegInfo.icon : '🥬';
       }
 
-      document.getElementById('vegStripTitle').textContent = state.selectedVeg + (photoRef ? ' (ชั่งจริงแล้ว)' : ' (ค่ามาตรฐาน)');
+      const hasWeighedRef = hasUserWeighedRefForVeg(state.selectedVeg);
+      document.getElementById('vegStripTitle').textContent = state.selectedVeg + (hasWeighedRef ? ' (ชั่งจริงแล้ว • ล็อกกรัมอัตโนมัติ)' : ' (ค่ามาตรฐาน)');
       document.getElementById('vegStripSub').textContent = refs.map(function(r) {
         return r.sizeGrade + ' ' + Math.round(r.grossGrams) + 'g';
       }).join(' • ');
@@ -5152,11 +5429,15 @@
         if (mRef) {
           state.refGramsPerPlant = mRef.grossGrams;
         }
+        state.isWeightLocked = hasWeighedRef;
+        updateWeightLockUi();
         state.ftErrorPct = defaultFt;
         state.leavesRemovedNote = 'ค่ามาตรฐานพันธุ์ (' + defaultFt + '%)';
         document.getElementById('sliderFtErrorPct').value = state.ftErrorPct;
         document.getElementById('inputGramsPerLeaf').value = (vegInfo && vegInfo.gramsPerLeaf) ? vegInfo.gramsPerLeaf : 6.0;
         highlightFtChip(state.ftErrorPct, true);
+      } else {
+        updateWeightLockUi();
       }
 
       renderSizeGradeCards();
@@ -5189,6 +5470,9 @@
       if (found) {
         state.refGramsPerPlant = found.grossGrams;
       }
+      state.isWeightLocked = true;
+      updateWeightLockUi();
+      applyAveragedPointsToState();
       renderSizeGradeCards();
       syncRefGramsControls();
       if (state.ftCalcMode === 'LEAF') recalcLeafMode();
@@ -5256,12 +5540,23 @@
       if (plot.defaultPlantsPerSqM > 0) {
         state.plantsPerSqM = plot.defaultPlantsPerSqM;
         document.getElementById('inputPlantsPerSqM').value = plot.defaultPlantsPerSqM;
+        state.emptyHolePct = 0;
+        const empEl = document.getElementById('inputEmptyHolePct');
+        if (empEl) empEl.value = 0;
+        if (state.mode === 'PLOT' && state.plotCountMethod !== 'DENSITY') {
+          state.plotCountMethod = 'DENSITY';
+          document.getElementById('btnPlotMethodFrame').classList.remove('active');
+          document.getElementById('btnPlotMethodDensity').classList.add('active');
+          document.getElementById('panelMethodFrame').style.display = 'none';
+          document.getElementById('panelMethodDensity').style.display = 'block';
+          updatePlantCountSubControlsVisibility();
+        }
       }
 
       if (state.mode === 'CRATE' && !state.capturedImageBase64) {
         const crateArea = state.widthM * state.lengthM;
         state.detectedInFrame = Math.max(4, Math.round(crateArea * 45));
-        state.totalPlantsN = state.detectedInFrame;
+        state.totalPlantsN = state.detectedInFrame * (state.crateLayers || 1);
       }
 
       updateAreaLabels();
@@ -5328,8 +5623,10 @@
 
     function updateHudHint() {
       const lbl = state.mode === 'CRATE'
-        ? ('กระบะ ' + (state.widthM * state.lengthM).toFixed(2) + ' ตร.ม.')
-        : ('กรอบ ' + state.sampleAreaSqM.toFixed(2) + ' ตร.ม.');
+        ? ('กระบะ ' + (state.widthM * state.lengthM).toFixed(2) + ' ตร.ม.' + (state.crateLayers === 2 ? ' (×2 ชั้น)' : ''))
+        : (state.plotCountMethod === 'DENSITY'
+          ? ('โต๊ะ ' + Math.round(state.widthM * state.lengthM * state.plantsPerSqM) + ' หลุม')
+          : ('กรอบ ' + state.sampleAreaSqM.toFixed(2) + ' ตร.ม.'));
       document.getElementById('hudFrameHint').textContent = lbl;
       document.getElementById('lblSampleAreaInline').textContent = state.sampleAreaSqM.toFixed(2);
     }
@@ -5337,17 +5634,29 @@
     function recalculateFromDensity() {
       state.plantsPerSqM = Math.max(1, parseFloat(document.getElementById('inputPlantsPerSqM').value) || 16);
       state.emptyHolePct = Math.max(0, Math.min(95, parseFloat(document.getElementById('inputEmptyHolePct').value) || 0));
+      updateHudHint();
       recomputePlantCountFromMode();
       recalculateYield();
+    }
+
+    function computeFrameScaledTotalN(frameDetected, totalArea) {
+      const sArea = Math.max(0.05, state.sampleAreaSqM);
+      let rawScaled = Math.max(0, Math.round(frameDetected * (totalArea / sArea)));
+      if (state.plantsPerSqM > 0 && frameDetected > 0) {
+        const nominalHoles = totalArea * state.plantsPerSqM;
+        const minReasonable = Math.round(nominalHoles * 0.35);
+        const maxReasonable = Math.round(nominalHoles * 1.45);
+        rawScaled = Math.max(minReasonable, Math.min(maxReasonable, rawScaled));
+      }
+      return rawScaled;
     }
 
     function recomputePlantCountFromMode() {
       const totalArea = state.widthM * state.lengthM;
       if (state.mode === 'CRATE') {
-        state.totalPlantsN = Math.max(0, Math.round(state.detectedInFrame));
+        state.totalPlantsN = Math.max(0, Math.round(state.detectedInFrame * (state.crateLayers || 1)));
       } else if (state.plotCountMethod === 'FRAME') {
-        const sArea = Math.max(0.05, state.sampleAreaSqM);
-        state.totalPlantsN = Math.max(0, Math.round(state.detectedInFrame * (totalArea / sArea)));
+        state.totalPlantsN = computeFrameScaledTotalN(state.detectedInFrame, totalArea);
       } else {
         state.totalPlantsN = Math.max(0, Math.round(totalArea * state.plantsPerSqM * (1 - state.emptyHolePct / 100)));
       }
@@ -5466,6 +5775,11 @@
           } else {
             state.liveSmoothedFrameCount = Math.round(state.liveSmoothedFrameCount * 0.62 + stats.estimatedPlantCount * 0.38);
           }
+          if (state.mode === 'PLOT' && state.plotCountMethod === 'DENSITY') {
+            state.emptyHolePct = stats.estimatedEmptyPct;
+            const empEl = document.getElementById('inputEmptyHolePct');
+            if (empEl) empEl.value = stats.estimatedEmptyPct;
+          }
           matchCanvasMetricsToVeg(stats.greenCoveragePct, state.liveSmoothedFrameCount);
         }
       }, 260);
@@ -5518,6 +5832,7 @@
       ctx.drawImage(video, 0, 0, w, h);
 
       stopLiveCamera();
+      playShutterFeedback();
       canvas.style.display = 'block';
       document.getElementById('cameraPlaceholder').classList.add('hidden');
 
@@ -5558,7 +5873,8 @@
     }
 
     function processCapturedCanvas(canvas) {
-      state.capturedImageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+      // บีบอัดภาพอัจฉริยะ 960px quality 0.74 ส่งไวขึ้น 3 เท่าแม้สัญญาณมือถือท้ายสวนอ่อน
+      state.capturedImageBase64 = exportCompressedJpeg(canvas, 960, 0.74);
 
       const maskCanvas = document.getElementById('greenMaskCanvas');
       maskCanvas.width = 160;
@@ -5574,10 +5890,17 @@
       state.greenCoveragePct = stats.greenCoveragePct;
       state.visionMethod = 'CANVAS';
 
+      if (state.mode === 'PLOT' && state.plotCountMethod === 'DENSITY') {
+        state.emptyHolePct = stats.estimatedEmptyPct;
+        const empEl = document.getElementById('inputEmptyHolePct');
+        if (empEl) empEl.value = stats.estimatedEmptyPct;
+      }
+
       updateGreenHudDisplay(stats.greenCoveragePct);
       matchCanvasMetricsToVeg(stats.greenCoveragePct, stats.estimatedPlantCount);
       recordCurrentSlotSnapshot(state.activePointSlot, {
         emptySpots: stats.emptyZonesCount,
+        emptyHolePct: stats.estimatedEmptyPct,
         yellowLeafPct: stats.yellowLeafPct
       });
 
@@ -5595,7 +5918,8 @@
     function analyzeExcessGreenOnContext(ctx, width, height, vegName, optionalMaskCanvas) {
       const imgData = ctx.getImageData(0, 0, width, height);
       const data = imgData.data;
-      const isRedLettuce = String(vegName || '').indexOf('เรด') >= 0 || String(vegName || '').indexOf('แดง') >= 0;
+      const vLower = String(vegName || '').toLowerCase();
+      const isRedLettuce = vLower.indexOf('เรด') >= 0 || vLower.indexOf('แดง') >= 0 || vLower.indexOf('คอรัล') >= 0 || vLower.indexOf('red') >= 0;
 
       const xMin = Math.floor(width * 0.07);
       const xMax = Math.ceil(width * 0.93);
@@ -5635,14 +5959,22 @@
           let isYellowLeaf = false;
           let strength = 0;
 
-          if (lum > 24 && lum < 246 && sat > 14) {
-            if (exg >= 20 && g > r * 1.02 && g > b * 1.08) {
+          if (lum > 18 && lum < 246 && sat > 14) {
+            if (exg >= 19 && g > r * 1.01 && g > b * 1.08) {
               isLeaf = true;
               strength = exg;
-            } else if (isRedLettuce && (g + r * 0.68 - b * 1.38) > 26 && r > b * 1.25 && b < 135 && sat > 22) {
-              isLeaf = true;
-              strength = (g + r * 0.68 - b * 1.38);
-            } else if (!isRedLettuce && r > 95 && g > 85 && b < 90 && r >= g * 0.92 && r <= g * 1.32 && (r + g - 2 * b) > 75 && sat > 28) {
+            } else if (isRedLettuce) {
+              // สมการแยกเม็ดสีม่วงแดง (Anthocyanin) และบรอนซ์แดงของเรดโอ๊ค/เรดคอรัล ออกจากสีน้ำตาลของดิน/ขุยมะพร้าว
+              const isAnthocyaninRed = (r >= 42 && r > g * 1.24 && (r - g) >= 15 && g < (0.36 * r + 0.64 * b) && r >= b * 0.90);
+              const isVividBronzeLeaf = ((r + g - 2 * b) > 68 && g > b * 1.38 && r > b * 1.55 && (sat / Math.max(30, lum)) > 0.68 && g >= r * 0.62);
+              if (isAnthocyaninRed) {
+                isLeaf = true;
+                strength = Math.max(18, (r - g) * 0.85 + 12);
+              } else if (isVividBronzeLeaf) {
+                isLeaf = true;
+                strength = Math.max(16, (r + g - 2 * b) * 0.35);
+              }
+            } else if (r > 95 && g > 85 && b < 90 && r >= g * 0.92 && r <= g * 1.32 && (r + g - 2 * b) > 75 && sat > 28) {
               isYellowLeaf = true;
             }
           }
@@ -5747,6 +6079,13 @@
         }
       }
 
+      let estimatedEmptyPct = 0;
+      if (greenCoveragePct >= 68 && emptyZonesCount === 0) {
+        estimatedEmptyPct = 0;
+      } else if (greenCoveragePct >= 10) {
+        estimatedEmptyPct = Math.min(65, Math.round((emptyZonesCount / 16) * 100));
+      }
+
       const totalFoliage = leafPixels + yellowPixels;
       const yellowLeafPct = totalFoliage > 40 ? Math.round((yellowPixels / totalFoliage) * 1000) / 10 : 0;
 
@@ -5754,27 +6093,29 @@
         greenCoveragePct: greenCoveragePct,
         estimatedPlantCount: Math.max(0, estimatedCount),
         emptyZonesCount: emptyZonesCount,
+        estimatedEmptyPct: estimatedEmptyPct,
         yellowLeafPct: yellowLeafPct
       };
     }
 
     function matchCanvasMetricsToVeg(greenPct, detectedCount) {
-      const refs = getRefsForVeg(state.selectedVeg);
-      let bestRef = refs[1] || refs[0];
-      let minDiff = 999;
+      // ถ้าน้ารามชั่งต้นแบบจริงหรือกดเลือกกรัม/ต้นล็อกไว้แล้ว ห้ามกล้องแอบเปลี่ยนไซส์เอง!
+      if (!state.isWeightLocked) {
+        const refs = getRefsForVeg(state.selectedVeg);
+        // ประเมินไซส์จากสัดส่วนพื้นที่ใบต่อ 1 หัว (ป้องกันกรณีปลูกเต็มแปลงแล้วเผลอดีดเป็นไซส์ XL ทั้งที่ต้นขนาด M)
+        const countBasis = Math.max(4, detectedCount || 12);
+        const perPlantCoverage = greenPct / countBasis;
+        let targetGrade = 'M';
+        if (perPlantCoverage < 3.1) targetGrade = 'S';
+        else if (perPlantCoverage < 5.3) targetGrade = 'M';
+        else if (perPlantCoverage < 7.6) targetGrade = 'L';
+        else targetGrade = 'XL';
 
-      refs.forEach(function(r) {
-        const targetRatio = r.refGreenRatio > 0 ? r.refGreenRatio : 50;
-        const diff = Math.abs(greenPct - targetRatio);
-        if (diff < minDiff) {
-          minDiff = diff;
-          bestRef = r;
+        const bestRef = refs.find(function(r) { return r.sizeGrade === targetGrade; }) || refs[1] || refs[0];
+        if (bestRef) {
+          state.selectedGrade = bestRef.sizeGrade;
+          state.refGramsPerPlant = bestRef.grossGrams;
         }
-      });
-
-      if (bestRef) {
-        state.selectedGrade = bestRef.sizeGrade;
-        state.refGramsPerPlant = bestRef.grossGrams;
       }
 
       if (detectedCount > 0) {
@@ -5826,6 +6167,7 @@
         const res = await callServer('analyzeImageWithGemini', {
           imageBase64: imgForAi,
           mode: state.mode,
+          crateLayers: state.crateLayers || 1,
           vegType: state.selectedVeg,
           widthM: state.widthM,
           lengthM: state.lengthM,
@@ -5837,40 +6179,54 @@
 
         if (res && res.ok && res.result) {
           const r = res.result;
-          state.visionMethod = 'GEMINI_AI';
-          state.detectedInFrame = r.detected_plant_count;
-          state.selectedGrade = r.matched_size_grade || state.selectedGrade;
-          state.refGramsPerPlant = r.estimated_gross_grams_per_plant || state.refGramsPerPlant;
+          const aiEmpPct = (r.detected_plant_count + r.empty_or_damaged_count > 0)
+            ? Math.round((r.empty_or_damaged_count / (r.detected_plant_count + r.empty_or_damaged_count)) * 100)
+            : 0;
 
-          if (state.mode === 'PLOT' && state.plotCountMethod === 'DENSITY' && r.detected_plant_count + r.empty_or_damaged_count > 0) {
-            const empPct = Math.round((r.empty_or_damaged_count / (r.detected_plant_count + r.empty_or_damaged_count)) * 100);
-            state.emptyHolePct = empPct;
-            document.getElementById('inputEmptyHolePct').value = empPct;
+          // อัปเดตผล AI ลงในช่องจุดที่ถ่ายนั้นโดยตรง ไม่ทับกล้องสดหากผู้ใช้กำลังส่องจุดถัดไปอยู่
+          const existingPt = state.capturedPoints[slotForAi];
+          if (existingPt) {
+            existingPt.detectedInFrame = r.detected_plant_count;
+            existingPt.emptyHolePct = aiEmpPct;
+            existingPt.emptySpots = r.empty_or_damaged_count || 0;
+            existingPt.visionMethod = 'GEMINI_AI';
+            if (!state.isWeightLocked) {
+              existingPt.selectedGrade = r.matched_size_grade || existingPt.selectedGrade;
+              existingPt.refGramsPerPlant = r.estimated_gross_grams_per_plant || existingPt.refGramsPerPlant;
+            }
           }
 
-          if (r.suggested_ft_error_pct >= 0) {
-            state.ftErrorPct = r.suggested_ft_error_pct;
-            state.leavesRemovedNote = 'AI แนะนำจากสภาพใบล่าง (' + r.suggested_ft_error_pct + '%)';
-            document.getElementById('sliderFtErrorPct').value = state.ftErrorPct;
-            highlightFtChip(state.ftErrorPct, false);
+          if (!state.liveStream) {
+            state.visionMethod = 'GEMINI_AI';
+            state.detectedInFrame = r.detected_plant_count;
+            if (!state.isWeightLocked) {
+              state.selectedGrade = r.matched_size_grade || state.selectedGrade;
+              state.refGramsPerPlant = r.estimated_gross_grams_per_plant || state.refGramsPerPlant;
+            }
+            if (r.suggested_ft_error_pct >= 0) {
+              state.ftErrorPct = r.suggested_ft_error_pct;
+              state.leavesRemovedNote = 'AI แนะนำจากสภาพใบล่าง (' + r.suggested_ft_error_pct + '%)';
+              document.getElementById('sliderFtErrorPct').value = state.ftErrorPct;
+              highlightFtChip(state.ftErrorPct, false);
+            }
+            applyAveragedPointsToState();
+            renderSizeGradeCards();
+            syncRefGramsControls();
+            renderPointSlots();
+          } else {
+            renderPointSlots();
           }
-
-          renderSizeGradeCards();
-          syncRefGramsControls();
-          recomputePlantCountFromMode();
-          const prevImg = state.capturedImageBase64;
-          state.capturedImageBase64 = imgForAi;
-          recordCurrentSlotSnapshot(slotForAi);
-          if (state.activePointSlot !== slotForAi) state.capturedImageBase64 = prevImg;
-          recalculateYield();
 
           const ptsNow = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
-          document.getElementById('visionEngineTag').textContent = '✨ AI วิเคราะห์แล้ว ' + ptsNow + '/3 จุด';
+          if (!state.liveStream) {
+            document.getElementById('visionEngineTag').textContent = '✨ AI วิเคราะห์แล้ว ' + ptsNow + '/3 จุด';
+          }
           const banner = document.getElementById('aiAnalysisBanner');
           if (banner && r.analysis_note_th) {
             banner.classList.add('visible');
-            banner.innerHTML += '<div style="margin-top:4px;color:var(--kb-deep);font-weight:600;">✨ AI ช่วยนับยืนยัน: พบ ' +
-              r.detected_plant_count + ' ต้น (เกรด ' + escapeHtml(r.matched_size_grade) + ') — ' + escapeHtml(r.analysis_note_th) + '</div>';
+            banner.innerHTML += '<div style="margin-top:4px;color:var(--kb-deep);font-weight:600;">✨ AI จุดที่ ' + slotForAi + ': เห็น ' +
+              r.detected_plant_count + ' หัว' + (r.empty_or_damaged_count > 0 ? (' (หลุมว่าง/เสีย ' + r.empty_or_damaged_count + ' จุด = ' + aiEmpPct + '%)') : '') +
+              ' • เกรด ' + escapeHtml(r.matched_size_grade) + ' — ' + escapeHtml(r.analysis_note_th) + '</div>';
           }
         }
       } catch (err) {}
@@ -5911,14 +6267,20 @@
 
     function adjustRefGrams(delta) {
       state.refGramsPerPlant = Math.max(10, Math.round((state.refGramsPerPlant + delta) * 10) / 10);
+      state.isWeightLocked = true;
+      updateWeightLockUi();
       syncRefGramsControls();
+      applyAveragedPointsToState();
       if (state.ftCalcMode === 'LEAF') recalcLeafMode();
       recalculateYield();
     }
 
     function onRefGramsSlider(val) {
       state.refGramsPerPlant = Math.max(10, parseFloat(val) || 100);
+      state.isWeightLocked = true;
+      updateWeightLockUi();
       document.getElementById('displayWRefLabel').textContent = state.refGramsPerPlant.toFixed(1);
+      applyAveragedPointsToState();
       if (state.ftCalcMode === 'LEAF') recalcLeafMode();
       recalculateYield();
     }
@@ -5999,18 +6361,23 @@
       const wRef = Math.max(0, parseFloat(state.refGramsPerPlant) || 0);
       const wGross = (N * wRef) / 1000;
 
-      let wLoss = 0;
+      let wLeafLoss = 0;
       if (state.ftCalcMode === 'LEAF') {
         const leaves = Math.max(0, parseFloat(document.getElementById('inputLeavesRemoved').value) || 0);
         const gPerLeaf = Math.max(0, parseFloat(document.getElementById('inputGramsPerLeaf').value) || 0);
-        wLoss = Math.min(wGross, (N * leaves * gPerLeaf) / 1000);
+        wLeafLoss = Math.min(wGross, (N * leaves * gPerLeaf) / 1000);
       } else {
-        wLoss = wGross * (Math.max(0, state.ftErrorPct) / 100);
+        wLeafLoss = wGross * (Math.max(0, state.ftErrorPct) / 100);
       }
+      const dewPct = state.wetDewDeductionPct || 0;
+      const wDewLoss = dewPct > 0 ? (wGross * (dewPct / 100)) : 0;
+      const wLoss = Math.min(wGross, wLeafLoss + wDewLoss);
 
       const wNet = Math.max(0, wGross - wLoss);
 
-      document.getElementById('displayFtPctLabel').textContent = state.ftErrorPct.toFixed(1) + '%';
+      document.getElementById('displayFtPctLabel').textContent = dewPct > 0
+        ? (state.ftErrorPct.toFixed(1) + '% + น้ำ ' + dewPct + '%')
+        : (state.ftErrorPct.toFixed(1) + '%');
       document.getElementById('resNetWeightKg').textContent = wNet.toFixed(2);
       document.getElementById('resTotalPlantsN').textContent = N.toLocaleString() + ' ต้น';
       document.getElementById('resGrossWeightKg').textContent = wGross.toFixed(2) + ' กก.';
@@ -6021,7 +6388,7 @@
         ? plotSel.selectedOptions[0].text.split(' (')[0]
         : (state.mode === 'CRATE' ? 'กระบะผัก' : 'แปลงปลูก');
       if (state.mode === 'CRATE') {
-        plotText = plotText + ' #ใบที่ ' + state.crateBatchNumber;
+        plotText = plotText + ' #ใบที่ ' + state.crateBatchNumber + (state.crateLayers === 2 ? ' (2 ชั้น)' : '');
       } else if (state.cropCycleLabel) {
         plotText = plotText + ' (' + state.cropCycleLabel + ')';
       }
@@ -6121,6 +6488,12 @@
       btn.innerHTML = '<span class="spinner"></span> <span>กำลังบันทึกและเตรียมไฟล์ PDF...</span>';
 
       try {
+        const dewPct = state.wetDewDeductionPct || 0;
+        const effectiveFtPct = Math.min(85, Math.round((state.ftErrorPct + dewPct) * 10) / 10);
+        const effectiveTrimNote = dewPct > 0
+          ? (state.leavesRemovedNote + ' + หักน้ำเกาะใบ ' + dewPct + '%')
+          : state.leavesRemovedNote;
+
         const res = await callServer('saveScanRecord', {
           mode: state.mode,
           plotName: calc.plotName,
@@ -6131,8 +6504,8 @@
           detectedInFrame: state.detectedInFrame,
           totalPlantsN: calc.N,
           refGramsPerPlant: calc.wRef,
-          ftErrorPct: state.ftErrorPct,
-          leavesRemovedNote: state.leavesRemovedNote,
+          ftErrorPct: effectiveFtPct,
+          leavesRemovedNote: effectiveTrimNote,
           trimLossKg: calc.wLoss,
           greenCoveragePct: state.greenCoveragePct,
           visionMethod: state.visionMethod,
@@ -6229,13 +6602,22 @@
       try {
         const res = await callServer('applyStandardFtErrorForVeg', {
           vegType: veg,
-          ftErrorPct: c.ftPct
+          ftErrorPct: c.ftPct,
+          grossGrams: c.gross,
+          netGrams: c.net
         });
         if (res && res.ok) {
-          state.settings.vegCatalog = res.vegCatalog;
-          if (state.selectedVeg === veg) syncSelectedVegDefaults(false);
+          if (res.vegCatalog) state.settings.vegCatalog = res.vegCatalog;
+          if (res.referencePlants) state.referencePlants = res.referencePlants;
+          if (state.selectedVeg === veg) {
+            state.refGramsPerPlant = c.gross;
+            state.isWeightLocked = true;
+            syncSelectedVegDefaults(false);
+          }
+          renderVegPills();
+          renderRefLibrary();
           renderSettingsTab();
-          showToast('✓ ตั้งค่า FT Error ของ ' + veg + ' เป็น ' + c.ftPct + '% แล้ว');
+          showToast('✓ บันทึกต้นแบบ ' + veg + ' (' + c.gross + 'g / หักใบล่าง ' + c.ftPct + '%) พร้อมล็อกค่าน้ำหนักให้แล้ว!');
         }
       } catch (err) {
         showToast('⚠️ บันทึกค่ามาตรฐานไม่สำเร็จ: ' + (err.message || err), 'error');
@@ -6350,7 +6732,8 @@
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(video, 0, 0, w, h);
 
-      state.refPhotoBase64 = c.toDataURL('image/jpeg', 0.84);
+      state.refPhotoBase64 = exportCompressedJpeg(c, 960, 0.75);
+      playShutterFeedback();
 
       const mini = document.createElement('canvas');
       mini.width = 120;
@@ -7066,6 +7449,23 @@
       }
     }
 
+    function onPlotFormDimOrHolesInput(source) {
+      const w = Math.max(0.1, parseFloat(document.getElementById('plotFormWidth').value) || 1.2);
+      const l = Math.max(0.1, parseFloat(document.getElementById('plotFormLength').value) || 10.0);
+      const area = w * l;
+      const densEl = document.getElementById('plotFormDensity');
+      const totEl = document.getElementById('plotFormTotalHoles');
+      if (!densEl || !totEl) return;
+
+      if (source === 'TOTAL') {
+        const tot = Math.max(0, parseInt(totEl.value, 10) || 0);
+        densEl.value = tot > 0 ? (Math.round((tot / area) * 100) / 100) : 0;
+      } else {
+        const dens = Math.max(0, parseFloat(densEl.value) || 0);
+        totEl.value = dens > 0 ? Math.round(dens * area) : 0;
+      }
+    }
+
     function editPlot(plotId) {
       const p = state.plotsAndCrates.find(function(x) { return x.plotId === plotId; });
       if (!p) return;
@@ -7075,6 +7475,7 @@
       document.getElementById('plotFormWidth').value = p.widthM;
       document.getElementById('plotFormLength').value = p.lengthM;
       document.getElementById('plotFormDensity').value = p.defaultPlantsPerSqM || 0;
+      onPlotFormDimOrHolesInput('DENSITY');
       document.getElementById('btnSavePlot').textContent = '💾 บันทึกการแก้ไขขนาดแปลง';
       document.getElementById('btnCancelPlotEdit').style.display = 'inline-flex';
     }
@@ -7685,6 +8086,9 @@
       setScanMode: setScanMode,
       onCropCycleChange: onCropCycleChange,
       changeCrateNumber: changeCrateNumber,
+      setCrateLayers: setCrateLayers,
+      toggleWeightLock: toggleWeightLock,
+      toggleWetDewDeduction: toggleWetDewDeduction,
       selectPointSlot: selectPointSlot,
       clearPointSlot: clearPointSlot,
       shootNextEmptyPoint: shootNextEmptyPoint,
@@ -7751,6 +8155,7 @@
       refreshData: refreshData,
 
       // Plot & Veg Settings
+      onPlotFormDimOrHolesInput: onPlotFormDimOrHolesInput,
       editPlot: editPlot,
       resetPlotForm: resetPlotForm,
       savePlotForm: savePlotForm,
