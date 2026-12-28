@@ -1655,33 +1655,80 @@
     border: 1.5px solid var(--kb-border-strong);
   }
 
+  .qr-login-main-card {
+    background: linear-gradient(145deg, #F2FBF6 0%, #E3F5EB 100%);
+    border: 2px solid #2D6A4F;
+    border-radius: 18px;
+    padding: 14px 13px;
+    margin-bottom: 12px;
+  }
+
   .qr-login-hero-btn {
     width: 100%;
-    min-height: 58px;
-    border-radius: 16px;
+    min-height: 56px;
+    border-radius: 15px;
     border: 2px solid #52B788;
     background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
-    box-shadow: 0 8px 20px rgba(27, 67, 50, 0.24);
-    margin-bottom: 8px;
+    box-shadow: 0 8px 20px rgba(27, 67, 50, 0.22);
+    margin-bottom: 9px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .newcomer-prompt-bar {
+    background: #FFFDF7;
+    border: 1.5px dashed #D4A373;
+    border-radius: 14px;
+    padding: 9px 11px;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .login-fallback-details {
+    background: #F8F9F4;
+    border: 1.5px solid var(--kb-border-strong);
+    border-radius: 14px;
+    padding: 9px 12px;
+    margin-top: 10px;
+  }
+
+  .login-fallback-details summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--kb-deep);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .login-fallback-details summary::-webkit-details-marker {
+    display: none;
   }
 
   .auth-tabs-row {
     display: grid;
-    grid-template-columns: 1fr 1.15fr auto;
+    grid-template-columns: 1fr 1.18fr auto;
     gap: 5px;
     background: #EAEFE9;
     padding: 4px;
     border-radius: 13px;
-    margin: 12px 0 14px;
+    margin: 0 0 13px;
   }
 
   .auth-tab-btn {
@@ -2001,64 +2048,98 @@
       </div>
 
       <div class="auth-box">
-        <!-- ปุ่มหลัก: สแกนบัตร QR ประจำตัวเพื่อเข้าใช้งาน -->
-        <button type="button" class="qr-login-hero-btn" onclick="App.openQrScannerModal()">
-          <span>📷</span>
-          <span>สแกนบัตร QR เข้าใช้งานทันที</span>
-        </button>
-
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <label for="qrDirectFileInput" class="btn btn-soft btn-sm" style="flex:1;margin:0;cursor:pointer;">
-            🖼️ เลือกรูปบัตร QR ในมือถือ
-          </label>
-          <input type="file" id="qrDirectFileInput" accept="image/*" hidden onchange="App.onQrImageFileSelected(event)" />
-          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="App.openQrCardModal('APP')">
-            📲 ป้าย QR แชร์แอป
-          </button>
-        </div>
-
-        <!-- แท็บเลือกกลุ่มลงชื่อเข้าใช้ -->
+        <!-- แท็บหลักด้านบนสุด: แยกชัดเจนระหว่าง เข้าใช้งาน (มีบัตร QR แล้ว) vs สมัครใหม่ (รับบัตร QR ครั้งแรก) -->
         <div class="auth-tabs-row" role="tablist">
           <button type="button" id="btnAuthTabLogin" class="auth-tab-btn active" onclick="App.switchAuthTab('LOGIN')">
             🔑 เข้าใช้งาน
           </button>
           <button type="button" id="btnAuthTabRegister" class="auth-tab-btn" onclick="App.switchAuthTab('REGISTER')">
-            🌱 สมัครใหม่ (สวนทั่วไป)
+            🌱 สมัครใหม่ (ใช้ครั้งแรก)
           </button>
           <button type="button" id="btnAuthTabAdmin" class="auth-tab-btn" onclick="App.switchAuthTab('ADMIN')">
             👑 Admin
           </button>
         </div>
 
-        <!-- 1) ฟอร์มเข้าใช้งาน (ทั้งพนักงานเกื้อบุญ และ สวนทั่วไปที่เคยสมัครแล้ว) -->
+        <!-- 1) หน้า Login เข้าใช้งาน: สแกน/เลือกรูปบัตร QR ประจำตัวก่อนเข้าใช้งาน (พร้อมช่องกรอกชื่อ User สำรอง) -->
         <div id="authPanelLogin">
-          <div style="font-size:13px;color:var(--kb-ink-secondary);margin-bottom:10px;">
-            สำหรับ <strong>พนักงานเกื้อบุญ</strong> หรือ <strong>สวนทั่วไปที่เคยตั้งชื่อ User ไว้แล้ว</strong> (หากเพิ่งใช้ครั้งแรก กดปุ่ม <em>"🌱 สมัครใหม่"</em> ด้านบนครับ)
+          <!-- แถบแจ้งเตือนหลังเพิ่งสมัครและเซฟบัตร QR เสร็จ -->
+          <div id="loginPostRegBanner" style="display:none;background:linear-gradient(135deg,#ECFDF5 0%,#D1FAE5 100%);border:2px solid #10B981;color:#065F46;border-radius:14px;padding:10px 12px;margin-bottom:11px;font-size:13px;line-height:1.45;">
+            <strong id="loginPostRegTitle" style="display:block;font-size:14px;margin-bottom:2px;">✅ สร้างและบันทึกบัตร QR ประจำตัวเรียบร้อยแล้ว!</strong>
+            <span>กดปุ่ม <strong>"🖼️ เลือกรูปบัตร QR ประจำตัวในมือถือ"</strong> (หรือเปิดกล้องสแกน) ด้านล่างเพื่อเข้าใช้งานได้เลยครับ</span>
           </div>
-          <div style="margin-bottom:9px;">
-            <label class="field-label" for="inputLoginUsername">ชื่อ User (Username)</label>
-            <input type="text" id="inputLoginUsername" class="kb-input" placeholder="พิมพ์ชื่อ User ของคุณ" autocomplete="username" />
+
+          <!-- แถบช่วยนำทางสำหรับคนเพิ่งเข้าครั้งแรก จะได้ไม่งงว่าเอาบัตร QR มาจากไหน -->
+          <div id="loginNewcomerHint" class="newcomer-prompt-bar">
+            <div style="font-size:12.5px;color:var(--kb-gold-ink);font-weight:700;">
+              🌱 เพิ่งเข้าครั้งแรก (ยังไม่มีบัตร QR ประจำตัว)?
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" style="min-height:34px;padding:4px 11px;font-size:12.5px;" onclick="App.switchAuthTab('REGISTER')">
+              👉 กดสมัครรับบัตร QR ฟรี
+            </button>
           </div>
-          <div style="margin-bottom:12px;">
-            <label class="field-label" for="inputLoginPhone">เบอร์โทรศัพท์ที่ใช้ลงทะเบียน</label>
-            <input type="tel" id="inputLoginPhone" class="kb-input num" placeholder="เช่น 0812345678" autocomplete="tel" onkeydown="if(event.key==='Enter')App.submitUserLogin()" />
+
+          <!-- กล่องหลักตอน Login: สแกน / เลือกรูปบัตร QR ประจำตัวก่อนเข้าใช้งาน -->
+          <div class="qr-login-main-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <span class="step-num-badge" style="margin:0;padding:3px 10px;font-size:12px;">🪪 ยืนยันบัตร QR ประจำตัว (ของใครของมัน)</span>
+            </div>
+            <div style="font-size:15.5px;font-weight:800;color:var(--kb-deep);margin-bottom:4px;">
+              สแกนบัตร QR ประจำตัวก่อนเข้าใช้งาน
+            </div>
+            <div style="font-size:12.5px;color:var(--kb-ink-secondary);margin-bottom:11px;line-height:1.42;">
+              ใช้รูป <strong>บัตร QR ประจำตัว</strong> ของคุณที่บันทึกเก็บไว้ตอนสมัคร (สำหรับพนักงานเกื้อบุญ หรือ สวนทั่วไปที่สมัครแล้ว)
+            </div>
+
+            <label for="qrDirectFileInput" class="qr-login-hero-btn" style="cursor:pointer;">
+              <span>🖼️</span>
+              <span>เลือกรูปบัตร QR ประจำตัว (ที่เซฟไว้ในมือถือ)</span>
+            </label>
+            <input type="file" id="qrDirectFileInput" accept="image/*" hidden onchange="App.onQrImageFileSelected(event)" />
+
+            <button type="button" class="btn btn-outline btn-block" style="background:#FFFFFF;min-height:48px;font-weight:800;" onclick="App.openQrScannerModal()">
+              <span>📷</span>
+              <span>เปิดกล้องส่องสแกนบัตร QR ประจำตัว</span>
+            </button>
           </div>
-          <button type="button" id="btnSubmitLogin" class="btn btn-primary btn-block" onclick="App.submitUserLogin()">
-            🔑 เข้าสู่ระบบใช้งาน
-          </button>
-          <button type="button" class="btn btn-soft btn-sm btn-block" style="margin-top:9px;background:var(--kb-gold-soft);border-color:rgba(212,163,115,0.55);color:var(--kb-gold-ink);" onclick="App.switchAuthTab('ADMIN')">
+
+          <!-- ช่องทางสำรอง: กรอกชื่อ User + เบอร์โทร (กรณีหารูปบัตร QR ไม่เจอ หรือพนักงานเพิ่งได้รับชื่อ User จากน้าราม) -->
+          <details id="loginFallbackDetails" class="login-fallback-details">
+            <summary>
+              <span>🔑 หารูปบัตร QR ไม่เจอ / เข้าด้วยชื่อ User + เบอร์โทร</span>
+              <span style="font-size:12px;color:var(--kb-leaf);">กดเปิด ▾</span>
+            </summary>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--kb-border-strong);">
+              <div style="font-size:12px;color:var(--kb-ink-secondary);margin-bottom:8px;">
+                กรอกชื่อ User และเบอร์โทรที่ลงทะเบียนไว้ เพื่อดึง <strong>บัตร QR ประจำตัวใบเดิม</strong> กลับมาบันทึกเก็บไว้และเข้าใช้งานครับ
+              </div>
+              <div style="margin-bottom:8px;">
+                <label class="field-label" for="inputLoginUsername">ชื่อ User (Username)</label>
+                <input type="text" id="inputLoginUsername" class="kb-input" placeholder="พิมพ์ชื่อ User ของคุณ" autocomplete="username" />
+              </div>
+              <div style="margin-bottom:10px;">
+                <label class="field-label" for="inputLoginPhone">เบอร์โทรศัพท์ที่ใช้ลงทะเบียน</label>
+                <input type="tel" id="inputLoginPhone" class="kb-input num" placeholder="เช่น 0812345678" autocomplete="tel" onkeydown="if(event.key==='Enter')App.submitUserLogin()" />
+              </div>
+              <button type="button" id="btnSubmitLogin" class="btn btn-primary btn-block" onclick="App.submitUserLogin()">
+                🔑 ยืนยันชื่อ User & รับบัตร QR เข้าใช้งาน
+              </button>
+            </div>
+          </details>
+
+          <button type="button" class="btn btn-soft btn-sm btn-block" style="margin-top:10px;background:var(--kb-gold-soft);border-color:rgba(212,163,115,0.55);color:var(--kb-gold-ink);" onclick="App.switchAuthTab('ADMIN')">
             👑 น้ารามตั้งชื่อ User พนักงานเกื้อบุญ ➔ กดเข้าหน้า Admin ตรงนี้
           </button>
         </div>
 
-        <!-- 2) ฟอร์มลงทะเบียนใหม่สำหรับกลุ่ม User ทั่วไป (ชื่อสวน + ที่อยู่ + เบอร์โทร + ตั้งชื่อ User เอง) -->
+        <!-- 2) ฟอร์มลงทะเบียนครั้งแรกสำหรับกลุ่ม User ทั่วไป (สร้างบัตร QR ประจำตัวให้อัตโนมัติ + เตือนให้เซฟเก็บไว้!) -->
         <div id="authPanelRegister" style="display:none;">
-          <div style="background:var(--kb-sage-soft);border:1px solid rgba(45,106,79,0.28);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--kb-deep);margin-bottom:10px;">
-            🌱 <strong>ลงทะเบียนฟรีสำหรับสวนผักทั่วไป:</strong> ข้อมูลชื่อสวนและชื่อ User จะเก็บไว้ให้ตลอดไป (ครั้งถัดไปสแกนบัตร QR เข้าใช้แล้วบันทึกใบสรุปเป็น <strong>PDF / สั่งปริ้น</strong> ได้เลย)
+          <div style="background:var(--kb-sage-soft);border:1.5px solid rgba(45,106,79,0.35);border-radius:13px;padding:10px 12px;font-size:12.5px;color:var(--kb-deep);margin-bottom:11px;line-height:1.48;">
+            🌱 <strong>สมัครใช้งานครั้งแรก (ทำครั้งเดียว):</strong> เมื่อกดลงทะเบียน ระบบจะ <strong>สร้างบัตร QR Code ประจำตัวให้อัตโนมัติ</strong> กรุณาบันทึกรูปบัตร QR เก็บไว้ในมือถือ เพื่อใช้สแกนยืนยันตัวตนตอน <strong>Login ก่อนเข้าใช้งาน</strong> ทุกครั้งครับ
           </div>
 
           <div style="margin-bottom:8px;">
-            <label class="field-label" for="inputRegUsername"><span class="inline-num-pill">1</span>ตั้งชื่อ User ของคุณเอง (สำหรับเข้าใช้ครั้งถัดไป)</label>
+            <label class="field-label" for="inputRegUsername"><span class="inline-num-pill">1</span>ตั้งชื่อ User ของคุณเอง (สำหรับอ้างอิงบัญชี)</label>
             <input type="text" id="inputRegUsername" class="kb-input" placeholder="เช่น somchai หรือ ลุงมีฟาร์ม" />
           </div>
           <div style="margin-bottom:8px;">
@@ -2075,11 +2156,11 @@
           </div>
 
           <div style="background:#FFFBEB;border:1px solid #F59E0B;border-radius:11px;padding:8px 10px;font-size:12px;color:#92400E;margin-bottom:11px;">
-            ⚠️ <strong>หมายเหตุการเก็บข้อมูล:</strong> ประวัติและรูปสแกนผักของบัญชีทั่วไปจะอยู่ในระบบ <strong>1 อาทิตย์ (7 วัน)</strong> กรุณากดบันทึกไฟล์ <strong>PDF / สั่งปริ้น</strong> เก็บไว้ทุกครั้ง (ส่วนบัญชีล็อกอินของคุณจะไม่ถูกลบ)
+            ⚠️ <strong>หมายเหตุการเก็บข้อมูล:</strong> ประวัติและรูปสแกนผักของบัญชีทั่วไปจะอยู่ในระบบ <strong>1 อาทิตย์ (7 วัน)</strong> กรุณากดบันทึกไฟล์ <strong>PDF / สั่งปริ้น</strong> เก็บไว้ทุกครั้ง (ส่วนบัญชีและบัตร QR ของคุณเก็บถาวรไม่ถูกลบ)
           </div>
 
           <button type="button" id="btnSubmitRegister" class="btn btn-deep btn-block" onclick="App.submitPublicRegistration()">
-            ✅ ลงทะเบียน & รับบัตร QR เข้าใช้งาน
+            🪪 ลงทะเบียน & สร้างบัตร QR ประจำตัวอัตโนมัติ
           </button>
         </div>
 
@@ -3453,17 +3534,28 @@
   <div id="qrCardModal" class="modal-backdrop" onclick="if(event.target===this)App.closeQrCardModal()">
     <div class="modal-sheet" style="text-align:center;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 id="qrModalHeaderTitle" style="margin:0;color:var(--kb-deep);font-size:17px;">🪪 บัตร QR สแกนเข้าใช้งาน</h3>
+        <h3 id="qrModalHeaderTitle" style="margin:0;color:var(--kb-deep);font-size:17px;">🪪 บัตร QR ประจำตัวเข้าใช้งาน</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.closeQrCardModal()">✕</button>
       </div>
 
-      <div id="qrModalModeTabs" class="pill-seg" style="margin-bottom:10px;">
+      <!-- แสดงสลับโหมดเฉพาะน้าราม Admin เท่านั้น เพื่อไม่ให้ผู้ใช้ทั่วไปสับสนกับป้าย QR กลางเข้าเว็บ -->
+      <div id="qrModalModeTabs" class="pill-seg" style="display:none;margin-bottom:10px;">
         <button type="button" id="btnQrModePersonal" class="active" onclick="App.openQrCardModal('PERSONAL')">🪪 บัตร QR ประจำตัวฉัน</button>
-        <button type="button" id="btnQrModeApp" onclick="App.openQrCardModal('APP')">📲 ป้าย QR แชร์แอปหลัก</button>
+        <button type="button" id="btnQrModeApp" onclick="App.openQrCardModal('APP')">📲 ป้าย QR กลางเข้าเว็บ</button>
       </div>
 
-      <div style="background:#F8F9F4;border:1.5px solid var(--kb-border-strong);border-radius:18px;padding:10px;margin-bottom:12px;">
-        <canvas id="qrPassCanvas" width="540" height="680" style="width:100%;max-width:310px;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(27,67,50,0.12);background:#FFFFFF;"></canvas>
+      <!-- กล่องคำเตือนสำคัญให้บันทึกบัตร QR เก็บไว้ใช้สแกนตอน Login -->
+      <div id="qrModalSaveWarningBox" style="display:none;background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:2px solid #D97706;color:#78350F;border-radius:14px;padding:10px 12px;margin-bottom:10px;text-align:left;font-size:12.5px;line-height:1.45;">
+        <div id="qrModalSaveWarningTitle" style="font-weight:800;font-size:13.5px;color:#92400E;margin-bottom:3px;">
+          ⚠️ สำคัญมาก! กรุณาบันทึกบัตร QR ประจำตัวใบนี้เก็บไว้
+        </div>
+        <div id="qrModalSaveWarningDesc">
+          บัตร QR นี้เป็นบัตรประจำตัวเฉพาะบุคคล (ของใครของมัน) กรุณาบันทึกรูปเก็บไว้ในมือถือ เพื่อใช้สแกน/เลือกรูปยืนยันตัวตนตอน Login ก่อนเข้าใช้งานครับ
+        </div>
+      </div>
+
+      <div style="background:#F8F9F4;border:1.5px solid var(--kb-border-strong);border-radius:18px;padding:10px;margin-bottom:11px;">
+        <canvas id="qrPassCanvas" width="540" height="680" style="width:100%;max-width:300px;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(27,67,50,0.12);background:#FFFFFF;"></canvas>
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -3474,6 +3566,10 @@
           🖨️ สั่งปริ้นบัตร QR
         </button>
       </div>
+
+      <button type="button" id="btnQrModalConfirmSaved" class="btn btn-deep btn-block" style="display:none;margin-top:9px;min-height:50px;font-weight:800;" onclick="App.confirmQrSavedAndProceed()">
+        ✅ บันทึกบัตร QR เก็บไว้แล้ว ➔ ไปหน้า Login สแกนเข้าใช้งาน
+      </button>
     </div>
   </div>
 
@@ -3670,6 +3766,9 @@
       // QR Scanner & QR Card Modal
       qrModalMode: 'PERSONAL',
       qrTargetUser: null,
+      qrPostAction: '',
+      pendingRecoveryBootstrap: null,
+      lastRegisteredFarmName: '',
       qrScanStream: null,
       qrScanTimer: null,
       qrScannerFacing: 'environment',
@@ -3773,11 +3872,13 @@
         return;
       }
 
-      // 2) ตรวจสอบเซสชันที่จำไว้ในเครื่อง
+      // 2) ตรวจสอบเซสชันเฉพาะรอบเปิดใช้งานปัจจุบัน (sessionStorage) — เมื่อเปิดแอปใหม่รอบหน้าให้สแกนบัตร QR ประจำตัวก่อนเข้าใช้งานเสมอ
       let savedToken = '';
       try {
-        savedToken = localStorage.getItem(STORAGE_TOKEN_KEY) || '';
-        const cachedUserJson = localStorage.getItem(STORAGE_USER_KEY);
+        localStorage.removeItem(STORAGE_TOKEN_KEY);
+        localStorage.removeItem(STORAGE_USER_KEY);
+        savedToken = sessionStorage.getItem(STORAGE_TOKEN_KEY) || '';
+        const cachedUserJson = sessionStorage.getItem(STORAGE_USER_KEY);
         if (savedToken && cachedUserJson) {
           state.authToken = savedToken;
           state.currentUser = JSON.parse(cachedUserJson);
@@ -3842,9 +3943,11 @@
       state.currentUser = userObj;
       state.authToken = (userObj && userObj.authToken) ? userObj.authToken : '';
       try {
+        localStorage.removeItem(STORAGE_TOKEN_KEY);
+        localStorage.removeItem(STORAGE_USER_KEY);
         if (state.authToken) {
-          localStorage.setItem(STORAGE_TOKEN_KEY, state.authToken);
-          localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
+          sessionStorage.setItem(STORAGE_TOKEN_KEY, state.authToken);
+          sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
         }
       } catch (e) {}
     }
@@ -3902,13 +4005,19 @@
           isAdminLogin: false
         });
         if (res && res.ok && res.user) {
-          applyBootstrapPayload(res.bootstrap || res, true);
           document.getElementById('inputLoginPhone').value = '';
-          showToast('✓ ยินดีต้อนรับ "' + (res.user.farmName || res.user.displayName) + '" เข้าสู่ระบบครับ');
           if (res.user.isAdmin) {
+            applyBootstrapPayload(res.bootstrap || res, true);
+            showToast('👑 ยินดีต้อนรับ น้าราม (ผู้ดูแลระบบสูงสุด)');
             switchTab('admin');
           } else {
-            switchTab('guide');
+            // แสดงบัตร QR ประจำตัวให้อัตโนมัติพร้อมบันทึกเก็บไว้ เพื่อให้รอบถัดไปใช้สแกนบัตร QR เข้าใช้งานได้ทันที
+            state.pendingRecoveryBootstrap = res.bootstrap || res;
+            openQrCardModal('TARGET_USER', res.user, 'ENTER_APP_AFTER_RECOVERY');
+            setTimeout(function() {
+              downloadQrPassImage(true);
+            }, 350);
+            showToast('🪪 พบข้อมูล "' + (res.user.farmName || res.user.displayName) + '"! กรุณาเก็บบัตร QR ไว้สแกนเข้าใช้ครั้งต่อไปครับ');
           }
         } else {
           showToast('⚠️ ' + ((res && res.message) || 'เข้าสู่ระบบไม่สำเร็จ'), 'error');
@@ -3957,13 +4066,30 @@
           address: address
         });
         if (res && res.ok && res.user) {
-          applyBootstrapPayload(res.bootstrap || res, true);
-          showToast('🎉 ลงทะเบียน "' + res.user.farmName + '" สำเร็จ! บันทึกบัตร QR เก็บไว้สแกนเข้าครั้งหน้าได้เลยครับ');
-          switchTab('guide');
-          // เปิดบัตร QR ประจำตัวให้อัตโนมัติเพื่อให้ผู้ใช้เซฟเก็บไว้สแกนเข้าใช้ครั้งถัดไป
+          // ตอนสมัครครั้งแรก: สร้างบัตร QR ประจำตัวให้อัตโนมัติ + ดาวน์โหลดลงเครื่อง + เตือนให้เก็บไว้ แล้วพาไปหน้า Login เพื่อสแกน QR ก่อนเข้าใช้งาน
+          state.lastRegisteredFarmName = res.user.farmName || res.user.username;
+          document.getElementById('inputRegUsername').value = '';
+          document.getElementById('inputRegFarmName').value = '';
+          document.getElementById('inputRegPhone').value = '';
+          document.getElementById('inputRegAddress').value = '';
+          const loginUserEl = document.getElementById('inputLoginUsername');
+          if (loginUserEl) loginUserEl.value = res.user.username || '';
+
+          switchAuthTab('LOGIN');
+          const postBanner = document.getElementById('loginPostRegBanner');
+          const postTitle = document.getElementById('loginPostRegTitle');
+          const hintBar = document.getElementById('loginNewcomerHint');
+          if (postTitle) {
+            postTitle.textContent = '✅ สร้างบัตร QR ประจำตัวของ "' + state.lastRegisteredFarmName + '" สำเร็จแล้ว!';
+          }
+          if (postBanner) postBanner.style.display = 'block';
+          if (hintBar) hintBar.style.display = 'none';
+
+          openQrCardModal('TARGET_USER', res.user, 'GO_TO_LOGIN_SCAN');
           setTimeout(function() {
-            openQrCardModal('PERSONAL');
+            downloadQrPassImage(true);
           }, 350);
+          showToast('🎉 สร้างบัตร QR ประจำตัวอัตโนมัติแล้ว! กรุณาเก็บไว้ใช้สแกนตอน Login ก่อนเข้าใช้งานครับ');
         } else {
           showToast('⚠️ ' + ((res && res.message) || 'ลงทะเบียนไม่สำเร็จ'), 'error');
         }
@@ -4042,6 +4168,8 @@
       try {
         localStorage.removeItem(STORAGE_TOKEN_KEY);
         localStorage.removeItem(STORAGE_USER_KEY);
+        sessionStorage.removeItem(STORAGE_TOKEN_KEY);
+        sessionStorage.removeItem(STORAGE_USER_KEY);
       } catch (e) {}
       setAuthGateVisible(true);
     }
@@ -4060,6 +4188,8 @@
       try {
         localStorage.removeItem(STORAGE_TOKEN_KEY);
         localStorage.removeItem(STORAGE_USER_KEY);
+        sessionStorage.removeItem(STORAGE_TOKEN_KEY);
+        sessionStorage.removeItem(STORAGE_USER_KEY);
       } catch (e) {}
       applyBrandingAndHeader();
       setAuthGateVisible(true);
@@ -4239,24 +4369,66 @@
     }
 
     /* ==================== QR Card Generator & QR Camera/Image Scanner ==================== */
-    function openQrCardModal(mode, customTargetUser) {
+    function openQrCardModal(mode, customTargetUser, postAction) {
       if (mode === 'PERSONAL' && !state.currentUser) {
         mode = 'APP';
       }
       state.qrModalMode = mode || 'PERSONAL';
       state.qrTargetUser = customTargetUser || null;
+      state.qrPostAction = postAction || '';
 
       const tabsWrap = document.getElementById('qrModalModeTabs');
+      const warnBox = document.getElementById('qrModalSaveWarningBox');
+      const warnTitle = document.getElementById('qrModalSaveWarningTitle');
+      const warnDesc = document.getElementById('qrModalSaveWarningDesc');
+      const confirmBtn = document.getElementById('btnQrModalConfirmSaved');
+
+      const isAdminViewer = !!(state.currentUser && state.currentUser.isAdmin);
+
       if (state.qrModalMode === 'TARGET_USER' && customTargetUser) {
-        tabsWrap.style.display = 'none';
-        document.getElementById('qrModalHeaderTitle').textContent = '🪪 บัตร QR: ' + (customTargetUser.displayName || customTargetUser.farmName);
+        if (tabsWrap) tabsWrap.style.display = 'none';
+        document.getElementById('qrModalHeaderTitle').textContent = '🪪 บัตร QR ประจำตัว: ' + (customTargetUser.farmName || customTargetUser.displayName || customTargetUser.username);
       } else {
-        tabsWrap.style.display = state.currentUser ? 'flex' : 'none';
+        // แสดงแท็บสลับ "ป้าย QR กลางเข้าเว็บ" ให้เฉพาะน้าราม Admin เท่านั้น ผู้ใช้ทั่วไปเห็นเฉพาะบัตร QR ประจำตัวของตัวเอง
+        if (tabsWrap) tabsWrap.style.display = isAdminViewer ? 'flex' : 'none';
         document.getElementById('btnQrModePersonal').classList.toggle('active', state.qrModalMode === 'PERSONAL');
         document.getElementById('btnQrModeApp').classList.toggle('active', state.qrModalMode === 'APP');
         document.getElementById('qrModalHeaderTitle').textContent = state.qrModalMode === 'APP'
-          ? '📲 ป้าย QR Code หลักสำหรับเข้าแอป'
-          : '🪪 บัตร QR สแกนเข้าใช้งานประจำตัว';
+          ? '📲 ป้าย QR Code กลางสำหรับแปะเพจเข้าแอป'
+          : '🪪 บัตร QR ประจำตัว (ของเฉพาะบุคคล)';
+      }
+
+      if (warnBox) {
+        if (state.qrModalMode === 'APP') {
+          warnBox.style.display = 'none';
+        } else {
+          warnBox.style.display = 'block';
+          if (state.qrPostAction === 'GO_TO_LOGIN_SCAN') {
+            warnTitle.textContent = '🎉 สร้างบัตร QR ประจำตัวอัตโนมัติสำเร็จ! (กรุณาเก็บไว้ทันที)';
+            warnDesc.textContent = 'ระบบได้บันทึกรูปบัตร QR ลงเครื่องให้แล้ว (หรือกดปุ่ม "💾 บันทึกรูปบัตร QR ลงเครื่อง" ซ้ำด้านล่าง) บัตรนี้เป็นของใครของมัน ต้องใช้สแกน/เลือกรูปในหน้า Login ก่อนเข้าใช้งานทุกครั้งครับ';
+          } else if (state.qrPostAction === 'ENTER_APP_AFTER_RECOVERY') {
+            warnTitle.textContent = '🪪 ดึงบัตร QR ประจำตัวของคุณสำเร็จ! กรุณาบันทึกเก็บไว้';
+            warnDesc.textContent = 'ระบบดาวน์โหลดรูปบัตร QR ประจำตัวลงเครื่องให้แล้ว ครั้งถัดไปตอน Login กดเลือกรูปบัตร QR ใบนี้เพื่อเข้าใช้งานได้ทันทีครับ';
+          } else if (state.qrPostAction === 'ADMIN_CREATED_STAFF') {
+            warnTitle.textContent = '🌿 สร้างบัตร QR ประจำตัวพนักงานเกื้อบุญเรียบร้อย!';
+            warnDesc.textContent = 'ระบบบันทึกรูปบัตร QR ลงเครื่องแล้ว น้ารามส่งไฟล์รูปนี้ให้พนักงานเก็บไว้ใช้สแกนตอน Login ก่อนเข้าใช้งานได้เลยครับ';
+          } else {
+            warnTitle.textContent = '⚠️ บัตร QR ประจำตัวเฉพาะบุคคล (ของใครของมัน • ห้ามใช้ปนกัน)';
+            warnDesc.textContent = 'กรุณาบันทึกรูปบัตร QR ใบนี้เก็บไว้ในมือถือ เพื่อใช้สแกนหรือเลือกรูปยืนยันตัวตนตอน Login ก่อนเข้าใช้งานครับ';
+          }
+        }
+      }
+
+      if (confirmBtn) {
+        if (state.qrPostAction === 'GO_TO_LOGIN_SCAN') {
+          confirmBtn.style.display = 'flex';
+          confirmBtn.textContent = '✅ เก็บรูปบัตร QR ไว้แล้ว ➔ ไปหน้า Login สแกนเข้าใช้งาน';
+        } else if (state.qrPostAction === 'ENTER_APP_AFTER_RECOVERY') {
+          confirmBtn.style.display = 'flex';
+          confirmBtn.textContent = '✅ เก็บรูปบัตร QR ไว้แล้ว ➔ เริ่มเข้าใช้งานแอป';
+        } else {
+          confirmBtn.style.display = 'none';
+        }
       }
 
       document.getElementById('qrCardModal').classList.add('open');
@@ -4265,6 +4437,37 @@
 
     function closeQrCardModal() {
       document.getElementById('qrCardModal').classList.remove('open');
+      if (state.qrPostAction === 'ENTER_APP_AFTER_RECOVERY' && state.pendingRecoveryBootstrap) {
+        const boot = state.pendingRecoveryBootstrap;
+        state.pendingRecoveryBootstrap = null;
+        state.qrPostAction = '';
+        applyBootstrapPayload(boot, true);
+        switchTab('guide');
+        return;
+      }
+      if (state.qrPostAction === 'GO_TO_LOGIN_SCAN') {
+        state.qrPostAction = '';
+        switchAuthTab('LOGIN');
+      }
+    }
+
+    function confirmQrSavedAndProceed() {
+      const action = state.qrPostAction;
+      state.qrPostAction = '';
+      document.getElementById('qrCardModal').classList.remove('open');
+
+      if (action === 'ENTER_APP_AFTER_RECOVERY' && state.pendingRecoveryBootstrap) {
+        const boot = state.pendingRecoveryBootstrap;
+        state.pendingRecoveryBootstrap = null;
+        applyBootstrapPayload(boot, true);
+        showToast('✓ เข้าสู่ระบบสำเร็จ ยินดีต้อนรับครับ!');
+        switchTab('guide');
+        return;
+      }
+
+      // พาไปหน้า Login เพื่อให้สแกน / เลือกรูปบัตร QR ประจำตัวที่เพิ่งบันทึกไว้ก่อนเริ่มใช้งาน
+      switchAuthTab('LOGIN');
+      showToast('🪪 กดปุ่ม "เลือกรูปบัตร QR ประจำตัว" หรือ "เปิดกล้องสแกน" เพื่อเข้าใช้งานได้เลยครับ');
     }
 
     function renderQrPassCanvas() {
@@ -4307,12 +4510,12 @@
 
       ctx.fillStyle = '#D8F3DC';
       ctx.font = '600 14px Prompt, sans-serif';
-      ctx.fillText(isAppPoster ? 'ป้ายสแกนเข้าใช้งานระบบ & ออกรายงาน PDF ฟรี' : 'บัตร QR ประจำตัวสำหรับสแกนเข้าใช้งานทันที', W / 2, 115);
+      ctx.fillText(isAppPoster ? 'ป้าย QR กลางสำหรับเปิดเข้าหน้าเว็บแอป' : '🪪 บัตร QR ประจำตัว (ของเฉพาะบุคคล • ห้ามใช้ปนกัน)', W / 2, 115);
 
       // กรอบขาววาง QR Code
       const qrBoxSize = 320;
       const qrX = (W - qrBoxSize) / 2;
-      const qrY = 164;
+      const qrY = 160;
       ctx.fillStyle = '#FFFFFF';
       ctx.strokeStyle = '#1B4332';
       ctx.lineWidth = 3;
@@ -4325,12 +4528,12 @@
       if (isAppPoster || !targetUser) {
         ctx.fillStyle = '#1B4332';
         ctx.font = 'bold 21px Prompt, sans-serif';
-        ctx.fillText('สแกน QR เพื่อลงชื่อเข้าใช้งาน', W / 2, 528);
+        ctx.fillText('สแกน QR เพื่อเปิดเข้าหน้าเว็บแอป', W / 2, 524);
 
         ctx.fillStyle = '#355245';
         ctx.font = '600 15px Prompt, sans-serif';
-        ctx.fillText('ประเมินน้ำหนักผักสดด้วยกล้องมือถือ • หักค่าใบล่าง FT Error', W / 2, 560);
-        ctx.fillText('พร้อมบันทึกใบรายงานสรุปเป็นไฟล์ PDF และสั่งปริ้นได้ทันที', W / 2, 586);
+        ctx.fillText('ประเมินน้ำหนักผักสลัดด้วยกล้องมือถือ • หักค่าใบล่าง FT Error', W / 2, 558);
+        ctx.fillText('สมัครครั้งแรกเพื่อรับบัตร QR ประจำตัว & ออกรายงาน PDF ฟรี', W / 2, 584);
       } else {
         const groupTitle = targetUser.userGroup === 'ADMIN'
           ? '👑 ผู้ดูแลระบบ (Admin)'
@@ -4339,15 +4542,21 @@
 
         ctx.fillStyle = '#1B4332';
         ctx.font = 'bold 22px Prompt, sans-serif';
-        ctx.fillText(String(mainName).slice(0, 28), W / 2, 524);
+        ctx.fillText(String(mainName).slice(0, 28), W / 2, 518);
 
         ctx.fillStyle = '#2D6A4F';
-        ctx.font = 'bold 17px Prompt, sans-serif';
-        ctx.fillText('ชื่อ User: ' + targetUser.username + '  •  ' + groupTitle, W / 2, 556);
+        ctx.font = 'bold 16px Prompt, sans-serif';
+        ctx.fillText('ชื่อ User: ' + targetUser.username + '  •  ' + groupTitle, W / 2, 548);
 
-        ctx.fillStyle = '#5C7568';
-        ctx.font = '500 14px Prompt, sans-serif';
-        ctx.fillText('วิธีใช้: ส่องด้วยกล้องมือถือ / LINE หรือกดปุ่ม "สแกนบัตร QR" หน้าเว็บ', W / 2, 592);
+        // แถบคำเตือนสีเหลืองทองบนตัวบัตร QR
+        ctx.fillStyle = '#FEF3C7';
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(24, 566, W - 48, 42);
+        ctx.strokeRect(24, 566, W - 48, 42);
+        ctx.fillStyle = '#92400E';
+        ctx.font = 'bold 13.5px Prompt, sans-serif';
+        ctx.fillText('⚠️ เก็บรูปนี้ไว้ในเครื่อง ใช้สแกน/เลือกรูปตอน Login ก่อนเข้าใช้งาน', W / 2, 592, W - 64);
       }
 
       // แถบท้ายการ์ด
@@ -4393,20 +4602,24 @@
       img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=4&data=' + encodeURIComponent(text);
     }
 
-    function downloadQrPassImage() {
+    function downloadQrPassImage(isSilentAuto) {
       const canvas = document.getElementById('qrPassCanvas');
       if (!canvas) return;
       const targetUser = state.qrModalMode === 'TARGET_USER' ? state.qrTargetUser : state.currentUser;
       const suffix = state.qrModalMode === 'APP'
-        ? 'ป้ายเข้าแอพหลัก'
-        : ('บัตร_' + ((targetUser && targetUser.username) || 'user'));
-      const link = document.createElement('a');
-      link.download = 'QR_สแกนน้ำหนักผัก_' + suffix + '.png';
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('💾 บันทึกรูปบัตร QR ลงเครื่องเรียบร้อยแล้วครับ!');
+        ? 'ป้ายกลางเข้าเว็บ'
+        : ('บัตรประจำตัว_' + ((targetUser && targetUser.username) || 'user'));
+      try {
+        const link = document.createElement('a');
+        link.download = 'QR_' + suffix + '.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        if (!isSilentAuto) {
+          showToast('💾 บันทึกรูปบัตร QR ลงเครื่องเรียบร้อยแล้วครับ!');
+        }
+      } catch (e) {}
     }
 
     function printQrPassCard() {
@@ -7203,7 +7416,18 @@
           state.adminData = res;
           resetAdminStaffForm();
           renderAdminDashboard();
-          showToast('✓ บันทึกรายชื่อพนักงาน "' + displayName + '" เรียบร้อย! กดปุ่ม "🪪 บัตร QR" ส่งให้พนักงานได้เลยครับ');
+          if (!editId) {
+            const createdStaff = (res.staffUsers || []).find(function(x) {
+              return String(x.username || '').toLowerCase() === username.toLowerCase();
+            });
+            if (createdStaff) {
+              openQrCardModal('TARGET_USER', createdStaff, 'ADMIN_CREATED_STAFF');
+              setTimeout(function() {
+                downloadQrPassImage(true);
+              }, 350);
+            }
+          }
+          showToast('✓ บันทึกพนักงาน "' + displayName + '" และสร้างบัตร QR ประจำตัวให้อัตโนมัติแล้วครับ!');
         }
       } catch (err) {
         showToast('⚠️ บันทึกพนักงานไม่สำเร็จ: ' + (err.message || err), 'error');
@@ -7445,6 +7669,7 @@
       saveOwnProfileForm: saveOwnProfileForm,
       openQrCardModal: openQrCardModal,
       closeQrCardModal: closeQrCardModal,
+      confirmQrSavedAndProceed: confirmQrSavedAndProceed,
       downloadQrPassImage: downloadQrPassImage,
       printQrPassCard: printQrPassCard,
       openQrScannerModal: openQrScannerModal,
