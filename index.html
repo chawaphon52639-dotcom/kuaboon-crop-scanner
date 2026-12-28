@@ -1426,15 +1426,15 @@
         </div>
       </div>
 
-      <!-- ==================== ขั้นที่ 1: เลือกจุดที่จะสแกน ชนิดผัก และแปลง ==================== -->
+      <!-- ==================== ขั้นที่ 1: เลือกจุดสแกน แปลง/รอบปลูก และชนิดผักของรอบนี้ ==================== -->
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
             <span class="step-num-badge start">🟢 จุดเริ่ม • ขั้นที่ 1 จาก 3</span>
             <span id="selectedVegFtBadge" class="card-badge gold num">หักใบล่าง 14%</span>
           </div>
-          <h2 class="card-title">เลือกจุดที่จะสแกน และ ชนิดผัก</h2>
-          <p class="step-desc">1) จิ้มเลือกว่าส่องผักในแปลงหรือในกระบะ ➔ 2) จิ้มเลือกผัก ➔ 3) เลือกชื่อแปลง</p>
+          <h2 class="card-title">เลือกแปลง/กระบะ และ ผักที่ปลูกในรอบนี้</h2>
+          <p class="step-desc">สลับปลูกผักชนิดไหนในแปลงไหนก็ได้ — แค่เลือกชื่อแปลง แล้วจิ้มผักที่ปลูกในรอบนี้ได้เลยครับ</p>
         </div>
 
         <!-- 1.1 สวิตช์เลือกโหมด พร้อมคำอธิบายชัดเจนในปุ่ม -->
@@ -1449,14 +1449,54 @@
           </button>
         </div>
 
-        <!-- 1.2 ปุ่มเลือกชนิดผัก ครบ 8 ชนิด เห็นน้ำหนักต่อต้นบนปุ่มทันที -->
-        <label class="field-label">จิ้มเลือกชนิดผัก (ตัวเลขในวงเล็บ = น้ำหนักต้นแบบก่อนเด็ดใบ)</label>
+        <!-- 1.2 เลือกแปลงหรือกระบะ + รอบปลูก -->
+        <div style="display:grid;grid-template-columns:1.45fr 0.95fr;gap:8px;margin-bottom:10px;">
+          <div>
+            <label class="field-label" id="dimSectionTitle" for="plotSelect">1) เลือกแปลงที่จะสแกน</label>
+            <select id="plotSelect" class="kb-select" onchange="App.onPlotSelectChange()"></select>
+          </div>
+          <div id="cropCycleBox">
+            <label class="field-label" for="cropCycleSelect">รอบปลูก / รุ่นผัก</label>
+            <select id="cropCycleSelect" class="kb-select" onchange="App.onCropCycleChange()">
+              <option value="">รอบปลูกปัจจุบัน</option>
+              <option value="รุ่นที่ 1">รุ่นที่ 1</option>
+              <option value="รุ่นที่ 2">รุ่นที่ 2</option>
+              <option value="รุ่นที่ 3">รุ่นที่ 3</option>
+              <option value="รุ่นที่ 4">รุ่นที่ 4</option>
+              <option value="รุ่นที่ 5">รุ่นที่ 5</option>
+              <option value="รุ่นที่ 6">รุ่นที่ 6</option>
+              <option value="รุ่นที่ 7">รุ่นที่ 7</option>
+              <option value="รุ่นที่ 8">รุ่นที่ 8</option>
+              <option value="รุ่นที่ 9">รุ่นที่ 9</option>
+              <option value="รุ่นที่ 10">รุ่นที่ 10</option>
+              <option value="รุ่นที่ 11">รุ่นที่ 11</option>
+              <option value="รุ่นที่ 12">รุ่นที่ 12</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- เฉพาะโหมดกระบะ: เลือกเลขใบกระบะ (ใบที่ 1, 2, 3...) -->
+        <div id="crateBatchRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.45);border-radius:12px;padding:8px 11px;margin-bottom:10px;">
+          <div style="font-size:13.5px;font-weight:700;color:var(--kb-gold-ink);">
+            🧺 กำลังสแกน: <span id="crateBatchLabel" class="num">กระบะใบที่ 1</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm num" style="min-height:34px;padding:4px 10px;" onclick="App.changeCrateNumber(-1)">− ใบก่อน</button>
+            <button type="button" class="btn btn-gold btn-sm num" style="min-height:34px;padding:4px 11px;" onclick="App.changeCrateNumber(1)">➕ ขึ้นใบถัดไป</button>
+          </div>
+        </div>
+
+        <!-- 1.3 ปุ่มเลือกชนิดผักของรอบนี้ (สลับผักได้อิสระทุกแปลง!) -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+          <label class="field-label" style="margin:0;">2) รอบนี้ปลูกผักชนิดไหน? (จิ้มเลือกได้เลย สลับแปลงได้อิสระ)</label>
+          <span class="card-badge num" id="areaHeaderBadge">12.00 ตร.ม.</span>
+        </div>
         <div id="vegPillBar" class="veg-pill-scroll">
           <div class="skeleton-bar" style="width:100%;height:48px;"></div>
         </div>
 
-        <!-- แถบข้อมูลต้นแบบย่อ (ซ่อนรายละเอียดซับซ้อน แต่กดไปเทียบชั่งได้) -->
-        <div id="selectedVegRefStrip" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-sage-soft);padding:8px 11px;border-radius:12px;margin-bottom:11px;font-size:13px;">
+        <!-- แถบข้อมูลต้นแบบย่อ -->
+        <div id="selectedVegRefStrip" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-sage-soft);padding:8px 11px;border-radius:12px;margin-bottom:8px;font-size:13px;">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span id="vegStripThumb" style="font-size:20px;">🥬</span>
             <div style="min-width:0;">
@@ -1469,27 +1509,9 @@
           </button>
         </div>
 
-        <!-- 1.3 เลือกแปลงหรือกระบะในช่องเดียวจบ! -->
-        <label class="field-label" id="dimSectionTitle" for="plotSelect">เลือกแปลงปลูกที่จะสแกน</label>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <select id="plotSelect" class="kb-select" style="flex:1;" onchange="App.onPlotSelectChange()"></select>
-          <span class="card-badge num" id="areaHeaderBadge" style="padding:8px 11px;font-size:13px;white-space:nowrap;">12.00 ตร.ม.</span>
-        </div>
-
-        <!-- เฉพาะโหมดกระบะ: เลือกเลขใบกระบะ (ใบที่ 1, 2, 3...) เพื่อให้แต่ละกระบะสแกนทวนซ้ำเฉลี่ย 2 รอบได้โดยไม่ปนกัน -->
-        <div id="crateBatchRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.45);border-radius:12px;padding:8px 11px;margin-top:9px;">
-          <div style="font-size:13.5px;font-weight:700;color:var(--kb-gold-ink);">
-            🧺 กำลังสแกน: <span id="crateBatchLabel" class="num">กระบะใบที่ 1</span>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm num" style="min-height:34px;padding:4px 10px;" onclick="App.changeCrateNumber(-1)">− ใบก่อน</button>
-            <button type="button" class="btn btn-gold btn-sm num" style="min-height:34px;padding:4px 11px;" onclick="App.changeCrateNumber(1)">➕ ขึ้นใบถัดไป</button>
-          </div>
-        </div>
-
         <!-- ป้ายบอกสถานะรอบการสแกนของแปลง/กระบะนี้ในวันนี้ (สูงสุดไม่เกิน 2 รอบ) -->
-        <div id="step1RoundBadge" class="round-quota-strip" style="margin-top:10px;margin-bottom:4px;">
-          🟢 <strong>รอบที่ 1 / สูงสุด 2 รอบ:</strong> สแกนแค่รอบเดียวจบได้เลย (หรือสแกนซ้ำเป็นรอบที่ 2 เพื่อหาค่าเฉลี่ยรวมก็ได้)
+        <div id="step1RoundBadge" class="round-quota-strip" style="margin-top:6px;margin-bottom:4px;">
+          🟢 <strong>สแกนครั้งที่ 1 / สูงสุด 2 ครั้ง:</strong> สแกนครั้งเดียวจบได้เลย (หรือสแกนทวนซ้ำอีกครั้งเพื่อหาค่าเฉลี่ยรวมก็ได้)
         </div>
 
         <!-- พับเก็บช่องแก้ขนาด กว้าง×ยาว / กรอบส่อง ไม่ให้รกตาสำหรับการใช้งานปกติ -->
@@ -2064,28 +2086,29 @@
 
       <div class="guide-intro-card">
         <div class="guide-intro-title">
-          <span>💡 เมนู ④ ตั้งค่าแปลง — ตั้งค่าแค่ครั้งแรกครั้งเดียว!</span>
+          <span>💡 เมนู ④ ตั้งค่าขนาดโต๊ะแปลง & กระบะ (ไม่ล็อกชนิดผัก!)</span>
         </div>
         <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
-          ใช้เพิ่มชื่อแปลงปลูกหรือขนาดกระบะของสวนเรา เพื่อให้ตอนสแกนในเมนู ① กดเลือกชื่อแปลงได้ทันทีโดยไม่ต้องพิมพ์กว้าง×ยาวใหม่ทุกครั้งครับ
+          หน้านี้ใช้บันทึกแค่ <strong>"โครงแปลง/โต๊ะปลูก กว้าง × ยาว กี่เมตร"</strong> (ซึ่งขนาดโต๊ะเท่าเดิมเสมอ จึงตั้งแค่ตอนมีโต๊ะ/แปลงใหม่)<br/>
+          🌱 <strong>ส่วนการปลูกผักแต่ละรอบที่สลับแปลงไปมา:</strong> ไปจิ้มเลือกชนิดผักและรอบปลูกหน้างานในเมนู <strong>① สแกนหน้างาน</strong> ได้อิสระทุกแปลงทุกรอบเลยครับ!
         </div>
       </div>
 
-      <!-- ขั้นที่ 1: จัดการทะเบียนแปลงปลูก & กระบะมาตรฐาน (เอาขึ้นบนสุดเพราะชาวสวนใช้จริง!) -->
+      <!-- ขั้นที่ 1: จัดการทะเบียนแปลงปลูก & กระบะมาตรฐาน (ไม่ผูกตายตัวกับชนิดผัก!) -->
       <div class="kb-card">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge start">🟢 ขั้นที่ 1 • ตั้งขนาดแปลงและกระบะของสวน</span>
+            <span class="step-num-badge start">🟢 ขั้นที่ 1 • ทะเบียนขนาดโต๊ะแปลงปลูก & กระบะ</span>
           </div>
-          <h2 class="card-title">เพิ่ม / แก้ไขชื่อแปลงปลูก และ กระบะผัก</h2>
-          <p class="step-desc">กรอกชื่อแปลงและความกว้าง × ความยาว (เมตร) แล้วกดปุ่มบันทึกสีเขียว</p>
+          <h2 class="card-title">เพิ่ม / แก้ไขขนาดแปลงปลูก และ กระบะผัก</h2>
+          <p class="step-desc">ระบุแค่ชื่อแปลงและความกว้าง × ความยาว (ไม่ผูกติดชนิดผัก สลับปลูกผักอะไรก็ได้ในแต่ละรอบ)</p>
         </div>
 
         <input type="hidden" id="editPlotId" value="" />
         <div class="two-col" style="margin-bottom:9px;">
           <div>
             <label class="field-label" for="plotFormName">ชื่อแปลง / ชื่อกระบะ</label>
-            <input type="text" id="plotFormName" class="kb-input" placeholder="เช่น แปลง A3 / กระบะดำ" />
+            <input type="text" id="plotFormName" class="kb-input" placeholder="เช่น แปลง A3 / โต๊ะโรงเรือน 2" />
           </div>
           <div>
             <label class="field-label" for="plotFormType">เป็นแปลง หรือ กระบะ</label>
@@ -2107,15 +2130,9 @@
           </div>
         </div>
 
-        <div class="two-col" style="margin-bottom:11px;">
-          <div>
-            <label class="field-label" for="plotFormDensity">จำนวนหลุม / ตร.ม. (ถ้าทราบ)</label>
-            <input type="number" id="plotFormDensity" class="kb-input num" step="1" min="0" value="16" />
-          </div>
-          <div>
-            <label class="field-label" for="plotFormVeg">ผักที่ปลูกในแปลงนี้บ่อย</label>
-            <select id="plotFormVeg" class="kb-select"></select>
-          </div>
+        <div style="margin-bottom:11px;">
+          <label class="field-label" for="plotFormDensity">จำนวนหลุมปลูกต่อ 1 ตร.ม. ของโต๊ะนี้ (ถ้าเป็นกระบะ ใส่ 0)</label>
+          <input type="number" id="plotFormDensity" class="kb-input num" step="1" min="0" value="16" />
         </div>
 
         <div style="display:flex;gap:8px;margin-bottom:14px;">
@@ -2368,7 +2385,8 @@
       // สถานะแท็บที่ 4 (โลโก้ใหม่)
       pendingLogoBase64: '',
 
-      // สถานะการส่อง 3 จุด (① หัว • ② กลาง • ③ ท้าย) และเลขใบกระบะ
+      // สถานะการส่อง 3 จุด (① หัว • ② กลาง • ③ ท้าย), รอบปลูก และเลขใบกระบะ
+      cropCycleLabel: '',
       crateBatchNumber: 1,
       activePointSlot: 1,
       capturedPoints: { 1: null, 2: null, 3: null },
@@ -2635,6 +2653,8 @@
       document.getElementById('plotCalcSubPanel').style.display = state.mode === 'PLOT' ? 'block' : 'none';
       const crateRow = document.getElementById('crateBatchRow');
       if (crateRow) crateRow.style.display = state.mode === 'CRATE' ? 'flex' : 'none';
+      const cycleBox = document.getElementById('cropCycleBox');
+      if (cycleBox) cycleBox.style.display = state.mode === 'PLOT' ? 'block' : 'none';
       updatePlantCountSubControlsVisibility();
       resetCapturedPoints();
 
@@ -2689,6 +2709,12 @@
           '<span class="vp-sub num">~' + mGrams + 'g/ต้น • หัก ' + ft + '%</span>' +
           '</button>';
       }).join('');
+    }
+
+    function onCropCycleChange() {
+      const sel = document.getElementById('cropCycleSelect');
+      state.cropCycleLabel = sel ? sel.value : '';
+      recalculateYield();
     }
 
     function changeCrateNumber(delta) {
@@ -3034,7 +3060,7 @@
       }
     }
 
-    function applySelectedPlot(plot, allowVegSwitch) {
+    function applySelectedPlot(plot) {
       state.selectedPlotId = plot.plotId;
       state.widthM = plot.widthM;
       state.lengthM = plot.lengthM;
@@ -3047,13 +3073,7 @@
         document.getElementById('inputPlantsPerSqM').value = plot.defaultPlantsPerSqM;
       }
 
-      if (allowVegSwitch && plot.defaultVegType) {
-        const exists = (state.settings.vegCatalog || []).some(function(v) { return v.name === plot.defaultVegType; });
-        if (exists && plot.defaultVegType !== state.selectedVeg) {
-          selectVeg(plot.defaultVegType);
-        }
-      }
-
+      // ไม่บังคับเปลี่ยนชนิดผักตามแปลง เพราะสวนมีการสลับแปลงปลูกผักเป็นรอบๆ!
       if (state.mode === 'CRATE' && !state.capturedImageBase64) {
         const crateArea = state.widthM * state.lengthM;
         state.detectedInFrame = Math.max(4, Math.round(crateArea * 45));
@@ -3858,6 +3878,8 @@
         : (state.mode === 'CRATE' ? 'กระบะผัก' : 'แปลงปลูก');
       if (state.mode === 'CRATE') {
         plotText = plotText + ' #ใบที่ ' + state.crateBatchNumber;
+      } else if (state.cropCycleLabel) {
+        plotText = plotText + ' (' + state.cropCycleLabel + ')';
       }
       document.getElementById('resVegPlotTag').textContent = state.selectedVeg + ' • ' + plotText;
 
@@ -4010,7 +4032,7 @@
         return '<option value="' + escapeHtml(v.name) + '">' + (v.icon || '🥬') + ' ' + escapeHtml(v.name) + '</option>';
       }).join('');
 
-      ['calcVegSelect', 'refVegSelect', 'plotFormVeg'].forEach(function(id) {
+      ['calcVegSelect', 'refVegSelect'].forEach(function(id) {
         const el = document.getElementById(id);
         if (!el) return;
         const prev = el.value;
@@ -4657,10 +4679,11 @@
             ? '<button type="button" class="btn btn-danger-soft btn-sm" style="min-height:34px;padding:4px 9px;" onclick="App.confirmDeletePlot(\'' + escapeJs(p.plotId) + '\')">ยืนยันลบ</button>'
             : '<button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 9px;" onclick="App.askDeletePlot(\'' + escapeJs(p.plotId) + '\')">🗑️</button>';
 
+          const densityTxt = p.type === 'PLOT' && p.defaultPlantsPerSqM > 0 ? (' • ' + p.defaultPlantsPerSqM + ' หลุม/ตร.ม.') : '';
           return '<div class="num" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--kb-border);border-radius:12px;margin-bottom:7px;">' +
             '<div style="min-width:0;">' +
               '<div style="font-weight:700;color:var(--kb-deep);font-size:14.5px;">' + icon + ' ' + escapeHtml(p.name) + '</div>' +
-              '<div style="font-size:12px;color:var(--kb-ink-secondary);">ขนาด ' + p.widthM + ' × ' + p.lengthM + ' ม. (' + (p.widthM * p.lengthM).toFixed(2) + ' ตร.ม.) • ' + escapeHtml(p.defaultVegType || '-') + '</div>' +
+              '<div style="font-size:12px;color:var(--kb-ink-secondary);">ขนาด ' + p.widthM + ' × ' + p.lengthM + ' ม. (' + (p.widthM * p.lengthM).toFixed(2) + ' ตร.ม.)' + densityTxt + ' • สลับปลูกผักได้ทุกชนิด</div>' +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-shrink:0;">' +
               '<button type="button" class="btn btn-soft btn-sm" style="min-height:34px;padding:4px 9px;" onclick="App.editPlot(\'' + escapeJs(p.plotId) + '\')">✏️</button>' +
@@ -4694,8 +4717,7 @@
       document.getElementById('plotFormWidth').value = p.widthM;
       document.getElementById('plotFormLength').value = p.lengthM;
       document.getElementById('plotFormDensity').value = p.defaultPlantsPerSqM || 0;
-      if (p.defaultVegType) document.getElementById('plotFormVeg').value = p.defaultVegType;
-      document.getElementById('btnSavePlot').textContent = '💾 บันทึกการแก้ไขแปลง';
+      document.getElementById('btnSavePlot').textContent = '💾 บันทึกการแก้ไขขนาดแปลง';
       document.getElementById('btnCancelPlotEdit').style.display = 'inline-flex';
     }
 
@@ -4722,7 +4744,7 @@
           widthM: parseFloat(document.getElementById('plotFormWidth').value) || 1.2,
           lengthM: parseFloat(document.getElementById('plotFormLength').value) || 10.0,
           defaultPlantsPerSqM: parseFloat(document.getElementById('plotFormDensity').value) || 0,
-          defaultVegType: document.getElementById('plotFormVeg').value,
+          defaultVegType: '',
           active: true
         });
         if (res && res.ok) {
@@ -4922,6 +4944,7 @@
       toggleQuickGuide: toggleQuickGuide,
       toggleDrawer: toggleDrawer,
       setScanMode: setScanMode,
+      onCropCycleChange: onCropCycleChange,
       changeCrateNumber: changeCrateNumber,
       selectPointSlot: selectPointSlot,
       clearPointSlot: clearPointSlot,
