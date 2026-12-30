@@ -2442,38 +2442,41 @@
         <div style="font-size:17.5px;font-weight:800;color:var(--kb-deep);margin-bottom:6px;">
           🌿 เริ่มต้นใช้งาน: ทำอะไรก่อน–หลัง? (ดูจบใน 1 หน้า)
         </div>
-        <div style="font-size:14px;color:var(--kb-ink-secondary);margin-bottom:12px;line-height:1.6;">
+        <div style="font-size:14px;color:var(--kb-ink-secondary);margin-bottom:10px;line-height:1.6;">
           <strong>สแกนประเมินน้ำหนักผักสลัด[แปลง/กระบะยก]</strong> พัฒนาโดยน้ารามเกื้อบุญ — ทำตามลำดับ
           <span class="inline-num-pill">1</span><strong>ตั้งแปลง</strong> ➔
-          <span class="inline-num-pill">2</span><strong>ชั่งต้นแบบ</strong> ➔
-          <span class="inline-num-pill">3</span><strong>สแกนผัก</strong> ➔
+          <span class="inline-num-pill">2</span><strong>ตั้งเกณฑ์ 4 ไซส์</strong> ➔
+          <span class="inline-num-pill">3</span><strong>สแกน/อัปโหลดรูป</strong> ➔
           <span class="inline-num-pill">4</span><strong>เซฟ PDF / ปริ้น</strong> ได้เลยครับ
+        </div>
+        <div style="background:#FFFFFF;border:1.5px solid rgba(45,106,79,0.28);border-radius:12px;padding:8px 11px;margin-bottom:11px;font-size:12.5px;color:var(--kb-deep);line-height:1.48;">
+          🪪 <strong>การเข้าใช้งานด้วยบัตร QR ประจำตัว (ของใครของมัน):</strong> สมัครครั้งแรกระบบสร้างและดาวน์โหลดบัตร QR ลงมือถือให้อัตโนมัติ ➔ ครั้งถัดไปกด <strong>"🖼️ เลือกรูปบัตร QR ในมือถือ"</strong> (หรือเปิดกล้องส่อง) ในหน้า Login ก่อนเข้าใช้งานครับ
         </div>
         <button type="button" class="btn btn-primary btn-block" onclick="App.switchTab('scan')">
           <span>🚀 กดเข้าขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างาน & บันทึก PDF ทันที</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ 1: ตั้งค่าขนาดแปลง -->
+      <!-- การ์ดขั้นที่ 1: ตั้งค่าขนาดแปลง & จำนวนหลุม -->
       <div class="roadmap-card">
         <div class="rm-badge-row">
           <span class="rm-step-pill"><span class="step-circle-num">1</span><span>⚙️ ขั้นที่ 1 (จุดเริ่มต้นวันแรก)</span></span>
           <span class="rm-when-tag">ทำเมื่อเริ่มใช้ / มีแปลงใหม่</span>
         </div>
-        <h2 class="rm-title">ไปตั้งค่าขนาดโต๊ะแปลงปลูก & กระบะก่อน</h2>
+        <h2 class="rm-title">ตั้งค่าขนาดโต๊ะแปลงปลูก จำนวนหลุม & กระบะ</h2>
 
         <div class="rm-visual-box">
           <div class="rm-vis-flow">
             <div class="rm-vis-item">
               <span class="vi-emo">📐</span>
-              <span class="vi-txt">ตั้งขนาดโต๊ะแปลง</span>
-              <span class="vi-sub">เช่น 1.2 × 10 ม.</span>
+              <span class="vi-txt">ตั้งกว้าง × ยาว</span>
+              <span class="vi-sub">เช่น โต๊ะ 1.2 × 10 ม.</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
-              <span class="vi-emo">🧺</span>
-              <span class="vi-txt">ตั้งขนาดกระบะ</span>
-              <span class="vi-sub">เช่น 0.4 × 0.6 ม.</span>
+              <span class="vi-emo">🕳️</span>
+              <span class="vi-txt">ใส่จำนวนหลุมโต๊ะ</span>
+              <span class="vi-sub">เช่น เต็มโต๊ะ 192 หลุม</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
@@ -2485,48 +2488,48 @@
         </div>
 
         <p class="rm-desc">
-          เข้าไปบันทึกว่าสวนของคุณมีแปลงชื่ออะไร กว้าง × ยาว กี่เมตร (มีขนาดแปลงและกระบะมาตรฐานเตรียมไว้ให้แล้ว สามารถข้ามไปสแกนเลยก็ได้)
+          บันทึกชื่อโต๊ะแปลง กว้าง × ยาว และ <strong>จำนวนหลุมเต็มโต๊ะ</strong> เพื่อให้เวลาส่องกล้อง ระบบหักเฉพาะ <strong>% หลุมว่าง/ต้นเสีย</strong> ออกให้อัตโนมัติ (ถือกล้องสูง-ต่ำต่างกันก็ไม่เพี้ยน!)
         </p>
         <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('settings')">
           <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">1</span> <span>ตั้งค่าแปลง & บัตร QR ของฉัน</span>
         </button>
       </div>
 
-      <!-- การ์ดขั้นที่ 2: ชั่งต้นแบบบนตาชั่ง -->
+      <!-- การ์ดขั้นที่ 2: ตั้งเกณฑ์ 4 ไซส์ S / M / L / XL รวดเดียวโดยไม่ต้องถ่ายรูป -->
       <div class="roadmap-card">
         <div class="rm-badge-row">
-          <span class="rm-step-pill"><span class="step-circle-num">2</span><span>⚖️ ขั้นที่ 2 (เทียบน้ำหนักจริง)</span></span>
-          <span class="rm-when-tag gold">ทำเมื่อเริ่มตัดผักรุ่นใหม่</span>
+          <span class="rm-step-pill"><span class="step-circle-num">2</span><span>⚖️ ขั้นที่ 2 (ตั้งเกณฑ์ไซส์มาตรฐาน)</span></span>
+          <span class="rm-when-tag gold">ไม่ต้องถ่ายรูป • ตั้งครั้งเดียวจบ</span>
         </div>
-        <h2 class="rm-title">มาชั่งผักต้นแบบบนตาชั่งดิจิทัล 1 ต้น</h2>
+        <h2 class="rm-title">ตั้งเกณฑ์น้ำหนัก 4 ไซส์ (S / M / L / XL) รวดเดียวในคลิกเดียว</h2>
 
         <div class="rm-visual-box">
           <div class="rm-vis-flow">
             <div class="rm-vis-item">
               <span class="vi-emo">🥬</span>
-              <span class="vi-txt">ชั่งก่อนเด็ดใบ</span>
-              <span class="vi-sub">เช่น 150 กรัม</span>
+              <span class="vi-txt">จิ้มเลือกพันธุ์ผัก</span>
+              <span class="vi-sub">สลัดทั้ง 8+ สายพันธุ์</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
-              <span class="vi-emo">🍂</span>
-              <span class="vi-txt">เด็ดใบล่าง 2–3 ใบ</span>
-              <span class="vi-sub">แต่งโคนพร้อมขาย</span>
+              <span class="vi-emo">⚡</span>
+              <span class="vi-txt">เลือกชุดขนาด 1 คลิก</span>
+              <span class="vi-sub">หรือพิมพ์กรัม S/M/L/XL</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
-              <span class="vi-emo">⚖️</span>
-              <span class="vi-txt">ชั่งซ้ำเหลือ 128g</span>
-              <span class="vi-sub">รู้ค่าหักใบล่าง 14.7%</span>
+              <span class="vi-emo">💾</span>
+              <span class="vi-txt">กดบันทึกปุ่มเดียว</span>
+              <span class="vi-sub">จำครบ 4 ไซส์ถาวร</span>
             </div>
           </div>
         </div>
 
         <p class="rm-desc">
-          ชั่งผักจริงของสวน 1 ต้นทั้งก่อนและหลังเด็ดใบล่าง เพื่อให้แอปจำน้ำหนักต่อต้นและ % หักใบล่างที่แม่นยำตรงกับผักรุ่นปัจจุบัน (มีค่ามาตรฐาน 8 ชนิดให้แล้ว ข้ามไปสแกนก่อนได้)
+          <strong>ไม่ต้องถ่ายรูปต้นแบบ และไม่ต้องกรอกวนหลายรอบ!</strong> แค่กดเลือกชุดขนาดสำเร็จรูปหรือใส่กรัมมาตรฐาน <strong>S / M / L / XL</strong> ของสวนในหน้าเดียวแล้วกดบันทึกครั้งเดียวจบ (เก็บถาวร ใช้ร่วมกันทั้งทีมสวน)
         </p>
         <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('ref')">
-          <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ชั่งต้นแบบ 1 ต้น</span>
+          <span>👉 กดไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ตั้งเกณฑ์ขนาด S / M / L / XL</span>
         </button>
       </div>
 
@@ -2534,34 +2537,34 @@
       <div class="roadmap-card highlight-daily">
         <div class="rm-badge-row">
           <span class="rm-step-pill" style="background:var(--kb-leaf);"><span class="step-circle-num">3</span><span>📸 ขั้นที่ 3 (ใช้งานประจำทุกวัน)</span></span>
-          <span class="rm-when-tag">ส่องหน้าแปลง / กระบะ</span>
+          <span class="rm-when-tag">ส่องหน้าแปลง / กระบะยก</span>
         </div>
-        <h2 class="rm-title">ออกสแกนผักหน้างาน & บันทึกเป็นไฟล์ PDF / สั่งปริ้น</h2>
+        <h2 class="rm-title">ส่องกล้องหรืออัปโหลดรูป ➔ เทียบเกณฑ์ & เฉลี่ยน้ำหนักไซส์อัตโนมัติ</h2>
 
         <div class="rm-visual-box">
           <div class="rm-vis-flow">
             <div class="rm-vis-item">
-              <span class="vi-emo">🌱</span>
-              <span class="vi-txt">เลือกแปลง & ผัก</span>
-              <span class="vi-sub">เลือกรุ่นปลูกได้</span>
-            </div>
-            <span class="rm-vis-arrow">➔</span>
-            <div class="rm-vis-item">
               <span class="vi-emo">📸</span>
-              <span class="vi-txt">ส่องกล้อง 1–3 จุด</span>
-              <span class="vi-sub">จุด 1 หัว • 2 กลาง • 3 ท้าย</span>
+              <span class="vi-txt">ส่อง 1–3 จุด / อัปรูป</span>
+              <span class="vi-sub">หัว • กลาง • ท้าย</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
-              <span class="vi-emo">📄</span>
-              <span class="vi-txt">เซฟ PDF / ปริ้น</span>
-              <span class="vi-sub">ทวนซ้ำเฉลี่ยได้ ≤2 รอบ</span>
+              <span class="vi-emo">🤖</span>
+              <span class="vi-txt">เทียบไซส์เฉลี่ยให้อัตโนมัติ</span>
+              <span class="vi-sub">หรือกดเลือกไซส์เองได้</span>
+            </div>
+            <span class="rm-vis-arrow">➔</span>
+            <div class="rm-vis-item">
+              <span class="vi-emo">💧</span>
+              <span class="vi-txt">หักใบล่าง / น้ำค้าง</span>
+              <span class="vi-sub">รองรับกระบะซ้อน 2 ชั้น</span>
             </div>
           </div>
         </div>
 
         <p class="rm-desc">
-          เลือกชื่อแปลงและชนิดผัก ➔ เปิดกล้องส่องแค่ <strong>1 จุดจบก็ได้</strong> หรือส่องครบ <strong>3 จุด (หัว-กลาง-ท้าย)</strong> แล้วกดบันทึกเพื่อดาวน์โหลดไฟล์ <strong>PDF</strong> และ <strong>สั่งปริ้น</strong> เก็บไว้ได้ทันที
+          เมื่อส่องกล้องหรืออัปโหลดรูป ระบบจะเทียบกับเกณฑ์ <strong>S / M / L / XL</strong> ที่ตั้งไว้ แล้ว <strong>ถ่วงน้ำหนักเฉลี่ยไซส์ใกล้เคียงให้อัตโนมัติ</strong> (หรือจะจิ้มเลือกไซส์เองก็ได้ + มีปุ่มติ๊ก <strong>💧 หักน้ำค้างเช้า −5%</strong> และ <strong>📦 กระบะซ้อน 2 ชั้น ×2</strong>)
         </p>
         <button type="button" class="btn btn-deep btn-block" onclick="App.switchTab('scan')">
           <span>📸 เริ่มขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างานเลย</span>
@@ -3832,8 +3835,8 @@
       </button>
       <button type="button" class="nav-tab-btn" data-tab="ref" onclick="App.switchTab('ref')">
         <span class="t-top"><span class="nav-num-badge">2</span><span class="t-icon">⚖️</span></span>
-        <span class="t-lbl">ต้นแบบ</span>
-        <span class="t-sub">ชั่ง 1 ต้น</span>
+        <span class="t-lbl">เกณฑ์ไซส์</span>
+        <span class="t-sub">S/M/L/XL</span>
       </button>
       <button type="button" class="nav-tab-btn" data-tab="scan" onclick="App.switchTab('scan')">
         <span class="t-top"><span class="nav-num-badge">3</span><span class="t-icon">📸</span></span>
