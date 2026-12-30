@@ -17,33 +17,150 @@
      ========================================================================== */
 
   :root {
-    --kb-deep: #1B4332;
-    --kb-deep-dark: #102A1F;
-    --kb-leaf: #2D6A4F;
-    --kb-leaf-hover: #23553F;
-    --kb-sage: #52B788;
-    --kb-sage-light: #D8F3DC;
-    --kb-sage-soft: #ECF8F0;
-    --kb-cream: #F8F9F4;
+    --kb-deep: #0C4A6E;
+    --kb-deep-dark: #082F49;
+    --kb-leaf: #0284C7;
+    --kb-leaf-hover: #0369A1;
+    --kb-sage: #38BDF8;
+    --kb-sage-light: #E0F2FE;
+    --kb-sage-soft: #F0F9FF;
+    --kb-cream: #F0F9FF;
     --kb-surface: #FFFFFF;
-    --kb-gold: #D4A373;
-    --kb-gold-soft: #FDF6EC;
-    --kb-gold-ink: #7C4A1E;
+    --kb-gold: #D97706;
+    --kb-gold-soft: #FFFBEB;
+    --kb-gold-ink: #78350F;
     --kb-danger: #C53030;
     --kb-danger-soft: #FFF5F5;
-    --kb-ink: #10281E;
-    --kb-ink-secondary: #355245;
-    --kb-muted: #5C7568;
-    --kb-border: rgba(27, 67, 50, 0.13);
-    --kb-border-strong: rgba(27, 67, 50, 0.28);
-    --kb-shadow-sm: 0 4px 12px rgba(27, 67, 50, 0.05);
-    --kb-shadow: 0 8px 24px rgba(27, 67, 50, 0.07);
-    --kb-shadow-lg: 0 14px 34px rgba(27, 67, 50, 0.15);
+    --kb-ink: #0F172A;
+    --kb-ink-secondary: #334155;
+    --kb-muted: #64748B;
+    --kb-border: rgba(2, 132, 199, 0.16);
+    --kb-border-strong: rgba(2, 132, 199, 0.34);
+    --kb-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --kb-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --kb-shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.16);
+    --zone-header-grad: linear-gradient(135deg, #0C4A6E 0%, #0284C7 62%, #0EA5E9 100%);
+    --zone-visual-grad: linear-gradient(135deg, #0C4A6E 0%, #0369A1 100%);
     --kb-radius-card: 20px;
     --kb-radius-btn: 14px;
     --kb-radius-pill: 999px;
     --kb-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --kb-tabbar-h: 76px;
+  }
+
+  /* ==================== 6 Distinct Smart Farm Color-Coded Zones (v6.7) ==================== */
+  /* 0) 📘 คู่มือเริ่ม — โทนฟ้าครามสดใส (Ocean Sky & Teal) */
+  body[data-theme="guide"] {
+    --kb-deep: #0C4A6E;
+    --kb-deep-dark: #082F49;
+    --kb-leaf: #0284C7;
+    --kb-leaf-hover: #0369A1;
+    --kb-sage: #38BDF8;
+    --kb-sage-light: #E0F2FE;
+    --kb-sage-soft: #F0F9FF;
+    --kb-cream: #F0F9FF;
+    --kb-ink: #0F172A;
+    --kb-ink-secondary: #334155;
+    --kb-muted: #64748B;
+    --kb-border: rgba(2, 132, 199, 0.16);
+    --kb-border-strong: rgba(2, 132, 199, 0.34);
+    --zone-header-grad: linear-gradient(135deg, #0C4A6E 0%, #0284C7 62%, #0EA5E9 100%);
+    --zone-visual-grad: linear-gradient(135deg, #0C4A6E 0%, #0369A1 100%);
+  }
+
+  /* 1) ⚙️ ตั้งแปลง — โทนส้มอิฐ-ดินเผาอบอุ่น (Warm Terracotta & Earth) */
+  body[data-theme="settings"] {
+    --kb-deep: #7C2D12;
+    --kb-deep-dark: #431407;
+    --kb-leaf: #EA580C;
+    --kb-leaf-hover: #C2410C;
+    --kb-sage: #FB923C;
+    --kb-sage-light: #FFEDD5;
+    --kb-sage-soft: #FFF7ED;
+    --kb-cream: #FFF7ED;
+    --kb-ink: #1C1917;
+    --kb-ink-secondary: #44403C;
+    --kb-muted: #78716C;
+    --kb-border: rgba(234, 88, 12, 0.17);
+    --kb-border-strong: rgba(194, 65, 12, 0.35);
+    --zone-header-grad: linear-gradient(135deg, #7C2D12 0%, #C2410C 58%, #EA580C 100%);
+    --zone-visual-grad: linear-gradient(135deg, #7C2D12 0%, #C2410C 100%);
+  }
+
+  /* 2) ⚖️ เกณฑ์ไซส์ (S/M/L/XL) — โทนม่วงพลัม-เรดโอ๊คหรูหรา (Royal Plum & Red Oak) */
+  body[data-theme="ref"] {
+    --kb-deep: #581C87;
+    --kb-deep-dark: #3B0764;
+    --kb-leaf: #7E22CE;
+    --kb-leaf-hover: #6B21A8;
+    --kb-sage: #C084FC;
+    --kb-sage-light: #F3E8FF;
+    --kb-sage-soft: #FAF5FF;
+    --kb-cream: #FAF5FF;
+    --kb-ink: #1E1B4B;
+    --kb-ink-secondary: #4C1D95;
+    --kb-muted: #6B7280;
+    --kb-border: rgba(126, 34, 206, 0.16);
+    --kb-border-strong: rgba(126, 34, 206, 0.34);
+    --zone-header-grad: linear-gradient(135deg, #4C1D95 0%, #7E22CE 58%, #9333EA 100%);
+    --zone-visual-grad: linear-gradient(135deg, #4C1D95 0%, #7E22CE 100%);
+  }
+
+  /* 3) 📸 สแกนผักหน้างาน — โทนเขียวมรกตสดตัดเหลืองอำพัน (Vibrant Emerald & Sun Amber) */
+  body[data-theme="scan"] {
+    --kb-deep: #065F46;
+    --kb-deep-dark: #022C22;
+    --kb-leaf: #059669;
+    --kb-leaf-hover: #047857;
+    --kb-sage: #34D399;
+    --kb-sage-light: #D1FAE5;
+    --kb-sage-soft: #ECFDF5;
+    --kb-cream: #F0FDF4;
+    --kb-ink: #064E3B;
+    --kb-ink-secondary: #1E4E3E;
+    --kb-muted: #52796F;
+    --kb-border: rgba(5, 150, 105, 0.17);
+    --kb-border-strong: rgba(5, 150, 105, 0.35);
+    --zone-header-grad: linear-gradient(135deg, #064E3B 0%, #047857 58%, #10B981 100%);
+    --zone-visual-grad: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+  }
+
+  /* 4) 📊 ยอด/PDF & สั่งปริ้น — โทนน้ำเงินกรมท่าแดชบอร์ดธุรกิจ (Executive Indigo & Royal Blue) */
+  body[data-theme="history"] {
+    --kb-deep: #1E3A8A;
+    --kb-deep-dark: #172554;
+    --kb-leaf: #2563EB;
+    --kb-leaf-hover: #1D4ED8;
+    --kb-sage: #60A5FA;
+    --kb-sage-light: #DBEAFE;
+    --kb-sage-soft: #EFF6FF;
+    --kb-cream: #EFF6FF;
+    --kb-ink: #0F172A;
+    --kb-ink-secondary: #1E3A8A;
+    --kb-muted: #64748B;
+    --kb-border: rgba(37, 99, 235, 0.16);
+    --kb-border-strong: rgba(37, 99, 235, 0.34);
+    --zone-header-grad: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 58%, #2563EB 100%);
+    --zone-visual-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  }
+
+  /* 5) 👑 Admin (น้าราม) — โทนดำชาร์โคลตัดทองคำพรีเมียม (Charcoal Obsidian & Luxury Gold) */
+  body[data-theme="admin"] {
+    --kb-deep: #1E293B;
+    --kb-deep-dark: #0F172A;
+    --kb-leaf: #D97706;
+    --kb-leaf-hover: #B45309;
+    --kb-sage: #F59E0B;
+    --kb-sage-light: #FEF3C7;
+    --kb-sage-soft: #FFFBEB;
+    --kb-cream: #FFFBEB;
+    --kb-ink: #0F172A;
+    --kb-ink-secondary: #334155;
+    --kb-muted: #64748B;
+    --kb-border: rgba(217, 119, 6, 0.22);
+    --kb-border-strong: rgba(180, 83, 9, 0.38);
+    --zone-header-grad: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #92400E 100%);
+    --zone-visual-grad: linear-gradient(135deg, #0F172A 0%, #334155 100%);
   }
 
   /* โหมดสู้แสงแดดจัดหน้าแปลง */
@@ -71,6 +188,7 @@
     font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
+    transition: background-color 240ms var(--kb-ease);
   }
 
   .num, input[type="number"], .tabular {
@@ -78,16 +196,16 @@
     font-feature-settings: "tnum" 1;
   }
 
-  /* ==================== Top App Header ==================== */
+  /* ==================== Top App Header (เปลี่ยนเฉดสีตามโซนเมนูอัตโนมัติ!) ==================== */
   .app-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1.5px solid var(--kb-border);
-    padding: 8px 14px;
+    background: var(--zone-header-grad);
+    border-bottom: 2px solid rgba(255, 209, 102, 0.55);
+    padding: 9px 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+    transition: background 260ms var(--kb-ease);
   }
 
   .header-inner {
@@ -110,15 +228,15 @@
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
-    border: 1.5px solid rgba(212, 163, 115, 0.55);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 209, 102, 0.78);
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 21px;
     flex-shrink: 0;
-    box-shadow: 0 4px 10px rgba(27, 67, 50, 0.16);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
   }
 
   .brand-text {
@@ -128,15 +246,17 @@
   .brand-title {
     font-size: 14px;
     font-weight: 800;
-    color: var(--kb-deep);
+    color: #FFFFFF;
     line-height: 1.24;
     white-space: normal;
     word-break: keep-all;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   }
 
   .brand-sub {
     font-size: 12px;
-    color: var(--kb-ink-secondary);
+    color: #FFE7C2;
+    font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -150,9 +270,9 @@
   }
 
   .ai-status-pill {
-    border: 1px solid var(--kb-border-strong);
-    background: var(--kb-sage-soft);
-    color: var(--kb-deep);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
     border-radius: var(--kb-radius-pill);
     padding: 5px 10px;
     font-size: 12px;
@@ -163,21 +283,16 @@
     gap: 4px;
     min-height: 36px;
     font-family: inherit;
-  }
-
-  .ai-status-pill.ai-ready {
-    background: linear-gradient(135deg, #ECFDF5, #D8F3DC);
-    border-color: #2D6A4F;
-    color: #1B4332;
+    backdrop-filter: blur(4px);
   }
 
   .icon-toggle-btn {
     width: 38px;
     height: 38px;
     border-radius: 11px;
-    border: 1px solid var(--kb-border-strong);
-    background: var(--kb-surface);
-    color: var(--kb-deep);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFD166;
     font-size: 17px;
     cursor: pointer;
     display: inline-flex;
@@ -186,8 +301,9 @@
   }
 
   body.sunlight-mode .icon-toggle-btn {
-    background: var(--kb-deep);
-    color: #FFD166;
+    background: #FFD166;
+    color: #0F172A;
+    border-color: #FFFFFF;
   }
 
   /* ==================== Main App Container & Guided Banners ==================== */
@@ -211,10 +327,10 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* กล่องนำทางจุดเริ่มต้น (บอกชัดเจนว่าหน้านี้ทำอะไร เริ่มตรงไหน ไปไหนต่อ) */
+  /* กล่องนำทางจุดเริ่มต้น (ปรับสีตามโซนของแต่ละเมนูอัตโนมัติ) */
   .guide-intro-card {
-    background: linear-gradient(135deg, #ECF8F0 0%, #FFFFFF 100%);
-    border: 2px solid #52B788;
+    background: linear-gradient(135deg, var(--kb-sage-soft) 0%, #FFFFFF 100%);
+    border: 2px solid var(--kb-sage);
     border-radius: 18px;
     padding: 12px 14px;
     margin-bottom: 13px;
@@ -240,7 +356,7 @@
 
   .guide-mini-box {
     background: #FFFFFF;
-    border: 1.5px solid rgba(45, 106, 79, 0.28);
+    border: 1.5px solid var(--kb-border-strong);
     border-radius: 12px;
     padding: 8px 9px;
     font-size: 12.5px;
@@ -325,6 +441,7 @@
   .kb-card {
     background: var(--kb-surface);
     border: 1.5px solid var(--kb-border);
+    border-top: 4px solid var(--kb-leaf);
     border-radius: var(--kb-radius-card);
     box-shadow: var(--kb-shadow);
     padding: 15px;
@@ -360,8 +477,8 @@
   }
 
   .step-num-badge.start {
-    background: linear-gradient(135deg, #1B4332, #2D6A4F);
-    border: 1.5px solid #D4A373;
+    background: var(--zone-header-grad);
+    border: 1.5px solid #FFD166;
   }
 
   .card-title {
@@ -510,7 +627,7 @@
     padding: 7px 12px;
     border-radius: 12px;
     border: 1px dashed var(--kb-border-strong);
-    background: #F4F8F5;
+    background: var(--kb-sage-soft);
     color: var(--kb-deep);
     font-family: inherit;
     font-size: 13.5px;
@@ -526,8 +643,8 @@
     margin-top: 10px;
     padding: 12px;
     border-radius: 14px;
-    background: #F8FBF9;
-    border: 1px solid var(--kb-border);
+    background: var(--kb-surface);
+    border: 1.5px solid var(--kb-border);
   }
 
   .drawer-body.open {
@@ -854,8 +971,8 @@
     margin-top: 10px;
     padding: 10px 12px;
     border-radius: 13px;
-    background: linear-gradient(135deg, #ECF8F0, #F8F9F4);
-    border: 1px solid rgba(45, 106, 79, 0.3);
+    background: linear-gradient(135deg, var(--kb-sage-soft), #FFFFFF);
+    border: 1.5px solid var(--kb-border-strong);
     font-size: 13.5px;
     color: var(--kb-ink);
   }
@@ -1304,13 +1421,14 @@
   .acc-badge {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-    background: #D8F3DC; color: #1B4332;
+    background: var(--kb-sage-light); color: var(--kb-deep);
   }
 
-  /* ==================== Landing Visual Guide Cards (เมนูหน้าแรก: คู่มือขั้นตอนแบบภาพคร่าวๆ) ==================== */
+  /* ==================== Landing Visual Guide Cards (แยกโทนสีประจำแต่ละขั้นตอน 1-4 ให้มีชีวิตชีวา!) ==================== */
   .roadmap-card {
     background: #FFFFFF;
     border: 1.5px solid var(--kb-border-strong);
+    border-top: 5px solid var(--rm-accent, var(--kb-leaf));
     border-radius: 20px;
     padding: 15px;
     margin-bottom: 13px;
@@ -1318,9 +1436,35 @@
     position: relative;
   }
 
+  .roadmap-card.rm-zone-1 {
+    --rm-accent: #EA580C;
+    --rm-dark: #7C2D12;
+    --rm-soft: #FFF7ED;
+    --rm-vis-grad: linear-gradient(135deg, #7C2D12 0%, #C2410C 100%);
+  }
+  .roadmap-card.rm-zone-2 {
+    --rm-accent: #7E22CE;
+    --rm-dark: #581C87;
+    --rm-soft: #FAF5FF;
+    --rm-vis-grad: linear-gradient(135deg, #4C1D95 0%, #7E22CE 100%);
+  }
+  .roadmap-card.rm-zone-3 {
+    --rm-accent: #059669;
+    --rm-dark: #064E3B;
+    --rm-soft: #ECFDF5;
+    --rm-vis-grad: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+  }
+  .roadmap-card.rm-zone-4 {
+    --rm-accent: #2563EB;
+    --rm-dark: #1E3A8A;
+    --rm-soft: #EFF6FF;
+    --rm-vis-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  }
+
   .roadmap-card.highlight-daily {
-    border: 2px solid var(--kb-leaf);
-    background: linear-gradient(180deg, #F3FBF6 0%, #FFFFFF 100%);
+    border: 2px solid var(--rm-accent, #059669);
+    border-top-width: 5px;
+    background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
   }
 
   .rm-badge-row {
@@ -1336,13 +1480,13 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    background: var(--kb-deep);
+    background: var(--rm-accent, var(--kb-deep));
     color: #FFFFFF;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 800;
     padding: 5px 15px 5px 6px;
     border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.20);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
   }
 
   .rm-when-tag {
@@ -1350,8 +1494,8 @@
     font-weight: 700;
     padding: 2px 9px;
     border-radius: 999px;
-    background: var(--kb-sage-soft);
-    color: var(--kb-deep);
+    background: var(--rm-soft, var(--kb-sage-soft));
+    color: var(--rm-dark, var(--kb-deep));
   }
 
   .rm-when-tag.gold {
@@ -1362,19 +1506,28 @@
   .rm-title {
     font-size: 17px;
     font-weight: 800;
-    color: var(--kb-deep);
+    color: var(--rm-dark, var(--kb-deep));
     margin: 2px 0 6px;
     line-height: 1.35;
   }
 
-  /* กล่องภาพประกอบคร่าวๆ (Visual Mockup Diagram) อ่านเข้าใจใน 3 วินาที */
+  /* กล่องภาพประกอบคร่าวๆ (แยกเฉดสีตามโซนเมนูแต่ละขั้น!) */
   .rm-visual-box {
-    background: linear-gradient(135deg, #163829 0%, #23533D 100%);
+    background: var(--rm-vis-grad, var(--zone-visual-grad));
     border-radius: 15px;
     padding: 12px;
     margin: 9px 0 10px;
     color: #FFFFFF;
-    border: 1.5px solid rgba(212, 163, 115, 0.45);
+    border: 1.5px solid rgba(255, 209, 102, 0.45);
+  }
+
+  .roadmap-card .btn-soft {
+    background: var(--rm-soft, var(--kb-sage-soft));
+    color: var(--rm-dark, var(--kb-deep));
+    border-color: var(--rm-accent, var(--kb-leaf));
+  }
+  .roadmap-card .btn-deep {
+    background: var(--rm-accent, #059669);
   }
 
   .rm-vis-flow {
@@ -1416,7 +1569,7 @@
 
   .rm-vis-arrow {
     font-size: 16px;
-    color: #95D5B2;
+    color: #FFD166;
     font-weight: 800;
     flex-shrink: 0;
   }
@@ -1473,6 +1626,13 @@
     justify-content: center;
     gap: 3px;
   }
+  /* แยกสีประจำปุ่มเมนูด้านล่างทั้ง 5 โซน ให้จำง่ายและสดใส */
+  .nav-tab-btn[data-tab="guide"]    { --tab-accent: #0284C7; --tab-grad: linear-gradient(135deg, #0C4A6E, #0284C7); --tab-sub: #E0F2FE; }
+  .nav-tab-btn[data-tab="settings"] { --tab-accent: #EA580C; --tab-grad: linear-gradient(135deg, #7C2D12, #EA580C); --tab-sub: #FFEDD5; }
+  .nav-tab-btn[data-tab="ref"]      { --tab-accent: #7E22CE; --tab-grad: linear-gradient(135deg, #581C87, #9333EA); --tab-sub: #F3E8FF; }
+  .nav-tab-btn[data-tab="scan"]     { --tab-accent: #059669; --tab-grad: linear-gradient(135deg, #064E3B, #059669); --tab-sub: #D1FAE5; }
+  .nav-tab-btn[data-tab="history"]  { --tab-accent: #2563EB; --tab-grad: linear-gradient(135deg, #1E3A8A, #2563EB); --tab-sub: #DBEAFE; }
+
   .nav-num-badge {
     display: inline-flex;
     align-items: center;
@@ -1481,30 +1641,34 @@
     height: 22px;
     padding: 0 4px;
     border-radius: 999px;
-    background: var(--kb-deep);
-    color: #FFD166;
+    background: var(--tab-accent, var(--kb-deep));
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 900;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .nav-tab-btn .t-icon { font-size: 18px; line-height: 1.05; }
-  .nav-tab-btn .t-lbl { font-size: 11.5px; font-weight: 800; white-space: nowrap; line-height: 1.15; margin-top: 1px; }
+  .nav-tab-btn .t-lbl { font-size: 11.5px; font-weight: 800; white-space: nowrap; line-height: 1.15; margin-top: 1px; color: #1E293B; }
   .nav-tab-btn .t-sub { font-size: 9.5px; opacity: 0.86; white-space: nowrap; line-height: 1.1; }
 
   .nav-tab-btn.active {
     color: #FFFFFF;
-    background: var(--kb-deep);
-    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+    background: var(--tab-grad, var(--kb-deep));
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  }
+
+  .nav-tab-btn.active .t-lbl {
+    color: #FFFFFF;
   }
 
   .nav-tab-btn.active .nav-num-badge {
     background: #FFD166;
-    color: #10281E;
+    color: #0F172A;
   }
 
   .nav-tab-btn.active .t-sub {
-    color: #B7E4C7;
+    color: var(--tab-sub, #E0F2FE);
     opacity: 1;
   }
 
@@ -1589,7 +1753,7 @@
     position: fixed;
     inset: 0;
     z-index: 95;
-    background: linear-gradient(160deg, #102A1F 0%, #1B4332 45%, #F8F9F4 45.2%, #F8F9F4 100%);
+    background: linear-gradient(155deg, #0F172A 0%, #0369A1 26%, #059669 45%, #F0F9FF 45.3%, #F8FAFC 100%);
     overflow-y: auto;
     padding: 18px 14px 36px;
     display: flex;
@@ -1829,8 +1993,8 @@
   }
 
   .admin-pill-btn {
-    border: 1.5px solid #D4A373;
-    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    border: 1.5px solid #FFD166;
+    background: linear-gradient(135deg, #0F172A, #92400E);
     color: #FFE7C2;
     border-radius: 999px;
     padding: 5px 10px;
@@ -2179,13 +2343,17 @@
 
   .batch-grade-pill {
     background: var(--kb-deep);
-    color: #FFE7C2;
+    color: #FFFFFF;
     font-weight: 800;
     font-size: 13px;
     padding: 6px 4px;
     border-radius: 10px;
     text-align: center;
   }
+  .batch-grade-pill.grade-s  { background: linear-gradient(135deg, #0369A1, #0EA5E9); }
+  .batch-grade-pill.grade-m  { background: linear-gradient(135deg, #047857, #10B981); }
+  .batch-grade-pill.grade-l  { background: linear-gradient(135deg, #6B21A8, #9333EA); }
+  .batch-grade-pill.grade-xl { background: linear-gradient(135deg, #9F1239, #E11D48); }
 
   .auto-size-match-bar {
     margin-top: 7px;
@@ -2204,13 +2372,13 @@
 </style>
 
 </head>
-<body>
+<body data-theme="guide">
 
-  <!-- ==================== Top Brand Header (ไม่มีโลโก้/ชื่อบริษัท • แสดงเครดิต พัฒนาโดยน้ารามเกื้อบุญ) ==================== -->
+  <!-- ==================== Top Brand Header (เปลี่ยนโทนสีตามโซนเมนู • แสดงเครดิต พัฒนาโดยน้ารามเกื้อบุญ) ==================== -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
-        <div class="brand-icon-badge" aria-hidden="true">🌿</div>
+        <div id="headerBrandIcon" class="brand-icon-badge" aria-hidden="true">📘</div>
         <div class="brand-text">
           <div class="brand-title">สแกนประเมินน้ำหนักผักสลัด[แปลง/กระบะยก]</div>
           <div id="headerFarmName" class="brand-sub">พัฒนาโดยน้ารามเกื้อบุญ</div>
@@ -2458,7 +2626,7 @@
       </div>
 
       <!-- การ์ดขั้นที่ 1: ตั้งค่าขนาดแปลง & จำนวนหลุม -->
-      <div class="roadmap-card">
+      <div class="roadmap-card rm-zone-1">
         <div class="rm-badge-row">
           <span class="rm-step-pill"><span class="step-circle-num">1</span><span>⚙️ ขั้นที่ 1 (จุดเริ่มต้นวันแรก)</span></span>
           <span class="rm-when-tag">ทำเมื่อเริ่มใช้ / มีแปลงใหม่</span>
@@ -2496,7 +2664,7 @@
       </div>
 
       <!-- การ์ดขั้นที่ 2: ตั้งเกณฑ์ 4 ไซส์ S / M / L / XL รวดเดียวโดยไม่ต้องถ่ายรูป -->
-      <div class="roadmap-card">
+      <div class="roadmap-card rm-zone-2">
         <div class="rm-badge-row">
           <span class="rm-step-pill"><span class="step-circle-num">2</span><span>⚖️ ขั้นที่ 2 (ตั้งเกณฑ์ไซส์มาตรฐาน)</span></span>
           <span class="rm-when-tag gold">ไม่ต้องถ่ายรูป • ตั้งครั้งเดียวจบ</span>
@@ -2534,9 +2702,9 @@
       </div>
 
       <!-- การ์ดขั้นที่ 3: ออกสแกนผักหน้างาน (ไฮไลต์งานประจำวัน) -->
-      <div class="roadmap-card highlight-daily">
+      <div class="roadmap-card rm-zone-3 highlight-daily">
         <div class="rm-badge-row">
-          <span class="rm-step-pill" style="background:var(--kb-leaf);"><span class="step-circle-num">3</span><span>📸 ขั้นที่ 3 (ใช้งานประจำทุกวัน)</span></span>
+          <span class="rm-step-pill"><span class="step-circle-num">3</span><span>📸 ขั้นที่ 3 (ใช้งานประจำทุกวัน)</span></span>
           <span class="rm-when-tag">ส่องหน้าแปลง / กระบะยก</span>
         </div>
         <h2 class="rm-title">ส่องกล้องหรืออัปโหลดรูป ➔ เทียบเกณฑ์ & เฉลี่ยน้ำหนักไซส์อัตโนมัติ</h2>
@@ -2572,7 +2740,7 @@
       </div>
 
       <!-- การ์ดขั้นที่ 4: กรอกยอดขายจริง & ออก PDF -->
-      <div class="roadmap-card">
+      <div class="roadmap-card rm-zone-4">
         <div class="rm-badge-row">
           <span class="rm-step-pill"><span class="step-circle-num">4</span><span>📊 ขั้นที่ 4 (บันทึก PDF & ปริ้น)</span></span>
           <span class="rm-when-tag">สรุปผล & รายงาน PDF</span>
@@ -3173,28 +3341,28 @@
         </div>
 
         <div class="batch-4size-row num">
-          <div class="batch-grade-pill">ไซส์ S</div>
+          <div class="batch-grade-pill grade-s">ไซส์ S</div>
           <input type="number" id="batchGross_S" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="90" oninput="App.updateBatchNetLabels()" />
           <input type="number" id="batchCanopy_S" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="15" />
           <div id="batchNetLbl_S" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">77.4 g</div>
         </div>
 
         <div class="batch-4size-row num">
-          <div class="batch-grade-pill">ไซส์ M</div>
+          <div class="batch-grade-pill grade-m">ไซส์ M</div>
           <input type="number" id="batchGross_M" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="130" oninput="App.updateBatchNetLabels()" />
           <input type="number" id="batchCanopy_M" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="19" />
           <div id="batchNetLbl_M" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">111.8 g</div>
         </div>
 
         <div class="batch-4size-row num">
-          <div class="batch-grade-pill">ไซส์ L</div>
+          <div class="batch-grade-pill grade-l">ไซส์ L</div>
           <input type="number" id="batchGross_L" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="170" oninput="App.updateBatchNetLabels()" />
           <input type="number" id="batchCanopy_L" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="23" />
           <div id="batchNetLbl_L" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">146.2 g</div>
         </div>
 
         <div class="batch-4size-row num" style="margin-bottom:12px;">
-          <div class="batch-grade-pill">ไซส์ XL</div>
+          <div class="batch-grade-pill grade-xl">ไซส์ XL</div>
           <input type="number" id="batchGross_XL" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="215" oninput="App.updateBatchNetLabels()" />
           <input type="number" id="batchCanopy_XL" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="27" />
           <div id="batchNetLbl_XL" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">184.9 g</div>
@@ -3358,8 +3526,8 @@
         </div>
       </div>
 
-      <!-- ปุ่มด่วนด้านบนสำหรับบันทึก PDF & สั่งปริ้น (กดง่ายไม่ต้องเลื่อนลงล่างสุด!) -->
-      <div class="kb-card" style="background:linear-gradient(135deg,#ECF8F0 0%,#FFFFFF 100%);border-color:#52B788;">
+      <!-- ปุ่มด่วนด้านบนสำหรับบันทึก PDF & สั่งปริ้น (ปรับโทนสีตามโซนน้ำเงินกรมท่า!) -->
+      <div class="kb-card" style="background:linear-gradient(135deg,var(--kb-sage-soft) 0%,#FFFFFF 100%);border-color:var(--kb-sage);">
         <div style="font-size:15px;font-weight:800;color:var(--kb-deep);margin-bottom:8px;">
           📄 ดาวน์โหลดไฟล์ PDF และ สั่งปริ้นใบรายงาน
         </div>
@@ -3384,7 +3552,7 @@
         <div class="kpi-tile primary">
           <div class="k-lbl">ผักพร้อมขายวันนี้</div>
           <div class="k-val"><span id="dashTodayNetKg">0.00</span> กก.</div>
-          <div style="font-size:11.5px;color:#B7E4C7;margin-top:2px;" id="dashTodayMeta">0 รายการ • 0 ต้น</div>
+          <div style="font-size:11.5px;color:var(--kb-sage-light);margin-top:2px;" id="dashTodayMeta">0 รายการ • 0 ต้น</div>
         </div>
         <div class="kpi-tile">
           <div class="k-lbl">ยอดที่มีในระบบ</div>
@@ -3622,7 +3790,7 @@
         <div class="kpi-tile primary">
           <div class="k-lbl">สวนทั่วไปที่ลงทะเบียน</div>
           <div class="k-val"><span id="admPublicUsersCount">0</span> สวน</div>
-          <div style="font-size:11px;color:#B7E4C7;margin-top:2px;">เก็บข้อมูลสวนตลอดไป</div>
+          <div style="font-size:11px;color:var(--kb-sage-light);margin-top:2px;">เก็บข้อมูลสวนตลอดไป</div>
         </div>
         <div class="kpi-tile">
           <div class="k-lbl">พนักงานเกื้อบุญ</div>
@@ -4543,12 +4711,30 @@
     }
 
     /* ==================== Branding, Session Strip & 7-Day Warning Banner ==================== */
-    function applyBrandingAndHeader() {
-      // หัวเว็บแสดงเครดิต "พัฒนาโดยน้ารามเกื้อบุญ" เสมอ (ไม่มีโลโก้บริษัทตามคำสั่งน้าราม)
+    const ZONE_THEME_META = {
+      guide:    { icon: '📘', label: 'คู่มือเริ่มใช้งาน' },
+      settings: { icon: '⚙️', label: 'ขั้นที่ 1 • ตั้งแปลงปลูก' },
+      ref:      { icon: '⚖️', label: 'ขั้นที่ 2 • เกณฑ์ไซส์ S/M/L/XL' },
+      scan:     { icon: '📸', label: 'ขั้นที่ 3 • สแกนผักหน้างาน' },
+      history:  { icon: '📊', label: 'ขั้นที่ 4 • สรุปยอด & PDF' },
+      admin:    { icon: '👑', label: 'ศูนย์ควบคุมผู้ดูแล (Admin)' }
+    };
+
+    function applyZoneTheme(tabName) {
+      const zone = ZONE_THEME_META[tabName] ? tabName : 'guide';
+      document.body.setAttribute('data-theme', zone);
+      const meta = ZONE_THEME_META[zone];
+      const iconEl = document.getElementById('headerBrandIcon');
+      if (iconEl) iconEl.textContent = meta.icon;
       const headerSub = document.getElementById('headerFarmName');
       if (headerSub) {
-        headerSub.textContent = 'พัฒนาโดยน้ารามเกื้อบุญ';
+        headerSub.textContent = 'พัฒนาโดยน้ารามเกื้อบุญ • ' + meta.label;
       }
+    }
+
+    function applyBrandingAndHeader() {
+      // หัวเว็บแสดงเครดิต "พัฒนาโดยน้ารามเกื้อบุญ" พร้อมป้ายโซนสีของเมนูปัจจุบัน
+      applyZoneTheme(state.activeTab || 'guide');
       renderPromoBanners();
 
       const u = state.currentUser;
@@ -5107,6 +5293,7 @@
         return;
       }
       state.activeTab = tabName;
+      applyZoneTheme(tabName);
       if (tabName !== 'scan') {
         stopLiveCamera();
       }
