@@ -2508,52 +2508,132 @@
     margin-bottom: 10px;
   }
 
-  .sample-upload-row {
-    display: flex;
-    gap: 11px;
-    align-items: flex-start;
+  .sample-3slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
-  .sample-preview-thumb {
+  .sample-slot-card {
+    border: 1.5px solid var(--kb-border-strong);
+    border-radius: 14px;
+    background: #F8FBF9;
+    padding: 7px 6px;
+    text-align: center;
+    cursor: pointer;
     position: relative;
-    width: 92px;
-    height: 92px;
-    border-radius: 15px;
+    font-family: inherit;
+    transition: transform 120ms ease-out, border-color 150ms ease, background 150ms ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sample-slot-card:active {
+    transform: scale(0.97);
+  }
+
+  .sample-slot-card.active {
+    border: 2.5px solid var(--kb-deep);
+    background: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.14);
+  }
+
+  .sample-slot-card.done {
     background: var(--kb-sage-soft);
-    border: 2px dashed var(--kb-leaf);
+    border-color: var(--kb-leaf);
+  }
+
+  .sample-slot-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--kb-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .sample-slot-card.active .pt-num-circle,
+  .sample-slot-card.done .pt-num-circle {
+    background: #FFD166;
+    color: #10281E;
+    border: 1.5px solid var(--kb-deep);
+  }
+
+  .sample-slot-thumb {
+    position: relative;
+    width: 100%;
+    height: 68px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1.5px dashed rgba(45, 106, 79, 0.38);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    flex-shrink: 0;
-    cursor: pointer;
   }
 
-  .sample-preview-thumb img {
+  .sample-slot-card.done .sample-slot-thumb {
+    border-style: solid;
+    border-color: rgba(45, 106, 79, 0.5);
+  }
+
+  .sample-slot-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .sample-clear-btn {
+  .sample-slot-zoom {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: rgba(15, 35, 26, 0.78);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 10.5px;
+    padding: 2px 5px;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+
+  .sample-slot-status {
+    font-size: 11.5px;
+    color: var(--kb-muted);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .sample-slot-card.done .sample-slot-status {
+    color: var(--kb-deep);
+    font-weight: 800;
+  }
+
+  .sample-slot-clear {
     position: absolute;
     top: 4px;
     right: 4px;
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
     border-radius: 999px;
     border: none;
     background: rgba(197, 48, 48, 0.92);
     color: #FFFFFF;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2;
+    z-index: 3;
+    padding: 0;
   }
 
   .sample-ai-result-box {
@@ -2564,7 +2644,7 @@
     border: 1.5px solid var(--kb-border-strong);
     font-size: 13px;
     color: var(--kb-deep);
-    line-height: 1.45;
+    line-height: 1.48;
   }
 
   .sample-ai-result-box.matched {
@@ -2916,8 +2996,8 @@
           <div class="rm-vis-flow">
             <div class="rm-vis-item">
               <span class="vi-emo">🥬</span>
-              <span class="vi-txt">อัปรูปต้นแกะใบ 1 รูป</span>
-              <span class="vi-sub">AI เทียบไซส์มาตรฐานสากล</span>
+              <span class="vi-txt">อัปรูปต้นแกะใบ 1–3 จุด</span>
+              <span class="vi-sub">หัว•กลาง•ท้าย หาค่าเฉลี่ย</span>
             </div>
             <span class="rm-vis-arrow">➔</span>
             <div class="rm-vis-item">
@@ -2935,7 +3015,7 @@
         </div>
 
         <p class="rm-desc">
-          เด็ดต้นตัวอย่างมา <strong>แกะใบล่างออกแล้วอัปรูป 1 รูป</strong> คู่กับ <strong>รูปผักในแปลงทั้งหมด (1–3 จุด)</strong> ➔ AI จะเทียบกับเกณฑ์มาตรฐานสากลและผักทั้งแปลง คำนวณออกมาเป็น <strong>น้ำหนักสุทธิพร้อมขาย</strong> ทันที!
+          เด็ดต้นตัวอย่างมา <strong>แกะใบล่างออก 1–3 ต้น (หัว • กลาง • ท้ายแปลง)</strong> เพื่อให้ AI หาค่าเฉลี่ยต่อต้นที่ชัวร์ที่สุด คู่กับ <strong>รูปผักในแปลงทั้งหมด (1–3 จุด)</strong> ➔ คำนวณเป็น <strong>น้ำหนักสุทธิพร้อมขาย</strong> ทันที!
         </p>
         <button type="button" class="btn btn-deep btn-block" onclick="App.switchTab('scan')">
           <span>📸 เริ่มขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างานเลย</span>
@@ -3212,49 +3292,42 @@
         </div>
       </div>
 
-      <!-- ==================== ขั้นที่ 2: อัปรูป "ต้นตัวอย่างหลังแกะใบล่างออกแล้ว" 1 รูป เพื่อเทียบเกณฑ์มาตรฐานสากล ==================== -->
+      <!-- ==================== ขั้นที่ 2: อัปรูป "ต้นตัวอย่างหลังแกะใบล่างออกแล้ว" 1–3 จุด (หัว • กลาง • ท้าย) หาค่าเฉลี่ยอัตโนมัติ ==================== -->
       <div class="kb-card" id="trimmedSampleCard">
         <div class="step-header-block">
           <div class="step-pill-row">
-            <span class="step-num-badge"><span class="step-circle-num">2</span><span>ขั้นที่ 2 จาก 4 • ต้นตัวอย่างหลังแกะใบ</span></span>
+            <span class="step-num-badge"><span class="step-circle-num">2</span><span>ขั้นที่ 2 จาก 4 • ต้นแกะใบ (หัว•กลาง•ท้าย)</span></span>
             <span id="sampleStatusBadge" class="card-badge">🌐 ยึดเกณฑ์สากลอัตโนมัติ</span>
           </div>
-          <h2 class="card-title">🥬 อัปรูปต้นตัวอย่าง "หลังแกะใบล่างออกแล้ว" (1 รูป)</h2>
-          <p class="step-desc">เด็ดผักตัวอย่างมา <strong>แกะใบล่างออกให้พร้อมขายจริง</strong> แล้วถ่าย/อัปรูป 1 รูป — <strong>AI จะเทียบกับเกณฑ์ไซส์มาตรฐานสากล</strong> เพื่อวัดน้ำหนักสุทธิต่อต้น แล้วนำไปคำนวณรวมกับผักในแปลงด้านล่างครับ <em>(หากไม่สะดวกถ่ายต้นเดี่ยว ข้ามไปส่องแปลงในขั้นที่ 3 ได้เลย)</em></p>
+          <h2 class="card-title">🥬 อัปรูปต้นตัวอย่าง "หลังแกะใบล่างออกแล้ว" (หัว • กลาง • ท้าย เฉลี่ย 3 รูป)</h2>
+          <p class="step-desc">เด็ดผักตัวอย่างจาก <strong>① หัวแปลง • ② กลางแปลง • ③ ท้ายแปลง</strong> มาแกะใบล่างออกให้พร้อมขายจริง แล้วถ่าย/อัปรูป <strong>1–3 รูป</strong> — <strong>AI จะเทียบเกณฑ์ไซส์มาตรฐานสากลและหาค่าเฉลี่ยสุทธิต่อต้นให้อัตโนมัติ</strong> แปลงยาวแค่ไหนก็ชัวร์ครับ <em>(อัปครบ 3 จุดชัวร์ที่สุด หรืออัป 1 จุด / ข้ามไปขั้นที่ 3 เลยก็ได้)</em></p>
         </div>
 
-        <div class="sample-upload-row">
-          <div class="sample-preview-thumb" onclick="App.previewTrimmedSamplePhoto()" title="รูปต้นตัวอย่างหลังแกะใบล่างแล้ว">
-            <button type="button" id="btnClearTrimmedSample" class="sample-clear-btn" title="ลบรูปต้นตัวอย่าง" onclick="App.clearTrimmedSample(event)">✕</button>
-            <div id="trimmedSamplePreviewBox" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-              <span style="font-size:28px;line-height:1;">🥬</span>
-              <span style="font-size:10.5px;font-weight:700;color:var(--kb-ink-secondary);margin-top:3px;">ต้นแกะใบแล้ว</span>
-            </div>
-          </div>
+        <div id="trimmedSampleSlotsGrid" class="sample-3slots-grid"></div>
 
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" style="flex:1;min-width:128px;" onclick="App.openRefLiveCameraModal()">
-                📸 ถ่ายรูปต้นแกะใบ
-              </button>
-              <label for="trimmedSampleFileInput" class="btn btn-outline btn-sm" style="flex:1;min-width:128px;margin:0;cursor:pointer;">
-                🖼️ อัปรูปต้นแกะใบ
-              </label>
-              <input type="file" id="trimmedSampleFileInput" accept="image/*" hidden onchange="App.onTrimmedSampleFileSelected(event)" />
-            </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" id="btnShootTrimmedSample" class="btn btn-primary btn-sm" style="flex:1.2;min-width:145px;" onclick="App.openRefLiveCameraModal()">
+            📸 ถ่ายต้นจุดที่ 1 (หัวแปลง)
+          </button>
+          <label for="trimmedSampleFileInput" class="btn btn-outline btn-sm" style="flex:1.2;min-width:145px;margin:0;cursor:pointer;">
+            🖼️ อัปรูปต้นแกะใบ (เลือก 1–3 รูป)
+          </label>
+          <input type="file" id="trimmedSampleFileInput" accept="image/*" multiple hidden onchange="App.onTrimmedSampleFileSelected(event)" />
+          <button type="button" id="btnClearTrimmedSample" class="btn btn-soft btn-sm" style="display:none;" onclick="App.clearTrimmedSample(event)">
+            🔄 ล้างรูป
+          </button>
+        </div>
 
-            <div id="trimmedSampleResultBox" class="sample-ai-result-box num">
-              🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> ระบบจะให้ AI เทียบขนาดจากรูปผักในแปลงกับเกณฑ์มาตรฐานสากลให้อัตโนมัติ
-            </div>
+        <div id="trimmedSampleResultBox" class="sample-ai-result-box num">
+          🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> ระบบจะให้ AI เทียบขนาดจากรูปผักในแปลงกับเกณฑ์มาตรฐานสากลให้อัตโนมัติ
+        </div>
 
-            <div id="trimmedSampleAdjustRow" class="num" style="display:none;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;">
-              <span style="font-size:12px;font-weight:700;color:var(--kb-ink-secondary);">ปรับสุทธิหลังแกะใบตามจริง:</span>
-              <div style="display:flex;align-items:center;gap:5px;">
-                <button type="button" class="btn btn-outline btn-sm num" style="min-height:30px;padding:2px 9px;" onclick="App.adjustTrimmedSampleNetGrams(-5)">−5g</button>
-                <strong id="trimmedSampleNetLabel" style="font-size:13.5px;color:var(--kb-deep);min-width:64px;text-align:center;">111.8 g</strong>
-                <button type="button" class="btn btn-outline btn-sm num" style="min-height:30px;padding:2px 9px;" onclick="App.adjustTrimmedSampleNetGrams(5)">+5g</button>
-              </div>
-            </div>
+        <div id="trimmedSampleAdjustRow" class="num" style="display:none;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--kb-ink-secondary);">ปรับค่าเฉลี่ยสุทธิหลังแกะใบตามจริง:</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="btn btn-outline btn-sm num" style="min-height:30px;padding:2px 9px;" onclick="App.adjustTrimmedSampleNetGrams(-5)">−5g</button>
+            <strong id="trimmedSampleNetLabel" style="font-size:13.5px;color:var(--kb-deep);min-width:66px;text-align:center;">111.8 g</strong>
+            <button type="button" class="btn btn-outline btn-sm num" style="min-height:30px;padding:2px 9px;" onclick="App.adjustTrimmedSampleNetGrams(5)">+5g</button>
           </div>
         </div>
       </div>
@@ -3929,7 +4002,7 @@
 
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn btn-soft btn-block" onclick="App.switchTab('ref')">
-            <span>✅ ตั้งแปลงเสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ชั่งต้นแบบต่อ</span>
+            <span>✅ ตั้งแปลงเสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">2</span> <span>ดูเกณฑ์ไซส์มาตรฐานสากล</span>
           </button>
           <button type="button" class="btn btn-primary btn-block" onclick="App.switchTab('scan')">
             <span>📸 หรือข้ามไปขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างานเลย</span>
@@ -4286,7 +4359,7 @@
   <div id="refLiveCameraModal" class="modal-backdrop" onclick="if(event.target===this)App.closeRefLiveCameraModal()">
     <div class="modal-sheet">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;color:var(--kb-deep);font-size:17px;">📸 ถ่ายรูปต้นตัวอย่าง (หลังแกะใบล่างแล้ว)</h3>
+        <h3 id="refLiveCameraModalTitle" style="margin:0;color:var(--kb-deep);font-size:17px;">📸 ถ่ายรูปต้นตัวอย่าง (หลังแกะใบล่างแล้ว)</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.closeRefLiveCameraModal()">✕</button>
       </div>
       <div style="position:relative;width:100%;aspect-ratio:4/3;background:#0F231A;border-radius:16px;overflow:hidden;border:2px solid var(--kb-deep);margin-bottom:12px;">
@@ -4380,6 +4453,9 @@
       isEditingStandardTable: false,
       trimmedSample: {
         active: false,
+        count: 0,
+        activeSlot: 1,
+        slots: { 1: null, 2: null, 3: null },
         imageBase64: '',
         greenCoveragePct: 0,
         matchedGrade: 'M',
@@ -5560,6 +5636,7 @@
         : 'เล็งให้เห็นหัวผักเต็มกรอบเส้นประ';
 
       renderPlotDropdown(true);
+      renderTrimmedSampleUi();
       updatePlotRealSizeStrip();
       updateHudHint();
       recalculateYield();
@@ -6916,12 +6993,25 @@
 
       document.getElementById('visionEngineTag').textContent = '🔍 กำลังวิเคราะห์ละเอียด...';
 
-      const hasTrimmedSample = Boolean(state.trimmedSample && state.trimmedSample.active && state.trimmedSample.imageBase64);
+      const trimmedSampleList = (state.trimmedSample && state.trimmedSample.slots)
+        ? [1, 2, 3].map(function(s) { return state.trimmedSample.slots[s]; }).filter(Boolean)
+        : [];
+      const hasTrimmedSample = Boolean(state.trimmedSample && state.trimmedSample.active && trimmedSampleList.length > 0);
+      const trimmedSamplesPayload = trimmedSampleList.map(function(s) {
+        return {
+          slot: s.slot,
+          label: s.label,
+          imageBase64: s.imageBase64,
+          netGrams: s.netGrams,
+          matchedGrade: s.matchedGrade
+        };
+      });
 
       try {
         const res = await callServer('analyzeImageWithGemini', {
           scanStage: 'PLOT_SCAN',
           imageBase64: imgForAi,
+          trimmedSamples: trimmedSamplesPayload,
           trimmedSampleImageBase64: hasTrimmedSample ? state.trimmedSample.imageBase64 : '',
           trimmedSampleNetGrams: hasTrimmedSample ? state.trimmedSample.netGramsPerPlant : 0,
           trimmedSampleGrade: hasTrimmedSample ? state.trimmedSample.matchedGrade : '',
@@ -6942,8 +7032,20 @@
             ? Math.round((r.empty_or_damaged_count / (r.detected_plant_count + r.empty_or_damaged_count)) * 100)
             : 0;
 
-          const netG = Number(r.estimated_net_grams_per_plant || (r.estimated_gross_grams_per_plant * (1 - state.ftErrorPct / 100)));
-          const prefixTxt = hasTrimmedSample ? 'AI เทียบต้นแกะใบ+แปลง: ' : 'AI เทียบเกณฑ์สากล: ';
+          let effGrossG = Number(r.estimated_gross_grams_per_plant || state.refGramsPerPlant);
+          let netG = Number(r.estimated_net_grams_per_plant || (effGrossG * (1 - state.ftErrorPct / 100)));
+          if (hasTrimmedSample && state.trimmedSample.grossGramsPerPlant > 0 && !state.trimmedSample.manualNetLocked) {
+            const sampleWeight = trimmedSampleList.length >= 2 ? 0.70 : 0.55;
+            effGrossG = Math.round((state.trimmedSample.grossGramsPerPlant * sampleWeight + effGrossG * (1 - sampleWeight)) * 10) / 10;
+            netG = Math.round((effGrossG * (1 - state.ftErrorPct / 100)) * 10) / 10;
+          } else if (hasTrimmedSample && state.trimmedSample.manualNetLocked) {
+            effGrossG = state.trimmedSample.grossGramsPerPlant;
+            netG = state.trimmedSample.netGramsPerPlant;
+          }
+
+          const prefixTxt = hasTrimmedSample
+            ? ('AI เฉลี่ยต้นแกะใบ ' + trimmedSampleList.length + ' จุด + แปลง: ')
+            : 'AI เทียบเกณฑ์สากล: ';
           const aiMixLabel = r.grade_mix_summary
             ? (prefixTxt + r.grade_mix_summary + ' ➔ สุทธิพร้อมขาย ' + netG.toFixed(1) + ' กรัม/ต้น')
             : (prefixTxt + 'ไซส์ ' + r.matched_size_grade + ' ➔ สุทธิพร้อมขาย ' + netG.toFixed(1) + ' กรัม/ต้น');
@@ -6955,12 +7057,13 @@
             existingPt.emptyHolePct = aiEmpPct;
             existingPt.emptySpots = r.empty_or_damaged_count || 0;
             existingPt.visionMethod = 'GEMINI_AI';
-            existingPt.autoInterpGrams = r.estimated_gross_grams_per_plant || existingPt.autoInterpGrams;
+            existingPt.rawPlotAiGross = Number(r.estimated_gross_grams_per_plant || existingPt.autoInterpGrams);
+            existingPt.autoInterpGrams = effGrossG || existingPt.autoInterpGrams;
             existingPt.autoInterpGrade = r.matched_size_grade || existingPt.autoInterpGrade;
             existingPt.autoMatchLabel = aiMixLabel;
             if (!state.isWeightLocked) {
               existingPt.selectedGrade = r.matched_size_grade || existingPt.selectedGrade;
-              existingPt.refGramsPerPlant = r.estimated_gross_grams_per_plant || existingPt.refGramsPerPlant;
+              existingPt.refGramsPerPlant = effGrossG || existingPt.refGramsPerPlant;
             }
           }
 
@@ -6969,7 +7072,7 @@
             state.detectedInFrame = r.detected_plant_count;
             if (!state.isWeightLocked) {
               state.selectedGrade = r.matched_size_grade || state.selectedGrade;
-              state.refGramsPerPlant = r.estimated_gross_grams_per_plant || state.refGramsPerPlant;
+              state.refGramsPerPlant = effGrossG || state.refGramsPerPlant;
               state.autoSizeMatchLabel = aiMixLabel;
             }
             // หากอัปรูปต้นที่แกะใบแล้ว จะคงค่า % แกะใบมาตรฐานไว้เพื่อไม่ให้หักซ้ำซ้อน ยกเว้นกรณีไม่ได้อัปรูปต้นแกะใบ
@@ -7262,7 +7365,7 @@
         const dewPct = state.wetDewDeductionPct || 0;
         const effectiveFtPct = Math.min(85, Math.round((state.ftErrorPct + dewPct) * 10) / 10);
         const sampleTag = (state.trimmedSample && state.trimmedSample.active)
-          ? ('เทียบต้นแกะใบจริง (' + state.trimmedSample.netGramsPerPlant.toFixed(1) + 'g) • ')
+          ? ('เทียบต้นแกะใบเฉลี่ย ' + (state.trimmedSample.count || 1) + ' จุด (' + state.trimmedSample.netGramsPerPlant.toFixed(1) + 'g/ต้น) • ')
           : '';
         const effectiveTrimNote = sampleTag + (dewPct > 0
           ? (state.leavesRemovedNote + ' + หักน้ำเกาะใบ ' + dewPct + '%')
@@ -7331,10 +7434,13 @@
       }
     }
 
-    /* ==================== Trimmed Sample Head Matcher (แบบที่ 2) & Single Universal Standard Table ==================== */
+    /* ==================== 3-Point Trimmed Sample Head Averager (หัว • กลาง • ท้าย) & Universal Standard Table ==================== */
     function resetTrimmedSampleState() {
       state.trimmedSample = {
         active: false,
+        count: 0,
+        activeSlot: 1,
+        slots: { 1: null, 2: null, 3: null },
         imageBase64: '',
         greenCoveragePct: 0,
         matchedGrade: 'M',
@@ -7353,57 +7459,232 @@
       switchTab('ref');
     }
 
+    function getTrimmedSampleFilledList() {
+      if (!state.trimmedSample || !state.trimmedSample.slots) return [];
+      return [1, 2, 3].map(function(s) {
+        const item = state.trimmedSample.slots[s];
+        if (item) item.label = getPointSlotLabel(s);
+        return item;
+      }).filter(Boolean);
+    }
+
+    function recomputeTrimmedSampleAverage(preserveManualLock) {
+      const ts = state.trimmedSample;
+      if (!ts) return;
+      const filled = getTrimmedSampleFilledList();
+      if (filled.length === 0) {
+        const curAct = ts.activeSlot || 1;
+        resetTrimmedSampleState();
+        state.trimmedSample.activeSlot = curAct;
+        return;
+      }
+
+      ts.active = true;
+      ts.count = filled.length;
+      const activeItem = ts.slots[ts.activeSlot] || filled[filled.length - 1];
+      ts.imageBase64 = activeItem ? activeItem.imageBase64 : filled[0].imageBase64;
+      ts.greenCoveragePct = Math.round((filled.reduce(function(a, x) { return a + (x.greenCoveragePct || 0); }, 0) / filled.length) * 10) / 10;
+      ts.aiCompleted = filled.every(function(x) { return Boolean(x.aiCompleted); });
+
+      const avgNet = Math.round((filled.reduce(function(a, x) { return a + Number(x.netGrams || 0); }, 0) / filled.length) * 10) / 10;
+      const avgGross = Math.round((filled.reduce(function(a, x) { return a + Number(x.grossGrams || 0); }, 0) / filled.length) * 10) / 10;
+
+      const refs = getRefsForVeg(state.selectedVeg);
+      let nearestGrade = 'M';
+      let bestDiff = Infinity;
+      refs.forEach(function(r) {
+        const d = Math.abs(Number(r.grossGrams || 0) - avgGross);
+        if (d < bestDiff) {
+          bestDiff = d;
+          nearestGrade = r.sizeGrade;
+        }
+      });
+
+      const perSlotTxt = filled.length === 1
+        ? (filled[0].label + ' • ' + (filled[0].gradeMixSummary || ('ไซส์ ' + filled[0].matchedGrade)))
+        : filled.map(function(x) {
+            return x.label + ' ' + Number(x.netGrams || 0).toFixed(1) + 'g (' + (x.matchedGrade || 'M') + ')';
+          }).join(' + ');
+
+      ts.matchedGrade = nearestGrade;
+      ts.gradeMixSummary = perSlotTxt;
+      const lastWithNote = filled.slice().reverse().find(function(x) { return Boolean(x.noteTh); });
+      ts.noteTh = lastWithNote ? lastWithNote.noteTh : '';
+
+      if (!preserveManualLock) {
+        ts.manualNetLocked = false;
+      }
+
+      if (!ts.manualNetLocked) {
+        ts.netGramsPerPlant = avgNet;
+        ts.grossGramsPerPlant = avgGross;
+        state.isWeightLocked = false;
+        state.selectedGrade = nearestGrade;
+        state.refGramsPerPlant = avgGross;
+        const prefix = ts.aiCompleted ? 'AI เฉลี่ยต้นแกะใบ ' : 'เฉลี่ยต้นแกะใบ ';
+        state.autoSizeMatchLabel = prefix + filled.length + '/3 จุด (' + perSlotTxt + ') ➔ สุทธิเฉลี่ย ' + avgNet.toFixed(1) + ' กรัม/ต้น';
+      }
+
+      // หากผู้ใช้ถ่ายรูปผักในแปลง (ขั้นที่ 3) ไว้แล้ว ให้ผสมน้ำหนักกับค่าเฉลี่ยต้นแกะใบใหม่ทันที
+      const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+      if (pts.length > 0 && !state.isWeightLocked) {
+        const sampleW = filled.length >= 2 ? 0.70 : 0.55;
+        pts.forEach(function(p) {
+          const basePlotGross = p.rawPlotAiGross || p.autoInterpGrams || ts.grossGramsPerPlant;
+          p.refGramsPerPlant = Math.round((ts.grossGramsPerPlant * sampleW + basePlotGross * (1 - sampleW)) * 10) / 10;
+        });
+        applyAveragedPointsToState();
+      }
+    }
+
     function renderTrimmedSampleUi() {
-      const ts = state.trimmedSample || {};
+      const ts = state.trimmedSample || { activeSlot: 1, slots: { 1: null, 2: null, 3: null } };
+      const grid = document.getElementById('trimmedSampleSlotsGrid');
       const badge = document.getElementById('sampleStatusBadge');
-      const prevBox = document.getElementById('trimmedSamplePreviewBox');
+      const shootBtn = document.getElementById('btnShootTrimmedSample');
       const clrBtn = document.getElementById('btnClearTrimmedSample');
       const resBox = document.getElementById('trimmedSampleResultBox');
       const adjRow = document.getElementById('trimmedSampleAdjustRow');
       const netLbl = document.getElementById('trimmedSampleNetLabel');
       const vegInfo = getVegCatalogItem(state.selectedVeg);
 
-      if (!prevBox || !resBox) return;
+      if (!grid || !resBox) return;
 
-      if (!ts.active || !ts.imageBase64) {
+      const actSlot = ts.activeSlot || 1;
+      const actLabel = getPointSlotLabel(actSlot);
+      if (shootBtn) {
+        const hasInActive = Boolean(ts.slots && ts.slots[actSlot]);
+        shootBtn.textContent = hasInActive
+          ? ('📸 ถ่ายทับจุดที่ ' + actSlot + ' (' + actLabel + ')')
+          : ('📸 ถ่ายต้นจุดที่ ' + actSlot + ' (' + actLabel + ')');
+      }
+
+      grid.innerHTML = [1, 2, 3].map(function(slot) {
+        const item = ts.slots ? ts.slots[slot] : null;
+        const slotLbl = getPointSlotLabel(slot);
+        const isAct = actSlot === slot;
+        const cls = 'sample-slot-card num' + (isAct ? ' active' : '') + (item ? ' done' : '');
+        const clearHtml = item
+          ? '<button type="button" class="sample-slot-clear" title="ลบรูปจุดนี้" onclick="App.clearTrimmedSampleSlot(event, ' + slot + ')">✕</button>'
+          : '';
+        const thumbHtml = item
+          ? ('<img src="' + item.imageBase64 + '" alt="ต้นแกะใบ ' + escapeHtml(slotLbl) + '" />' +
+             '<button type="button" class="sample-slot-zoom" title="ดูภาพขยาย" onclick="App.previewTrimmedSampleSlot(event, ' + slot + ')">🔍</button>')
+          : ('<span style="font-size:23px;line-height:1;">' + ((vegInfo && vegInfo.icon) || '🥬') + '</span>' +
+             '<span style="font-size:10px;font-weight:700;color:var(--kb-ink-secondary);margin-top:2px;">' + (isAct ? 'จุดที่เลือก' : 'แตะเลือก') + '</span>');
+        const statusHtml = item
+          ? ((item.aiCompleted ? '✓ ' : '🔍 ') + 'ไซส์ ' + escapeHtml(item.matchedGrade || 'M') + ' • ' + Number(item.netGrams || 0).toFixed(1) + 'g')
+          : (isAct ? '🎯 รอถ่าย/อัปจุดนี้' : 'แตะเพื่อใส่รูปจุดนี้');
+
+        return '<div class="' + cls + '" onclick="App.selectTrimmedSampleSlot(' + slot + ')">' +
+          clearHtml +
+          '<div class="sample-slot-head"><span class="pt-num-circle">' + slot + '</span><span>' + escapeHtml(slotLbl) + '</span></div>' +
+          '<div class="sample-slot-thumb">' + thumbHtml + '</div>' +
+          '<div class="sample-slot-status">' + statusHtml + '</div>' +
+          '</div>';
+      }).join('');
+
+      const filled = getTrimmedSampleFilledList();
+      if (filled.length === 0) {
         if (badge) badge.textContent = '🌐 ยึดเกณฑ์สากลอัตโนมัติ';
         if (clrBtn) clrBtn.style.display = 'none';
-        prevBox.innerHTML =
-          '<span style="font-size:28px;line-height:1;">' + ((vegInfo && vegInfo.icon) || '🥬') + '</span>' +
-          '<span style="font-size:10.5px;font-weight:700;color:var(--kb-ink-secondary);margin-top:3px;">แตะเลือกรูป</span>';
         resBox.classList.remove('matched');
-        resBox.innerHTML = '🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> ระบบจะให้ AI เทียบขนาดจากรูปผักในแปลงกับเกณฑ์มาตรฐานสากลให้อัตโนมัติ';
+        resBox.innerHTML = '🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> เด็ดต้นแกะใบจาก <strong>หัว • กลาง • ท้าย</strong> มาถ่าย/อัปรูป 1–3 รูปเพื่อหาค่าเฉลี่ย (หรือข้ามไปส่องแปลงในขั้นที่ 3 ได้เลย)';
         if (adjRow) adjRow.style.display = 'none';
         return;
       }
 
-      if (clrBtn) clrBtn.style.display = 'flex';
-      prevBox.innerHTML = '<img src="' + ts.imageBase64 + '" alt="ต้นตัวอย่างหลังแกะใบ" />';
+      if (clrBtn) clrBtn.style.display = 'inline-flex';
       resBox.classList.add('matched');
       if (adjRow) adjRow.style.display = 'flex';
       if (netLbl) netLbl.textContent = Number(ts.netGramsPerPlant || 0).toFixed(1) + ' g';
 
       if (badge) {
-        badge.textContent = ts.manualNetLocked
-          ? '✏️ ปรับสุทธิเองแล้ว'
-          : (ts.aiCompleted ? ('✨ AI เทียบได้ไซส์ ' + ts.matchedGrade) : '🔍 กำลังเทียบเกณฑ์สากล...');
+        if (ts.manualNetLocked) {
+          badge.textContent = '✏️ ปรับค่าเฉลี่ยสุทธิเองแล้ว';
+        } else if (ts.aiCompleted) {
+          badge.textContent = '✨ เฉลี่ย ' + filled.length + '/3 จุด (ไซส์ ' + ts.matchedGrade + ')';
+        } else {
+          badge.textContent = '🔍 AI กำลังเทียบเกณฑ์ (' + filled.length + '/3 จุด)...';
+        }
       }
 
-      const mixTxt = ts.gradeMixSummary || ('ไซส์ ' + (ts.matchedGrade || 'M'));
+      const breakdownTxt = filled.map(function(x) {
+        return x.label + ' <strong>' + Number(x.netGrams || 0).toFixed(1) + 'g</strong> (' + escapeHtml(x.gradeMixSummary || ('ไซส์ ' + x.matchedGrade)) + ')';
+      }).join(' + ');
+
+      const nextEmpty = [1, 2, 3].find(function(s) { return !(ts.slots && ts.slots[s]); });
+      const hintMore = nextEmpty
+        ? ('<div style="font-size:11.5px;opacity:0.88;margin-top:3px;">💡 ถ่าย/อัปเพิ่มจุดที่ ' + nextEmpty + ' (' + escapeHtml(getPointSlotLabel(nextEmpty)) + ') เพื่อเฉลี่ยให้ชัวร์ครบ 3 จุดได้ครับ</div>')
+        : '<div style="font-size:11.5px;opacity:0.92;margin-top:3px;">✅ ครบทั้ง 3 จุด (หัว • กลาง • ท้าย) ได้ค่าเฉลี่ยตัวแทนทั้งแปลงที่ชัวร์ที่สุดแล้วครับ!</div>';
       const noteTxt = ts.noteTh ? ('<div style="font-size:12px;opacity:0.9;margin-top:2px;">💬 ' + escapeHtml(ts.noteTh) + '</div>') : '';
-      resBox.innerHTML =
-        '✨ <strong>เทียบเกณฑ์มาตรฐานสากล (' + escapeHtml(mixTxt) + '):</strong> ' +
-        'น้ำหนักสุทธิหลังแกะใบ = <strong>' + Number(ts.netGramsPerPlant || 0).toFixed(1) + ' กรัม/ต้น</strong>' +
-        noteTxt;
+
+      if (filled.length === 1) {
+        resBox.innerHTML =
+          '✨ <strong>ต้นแกะใบ 1/3 จุด (' + breakdownTxt + '):</strong><br/>' +
+          'น้ำหนักสุทธิหลังแกะใบ = <strong>' + Number(ts.netGramsPerPlant || 0).toFixed(1) + ' กรัม/ต้น</strong>' +
+          noteTxt + hintMore;
+      } else {
+        resBox.innerHTML =
+          '📊 <strong>ค่าเฉลี่ยต้นแกะใบ ' + filled.length + '/3 จุด:</strong> ' + breakdownTxt + '<br/>' +
+          '➔ <strong>น้ำหนักสุทธิพร้อมขายเฉลี่ย = ' + Number(ts.netGramsPerPlant || 0).toFixed(1) + ' กรัม/ต้น</strong> (ไซส์เฉลี่ย ' + escapeHtml(ts.matchedGrade || 'M') + ')' +
+          noteTxt + hintMore;
+      }
+    }
+
+    function selectTrimmedSampleSlot(slot) {
+      if (!state.trimmedSample) resetTrimmedSampleState();
+      const prevSlot = state.trimmedSample.activeSlot;
+      state.trimmedSample.activeSlot = slot;
+      const item = state.trimmedSample.slots[slot];
+      renderTrimmedSampleUi();
+      if (!item) {
+        const inp = document.getElementById('trimmedSampleFileInput');
+        if (inp) inp.click();
+      } else if (prevSlot === slot && item.imageBase64) {
+        openPhotoModal(item.imageBase64, 'ต้นตัวอย่างหลังแกะใบ • จุดที่ ' + slot + ' (' + getPointSlotLabel(slot) + ' — สุทธิ ' + Number(item.netGrams || 0).toFixed(1) + 'g)');
+      }
+    }
+
+    function previewTrimmedSampleSlot(ev, slot) {
+      if (ev) ev.stopPropagation();
+      const target = slot || (state.trimmedSample && state.trimmedSample.activeSlot) || 1;
+      const item = state.trimmedSample && state.trimmedSample.slots ? state.trimmedSample.slots[target] : null;
+      if (item && item.imageBase64) {
+        openPhotoModal(item.imageBase64, 'ต้นตัวอย่างหลังแกะใบ • จุดที่ ' + target + ' (' + getPointSlotLabel(target) + ' — สุทธิ ' + Number(item.netGrams || 0).toFixed(1) + 'g)');
+      }
     }
 
     function previewTrimmedSamplePhoto() {
-      if (state.trimmedSample && state.trimmedSample.active && state.trimmedSample.imageBase64) {
-        openPhotoModal(state.trimmedSample.imageBase64, 'ต้นตัวอย่าง ' + state.selectedVeg + ' (หลังแกะใบล่างออกแล้ว)');
-      } else {
-        const inp = document.getElementById('trimmedSampleFileInput');
-        if (inp) inp.click();
+      previewTrimmedSampleSlot(null, state.trimmedSample ? state.trimmedSample.activeSlot : 1);
+    }
+
+    function clearTrimmedSampleSlot(ev, slot) {
+      if (ev) ev.stopPropagation();
+      if (!state.trimmedSample || !state.trimmedSample.slots) return;
+      state.trimmedSample.slots[slot] = null;
+      state.trimmedSample.activeSlot = slot;
+      recomputeTrimmedSampleAverage(false);
+
+      if (!state.trimmedSample.active) {
+        state.isWeightLocked = false;
+        state.autoSizeMatchLabel = '';
+        const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+        if (pts.length > 0) {
+          pts.forEach(function(p) {
+            if (p.rawPlotAiGross) p.refGramsPerPlant = p.rawPlotAiGross;
+          });
+          applyAveragedPointsToState();
+        } else {
+          syncSelectedVegDefaults(false);
+        }
       }
+      renderTrimmedSampleUi();
+      updateWeightLockUi();
+      renderSizeGradeCards();
+      syncRefGramsControls();
+      recalculateYield();
+      showToast('🗑️ ลบรูปต้นแกะใบจุดที่ ' + slot + ' (' + getPointSlotLabel(slot) + ') แล้ว');
     }
 
     function clearTrimmedSample(ev) {
@@ -7413,13 +7694,16 @@
       state.autoSizeMatchLabel = '';
       const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
       if (pts.length > 0) {
+        pts.forEach(function(p) {
+          if (p.rawPlotAiGross) p.refGramsPerPlant = p.rawPlotAiGross;
+        });
         applyAveragedPointsToState();
       } else {
         syncSelectedVegDefaults(false);
       }
       renderTrimmedSampleUi();
       recalculateYield();
-      showToast('🔄 ล้างรูปต้นตัวอย่างแล้ว ระบบสลับกลับไปเทียบจากเกณฑ์มาตรฐานสากลอัตโนมัติครับ');
+      showToast('🔄 ล้างรูปต้นตัวอย่างทั้ง 3 จุดแล้ว ระบบสลับกลับไปเทียบจากเกณฑ์มาตรฐานสากลอัตโนมัติครับ');
     }
 
     function adjustTrimmedSampleNetGrams(delta) {
@@ -7489,8 +7773,67 @@
       };
     }
 
-    async function handleTrimmedSampleImageCanvas(sourceCanvas) {
-      const b64 = exportCompressedJpeg(sourceCanvas, 840, 0.76);
+    async function runTrimmedSampleSlotAi(slot, expectedB64) {
+      if (!state.settings.hasGeminiKey) return;
+      const slotObj = state.trimmedSample && state.trimmedSample.slots ? state.trimmedSample.slots[slot] : null;
+      if (!slotObj || slotObj.imageBase64 !== expectedB64) return;
+
+      try {
+        const vegInfo = getVegCatalogItem(state.selectedVeg);
+        const slotLbl = 'จุดที่ ' + slot + ' ' + getPointSlotLabel(slot);
+        const res = await callServer('analyzeImageWithGemini', {
+          scanStage: 'TRIMMED_SAMPLE',
+          sampleSlot: slot,
+          sampleSlotLabel: slotLbl,
+          imageBase64: expectedB64,
+          vegType: state.selectedVeg,
+          greenCoveragePct: slotObj.greenCoveragePct,
+          defaultFtErrorPct: vegInfo ? vegInfo.defaultFtErrorPct : 14,
+          referenceSizes: getRefsForVeg(state.selectedVeg)
+        });
+
+        const curObj = state.trimmedSample && state.trimmedSample.slots ? state.trimmedSample.slots[slot] : null;
+        if (!curObj || curObj.imageBase64 !== expectedB64) return;
+
+        if (res && res.ok && res.result) {
+          const r = res.result;
+          const aiNet = Number(r.estimated_net_grams_per_plant || (r.estimated_gross_grams_per_plant * (1 - state.ftErrorPct / 100)));
+          const aiGross = Number(r.estimated_gross_grams_per_plant || curObj.grossGrams);
+
+          curObj.aiCompleted = true;
+          curObj.matchedGrade = r.matched_size_grade || curObj.matchedGrade;
+          curObj.gradeMixSummary = r.grade_mix_summary || ('ไซส์ ' + curObj.matchedGrade);
+          curObj.netGrams = aiNet;
+          curObj.grossGrams = aiGross;
+          curObj.noteTh = r.analysis_note_th || '';
+        } else {
+          curObj.aiCompleted = true;
+          curObj.noteTh = 'เทียบเกณฑ์มาตรฐานสากลจากดัชนีทรงพุ่มเรียบร้อย';
+        }
+
+        recomputeTrimmedSampleAverage(true);
+        renderTrimmedSampleUi();
+        updateWeightLockUi();
+        renderSizeGradeCards();
+        syncRefGramsControls();
+        recalculateYield();
+      } catch (err) {
+        const curObj = state.trimmedSample && state.trimmedSample.slots ? state.trimmedSample.slots[slot] : null;
+        if (curObj && curObj.imageBase64 === expectedB64) {
+          curObj.aiCompleted = true;
+          curObj.noteTh = 'เทียบเกณฑ์มาตรฐานสากลจากดัชนีทรงพุ่มเรียบร้อย';
+          recomputeTrimmedSampleAverage(true);
+          renderTrimmedSampleUi();
+        }
+      }
+    }
+
+    async function handleTrimmedSampleImageCanvas(sourceCanvas, slotOverride, deferAiRun) {
+      if (!state.trimmedSample || !state.trimmedSample.slots) resetTrimmedSampleState();
+      const slot = slotOverride || state.trimmedSample.activeSlot || 1;
+      const slotLbl = getPointSlotLabel(slot);
+      const b64 = exportCompressedJpeg(sourceCanvas, 720, 0.74);
+
       const mini = document.createElement('canvas');
       mini.width = 140;
       mini.height = 105;
@@ -7499,119 +7842,126 @@
       const stats = analyzeExcessGreenOnContext(mCtx, 140, 105, state.selectedVeg, null);
 
       const canvasMatch = computeSampleHeadMatchFromCanvas(stats.greenCoveragePct);
-      state.trimmedSample = {
-        active: true,
+      state.trimmedSample.slots[slot] = {
+        slot: slot,
+        label: slotLbl,
         imageBase64: b64,
         greenCoveragePct: stats.greenCoveragePct,
         matchedGrade: canvasMatch.matchedGrade,
         gradeMixSummary: canvasMatch.gradeMixSummary,
-        netGramsPerPlant: canvasMatch.netGrams,
-        grossGramsPerPlant: canvasMatch.grossGrams,
-        manualNetLocked: false,
+        netGrams: canvasMatch.netGrams,
+        grossGrams: canvasMatch.grossGrams,
         aiCompleted: !state.settings.hasGeminiKey,
-        noteTh: state.settings.hasGeminiKey ? 'กำลังส่งให้ AI เทียบเกณฑ์ไซส์มาตรฐานสากล...' : 'วัดความหนาแน่นพุ่มหลังแต่งใบเทียบเกณฑ์สากล'
+        noteTh: state.settings.hasGeminiKey ? ('กำลังส่งจุด ' + slotLbl + ' ให้ AI เทียบเกณฑ์สากล...') : 'วัดความหนาแน่นพุ่มหลังแต่งใบเทียบเกณฑ์สากล'
       };
 
-      state.isWeightLocked = false;
-      state.selectedGrade = canvasMatch.matchedGrade;
-      state.refGramsPerPlant = canvasMatch.grossGrams;
-      state.autoSizeMatchLabel = 'เทียบต้นแกะใบกับเกณฑ์สากล (' + canvasMatch.gradeMixSummary + ') ➔ สุทธิ ' + canvasMatch.netGrams.toFixed(1) + ' กรัม/ต้น';
+      // เลื่อนจุดถัดไปที่ยังว่างให้อัตโนมัติ (1 ➔ 2 ➔ 3) เพื่อให้ถ่ายหัว•กลาง•ท้ายต่อเนื่องได้ทันที!
+      const nextEmpty = [1, 2, 3].find(function(s) { return !state.trimmedSample.slots[s]; });
+      state.trimmedSample.activeSlot = nextEmpty || slot;
 
+      recomputeTrimmedSampleAverage(false);
       renderTrimmedSampleUi();
       updateWeightLockUi();
       renderSizeGradeCards();
       syncRefGramsControls();
-      applyAveragedPointsToState();
       recalculateYield();
-      showToast('🥬 รับรูปต้นที่แกะใบแล้ว! สุทธิเบื้องต้น ~' + canvasMatch.netGrams.toFixed(1) + ' กรัม/ต้น');
 
-      if (!state.settings.hasGeminiKey) return;
-
-      try {
-        const vegInfo = getVegCatalogItem(state.selectedVeg);
-        const res = await callServer('analyzeImageWithGemini', {
-          scanStage: 'TRIMMED_SAMPLE',
-          imageBase64: b64,
-          vegType: state.selectedVeg,
-          greenCoveragePct: stats.greenCoveragePct,
-          defaultFtErrorPct: vegInfo ? vegInfo.defaultFtErrorPct : 14,
-          referenceSizes: getRefsForVeg(state.selectedVeg)
-        });
-
-        if (res && res.ok && res.result && state.trimmedSample && state.trimmedSample.imageBase64 === b64) {
-          const r = res.result;
-          const aiNet = Number(r.estimated_net_grams_per_plant || (r.estimated_gross_grams_per_plant * (1 - state.ftErrorPct / 100)));
-          const aiGross = Number(r.estimated_gross_grams_per_plant || canvasMatch.grossGrams);
-
-          state.trimmedSample.aiCompleted = true;
-          state.trimmedSample.matchedGrade = r.matched_size_grade || canvasMatch.matchedGrade;
-          state.trimmedSample.gradeMixSummary = r.grade_mix_summary || ('ไซส์ ' + state.trimmedSample.matchedGrade);
-          state.trimmedSample.noteTh = r.analysis_note_th || '';
-
-          if (!state.trimmedSample.manualNetLocked) {
-            state.trimmedSample.netGramsPerPlant = aiNet;
-            state.trimmedSample.grossGramsPerPlant = aiGross;
-            state.selectedGrade = state.trimmedSample.matchedGrade;
-            state.refGramsPerPlant = aiGross;
-            state.autoSizeMatchLabel = 'AI เทียบต้นแกะใบกับเกณฑ์สากล (' + state.trimmedSample.gradeMixSummary + ') ➔ สุทธิพร้อมขาย ' + aiNet.toFixed(1) + ' กรัม/ต้น';
+      if (!deferAiRun) {
+        showToast('🥬 รับรูปต้นแกะใบจุด ' + slotLbl + ' แล้ว! เฉลี่ยสุทธิ ~' + state.trimmedSample.netGramsPerPlant.toFixed(1) + 'g/ต้น');
+        if (state.settings.hasGeminiKey) {
+          await runTrimmedSampleSlotAi(slot, b64);
+          if (state.trimmedSample && state.trimmedSample.active) {
+            showToast('✨ AI เฉลี่ยต้นแกะใบ ' + state.trimmedSample.count + '/3 จุด = สุทธิ ' + state.trimmedSample.netGramsPerPlant.toFixed(1) + 'g/ต้น');
           }
-
-          renderTrimmedSampleUi();
-          updateWeightLockUi();
-          renderSizeGradeCards();
-          syncRefGramsControls();
-
-          // หากผู้ใช้ถ่ายรูปผักในแปลงไว้แล้ว ให้คำนวณร่วมกันใหม่ทันที
-          const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
-          if (pts.length > 0 && !state.isWeightLocked) {
-            pts.forEach(function(p) {
-              p.refGramsPerPlant = Math.round((aiGross * 0.6 + (p.autoInterpGrams || aiGross) * 0.4) * 10) / 10;
-            });
-            applyAveragedPointsToState();
-          }
-          recalculateYield();
-          showToast('✨ AI เทียบต้นแกะใบแล้ว: ' + state.trimmedSample.gradeMixSummary + ' (สุทธิ ' + aiNet.toFixed(1) + 'g/ต้น)');
         }
-      } catch (err) {
-        if (state.trimmedSample) {
-          state.trimmedSample.aiCompleted = true;
-          state.trimmedSample.noteTh = 'เทียบเกณฑ์มาตรฐานสากลจากดัชนีทรงพุ่มเรียบร้อย';
-          renderTrimmedSampleUi();
+      }
+      return { slot: slot, b64: b64 };
+    }
+
+    function readFileToScaledCanvas(file, maxDim) {
+      return new Promise(function(resolve) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, w, h);
+            resolve(c);
+          };
+          img.onerror = function() { resolve(null); };
+          img.src = e.target.result;
+        };
+        reader.onerror = function() { resolve(null); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function onTrimmedSampleFileSelected(event) {
+      const rawFiles = event.target.files ? Array.prototype.slice.call(event.target.files, 0, 3) : [];
+      event.target.value = '';
+      if (rawFiles.length === 0) return;
+
+      if (!state.trimmedSample || !state.trimmedSample.slots) resetTrimmedSampleState();
+
+      if (rawFiles.length === 1) {
+        const c = await readFileToScaledCanvas(rawFiles[0], 960);
+        if (c) {
+          await handleTrimmedSampleImageCanvas(c, state.trimmedSample.activeSlot || 1, false);
+        }
+        return;
+      }
+
+      // กรณีเลือกอัปพร้อมกัน 2 หรือ 3 รูป (เช่น หัวแปลง • กลางแปลง • ท้ายแปลง ในครั้งเดียว!)
+      let targetSlots = [];
+      if (rawFiles.length === 3) {
+        targetSlots = [1, 2, 3];
+      } else {
+        const empties = [1, 2, 3].filter(function(s) { return !state.trimmedSample.slots[s]; });
+        targetSlots = empties.length >= rawFiles.length ? empties.slice(0, rawFiles.length) : [1, 2];
+      }
+
+      const queued = [];
+      for (let i = 0; i < rawFiles.length; i++) {
+        const c = await readFileToScaledCanvas(rawFiles[i], 960);
+        if (c) {
+          const info = await handleTrimmedSampleImageCanvas(c, targetSlots[i], true);
+          queued.push(info);
+        }
+      }
+
+      if (queued.length > 0) {
+        showToast('🥬 รับรูปต้นแกะใบ ' + queued.length + ' จุดแล้ว! กำลังให้ AI เทียบเกณฑ์หาค่าเฉลี่ย...');
+        if (state.settings.hasGeminiKey) {
+          for (let j = 0; j < queued.length; j++) {
+            await runTrimmedSampleSlotAi(queued[j].slot, queued[j].b64);
+          }
+          if (state.trimmedSample && state.trimmedSample.active) {
+            showToast('✨ AI เฉลี่ยต้นแกะใบครบ ' + state.trimmedSample.count + '/3 จุด = สุทธิ ' + state.trimmedSample.netGramsPerPlant.toFixed(1) + ' กรัม/ต้น');
+          }
         }
       }
     }
 
-    function onTrimmedSampleFileSelected(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 960;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            const ratio = Math.min(maxDim / w, maxDim / h);
-            w = Math.round(w * ratio);
-            h = Math.round(h * ratio);
-          }
-          const c = document.createElement('canvas');
-          c.width = w;
-          c.height = h;
-          c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, w, h);
-          handleTrimmedSampleImageCanvas(c);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
     async function openRefLiveCameraModal() {
+      if (!state.trimmedSample) resetTrimmedSampleState();
+      const slot = state.trimmedSample.activeSlot || 1;
+      const slotLbl = getPointSlotLabel(slot);
       const modal = document.getElementById('refLiveCameraModal');
+      const titleEl = document.getElementById('refLiveCameraModalTitle');
       const errBox = document.getElementById('refCamErrorBox');
       const video = document.getElementById('refLiveVideo');
+      if (titleEl) {
+        titleEl.textContent = '📸 ถ่ายต้นแกะใบ จุดที่ ' + slot + ' (' + slotLbl + ')';
+      }
       modal.classList.add('open');
       errBox.style.display = 'none';
 
@@ -7675,8 +8025,9 @@
       c.getContext('2d', { willReadFrequently: true }).drawImage(video, 0, 0, w, h);
 
       playShutterFeedback();
+      const targetSlot = (state.trimmedSample && state.trimmedSample.activeSlot) || 1;
       closeRefLiveCameraModal();
-      handleTrimmedSampleImageCanvas(c);
+      handleTrimmedSampleImageCanvas(c, targetSlot, false);
     }
 
     /* ---------- Tab 2: Single Universal Standard Table (Locked by default, Editable on demand) ---------- */
@@ -9113,7 +9464,10 @@
       onSampleAreaChange: onSampleAreaChange,
       recalculateFromDensity: recalculateFromDensity,
       onTrimmedSampleFileSelected: onTrimmedSampleFileSelected,
+      selectTrimmedSampleSlot: selectTrimmedSampleSlot,
+      previewTrimmedSampleSlot: previewTrimmedSampleSlot,
       previewTrimmedSamplePhoto: previewTrimmedSamplePhoto,
+      clearTrimmedSampleSlot: clearTrimmedSampleSlot,
       clearTrimmedSample: clearTrimmedSample,
       adjustTrimmedSampleNetGrams: adjustTrimmedSampleNetGrams,
       handleLiveCameraBtn: handleLiveCameraBtn,
