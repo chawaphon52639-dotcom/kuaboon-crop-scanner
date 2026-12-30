@@ -2111,6 +2111,96 @@
     background: var(--kb-deep);
     color: #FFFFFF;
   }
+
+  /* ==================== v6.6 1-Click 4-Size Batch Table & Auto-Interpolated Size Matching ==================== */
+  .batch-size-preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 400px) {
+    .batch-size-preset-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .preset-size-btn {
+    text-align: left;
+    background: #F8F9F4;
+    border: 1.5px solid var(--kb-border-strong);
+    border-radius: 13px;
+    padding: 8px 10px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .preset-size-btn:hover,
+  .preset-size-btn:active {
+    background: #ECFDF5;
+    border-color: var(--kb-leaf);
+  }
+
+  .preset-size-btn .ps-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--kb-deep);
+  }
+
+  .preset-size-btn .ps-sub {
+    display: block;
+    font-size: 11.5px;
+    color: var(--kb-ink-secondary);
+    margin-top: 2px;
+  }
+
+  .batch-4size-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 84px 86px;
+    gap: 7px;
+    align-items: center;
+    padding: 8px 9px;
+    border-radius: 13px;
+    background: #F8F9F4;
+    border: 1.5px solid var(--kb-border);
+    margin-bottom: 7px;
+  }
+
+  @media (max-width: 410px) {
+    .batch-4size-row {
+      grid-template-columns: 56px 1fr 74px 76px;
+      gap: 5px;
+      padding: 7px;
+    }
+  }
+
+  .batch-grade-pill {
+    background: var(--kb-deep);
+    color: #FFE7C2;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .auto-size-match-bar {
+    margin-top: 7px;
+    padding: 7px 11px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+    border: 1.5px solid rgba(45, 106, 79, 0.30);
+    font-size: 12.5px;
+    color: var(--kb-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
 </style>
 
 </head>
@@ -2875,16 +2965,19 @@
         </div>
 
         <div style="margin-bottom:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-            <label class="field-label" style="margin:0;"><span class="inline-num-pill">2</span>ขนาดต้นผักที่เห็น (เทียบต้นแบบ)</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+            <label class="field-label" style="margin:0;"><span class="inline-num-pill">2</span>ขนาดต้นผัก (กดเลือกไซส์เอง หรือให้รูปเทียบเฉลี่ยอัตโนมัติ)</label>
             <div style="display:flex;align-items:center;gap:6px;">
-              <button type="button" id="btnToggleWeightLock" class="lock-weight-pill" onclick="App.toggleWeightLock()" title="ล็อกค่าน้ำหนักต่อต้นที่ชั่งจริงไม่ให้กล้องเปลี่ยนเอง">
-                🔓 ปรับตามกล้อง
+              <button type="button" id="btnToggleWeightLock" class="lock-weight-pill" onclick="App.toggleWeightLock()" title="สลับระหว่างโหมดเทียบเกณฑ์เฉลี่ยอัตโนมัติจากรูป กับ โหมดกดล็อกไซส์เอง">
+                🤖 เทียบเกณฑ์เฉลี่ยอัตโนมัติ
               </button>
-              <strong class="num" style="font-size:14.5px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
+              <strong class="num" style="font-size:15px;color:var(--kb-deep);"><span id="displayWRefLabel">130.0</span> กรัม/ต้น</strong>
             </div>
           </div>
           <div id="sizeGradeCards" class="grade-grid"></div>
+          <div id="autoSizeMatchBar" class="auto-size-match-bar num">
+            <span id="autoSizeMatchText">🤖 <strong>โหมดเทียบเกณฑ์อัตโนมัติ:</strong> เมื่อส่องกล้อง/อัปโหลดรูป ระบบจะเทียบเกณฑ์ S/M/L/XL ที่ตั้งไว้แล้วเฉลี่ยน้ำหนักไซส์ใกล้เคียงให้ทันที (หรือกดเลือก S/M/L/XL ด้านบนเองก็ได้)</span>
+          </div>
         </div>
 
         <div style="margin-bottom:10px;">
@@ -3011,20 +3104,124 @@
     </section>
 
     <!-- ==================================================================
-         เมนูหลักที่ 2: ⚖️ ชั่งต้นแบบ (เทียบตาชั่งจริง 1 ต้น)
+         เมนูหลักที่ 2: ⚖️ ตั้งเกณฑ์ไซส์มาตรฐาน S/M/L/XL (ไม่ต้องถ่ายรูป ตั้งรวดเดียวครบ 4 ไซส์ในคลิกเดียว!)
          ================================================================== -->
-    <section id="tab-ref" class="tab-view" aria-label="เมนูที่ 2 ชั่งต้นแบบ">
+    <section id="tab-ref" class="tab-view" aria-label="เมนูที่ 2 ตั้งเกณฑ์ไซส์มาตรฐาน">
 
       <div class="guide-intro-card">
         <div class="guide-intro-title" style="justify-content:flex-start;gap:9px;">
           <span class="step-circle-num">2</span>
-          <span>ขั้นที่ 2 • ชั่งต้นแบบ 1 ต้น (เทียบน้ำหนักตาชั่งจริง)</span>
+          <span>ขั้นที่ 2 • ตั้งเกณฑ์ไซส์มาตรฐาน S / M / L / XL (ไม่ต้องถ่ายรูป!)</span>
         </div>
         <div style="font-size:13.5px;color:var(--kb-ink-secondary);margin-top:4px;">
-          ใช้ตอนเริ่มตัดผักรุ่นใหม่: ลองเอาผักจริง <strong>1 ต้น</strong> มาวางบนตาชั่ง <strong>ก่อนเด็ดใบล่าง</strong> และ <strong>หลังเด็ดใบล่าง 2–3 ใบ</strong> เพื่อให้แอปจำน้ำหนักผักจริงของสวนคุณ (บันทึกแยกเฉพาะบัญชีสวนของคุณ ไม่ปนกับสวนอื่นครับ)
+          ตั้งน้ำหนักของแต่ละไซส์ไว้ล่วงหน้าในหน้าเดียวได้เลยครับ <strong>ไม่ต้องถ่ายรูป ไม่ต้องกดบันทึกแยกหลายรอบ</strong> — เวลาส่องกล้องหรืออัปโหลดรูป ระบบจะเทียบเกณฑ์นี้แล้ว <strong>เฉลี่ยน้ำหนักไซส์ที่ใกล้เคียงให้อัตโนมัติ</strong> (หรือจะกดเลือกไซส์เองหน้างานก็ได้ครับ)
         </div>
       </div>
 
+      <!-- กล่องหลักใหม่: ตั้งเกณฑ์ครบทั้ง 4 ไซส์ (S/M/L/XL) รวดเดียวในคลิกเดียว! -->
+      <div class="kb-card" id="batchRefSetupCard">
+        <div class="step-header-block">
+          <div class="step-pill-row">
+            <span class="step-num-badge start"><span class="step-circle-num">1</span><span>ตั้งครั้งเดียวจบ • ครบทั้ง 4 ไซส์</span></span>
+            <span class="card-badge gold">ไม่ต้องถ่ายรูป</span>
+          </div>
+          <h2 class="card-title">กำหนดเกณฑ์น้ำหนัก S / M / L / XL ของผักแต่ละชนิด</h2>
+          <p class="step-desc">จิ้มเลือกผัก ➔ กดเลือกชุดขนาดสำเร็จรูป (หรือแก้ตัวเลขเอง) ➔ กดปุ่มบันทึกปุ่มเดียวครบทั้ง 4 ไซส์เลยครับ</p>
+        </div>
+
+        <label class="field-label"><span class="inline-num-pill">1</span>เลือกชนิดผักที่จะตั้งเกณฑ์ขนาด:</label>
+        <div id="batchVegPills" class="veg-pill-scroll" style="margin-bottom:10px;"></div>
+
+        <label class="field-label"><span class="inline-num-pill">2</span>กดเลือกชุดขนาดสำเร็จรูปใน 1 คลิก (หรือปรับตัวเลขเองในตารางด้านล่าง):</label>
+        <div class="batch-size-preset-grid">
+          <button type="button" class="preset-size-btn num" onclick="App.applyBatchSizePreset('COMPACT')">
+            <span class="ps-title">🌱 ชุดต้นกะทัดรัด / เบบี้</span>
+            <span class="ps-sub">S 70g • M 105g • L 140g • XL 175g</span>
+          </button>
+          <button type="button" class="preset-size-btn num" onclick="App.applyBatchSizePreset('STANDARD')">
+            <span class="ps-title">🥬 ชุดสลัดพุ่มมาตรฐาน</span>
+            <span class="ps-sub">S 90g • M 130g • L 170g • XL 215g</span>
+          </button>
+          <button type="button" class="preset-size-btn num" onclick="App.applyBatchSizePreset('LARGE_COS')">
+            <span class="ps-title">🥗 ชุดคอส / พุ่มใหญ่น้ำหนักดี</span>
+            <span class="ps-sub">S 110g • M 155g • L 200g • XL 250g</span>
+          </button>
+          <button type="button" class="preset-size-btn num" onclick="App.applyBatchSizePreset('HEAD')">
+            <span class="ps-title">🟢 ชุดสลัดแก้ว / ห่อหัวแน่น</span>
+            <span class="ps-sub">S 180g • M 260g • L 340g • XL 420g</span>
+          </button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--kb-gold-soft);border:1px solid rgba(212,163,115,0.55);padding:8px 12px;border-radius:13px;margin-bottom:10px;flex-wrap:wrap;">
+          <label for="batchFtErrorPct" style="font-size:13.5px;font-weight:800;color:var(--kb-gold-ink);">
+            🍂 % หักใบล่างมาตรฐานของ <span id="batchSelectedVegLabel">กรีนโอ๊ค</span>:
+          </label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="number" id="batchFtErrorPct" class="kb-input num" style="width:84px;min-height:38px;padding:4px 8px;text-align:center;font-weight:800;" min="0" max="50" step="0.5" value="14" oninput="App.updateBatchNetLabels()" />
+            <strong style="color:var(--kb-gold-ink);">%</strong>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:64px 1fr 84px 86px;gap:7px;padding:0 9px 4px;font-size:11.5px;font-weight:700;color:var(--kb-ink-secondary);">
+          <div>ขนาดไซส์</div>
+          <div>นน.ก่อนเด็ด (กรัม/ต้น)</div>
+          <div>พุ่ม (~ซม.)</div>
+          <div style="text-align:right;">หลังเด็ดใบ</div>
+        </div>
+
+        <div class="batch-4size-row num">
+          <div class="batch-grade-pill">ไซส์ S</div>
+          <input type="number" id="batchGross_S" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="90" oninput="App.updateBatchNetLabels()" />
+          <input type="number" id="batchCanopy_S" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="15" />
+          <div id="batchNetLbl_S" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">77.4 g</div>
+        </div>
+
+        <div class="batch-4size-row num">
+          <div class="batch-grade-pill">ไซส์ M</div>
+          <input type="number" id="batchGross_M" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="130" oninput="App.updateBatchNetLabels()" />
+          <input type="number" id="batchCanopy_M" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="19" />
+          <div id="batchNetLbl_M" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">111.8 g</div>
+        </div>
+
+        <div class="batch-4size-row num">
+          <div class="batch-grade-pill">ไซส์ L</div>
+          <input type="number" id="batchGross_L" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="170" oninput="App.updateBatchNetLabels()" />
+          <input type="number" id="batchCanopy_L" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="23" />
+          <div id="batchNetLbl_L" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">146.2 g</div>
+        </div>
+
+        <div class="batch-4size-row num" style="margin-bottom:12px;">
+          <div class="batch-grade-pill">ไซส์ XL</div>
+          <input type="number" id="batchGross_XL" class="kb-input num" style="min-height:40px;padding:5px 9px;font-weight:800;" min="5" step="1" value="215" oninput="App.updateBatchNetLabels()" />
+          <input type="number" id="batchCanopy_XL" class="kb-input num" style="min-height:40px;padding:5px 7px;text-align:center;" min="5" max="70" step="1" value="27" />
+          <div id="batchNetLbl_XL" style="text-align:right;font-size:12.5px;font-weight:800;color:var(--kb-deep);">184.9 g</div>
+        </div>
+
+        <button type="button" id="btnSaveBatchRefSizes" class="btn btn-deep btn-block" onclick="App.saveBatchRefSizesForm()">
+          💾 บันทึกเกณฑ์ทั้ง 4 ไซส์ (S / M / L / XL) ของพันธุ์นี้รวดเดียวจบ
+        </button>
+
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="App.switchTab('scan')">
+          <span>✅ ตั้งเกณฑ์เสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกน / อัปโหลดรูปเทียบไซส์อัตโนมัติ</span>
+        </button>
+      </div>
+
+      <div class="kb-card">
+        <div class="step-header-block">
+          <h2 class="card-title">📚 ดูเกณฑ์น้ำหนัก S / M / L / XL ที่บันทึกไว้แล้ว</h2>
+          <p class="step-desc">จิ้มเลือกชนิดผักเพื่อตรวจดูเกณฑ์ของแต่ละไซส์ (กดแก้ไขเพื่อส่งขึ้นตารางด้านบนได้ทันที)</p>
+        </div>
+        <div id="refFilterPills" class="veg-pill-scroll" style="margin-bottom:10px;"></div>
+        <div id="refLibraryGrid" class="ref-grid"></div>
+      </div>
+
+      <!-- พับเก็บเครื่องคิดเลขตาชั่งและตัวเลือกถ่ายรูปไว้ด้านล่างเผื่อต้องการใช้เสริม ไม่เกะกะสายตา -->
+      <button type="button" class="drawer-toggle-btn" style="margin-bottom:10px;" onclick="App.toggleDrawer('optionalScalePhotoDrawer', 'optionalScalePhotoArrow')">
+        <span>⚖️ ตัวเลือกเสริม: เครื่องคิดเลขชั่งหา % ใบล่าง & แนบรูปถ่ายต้นแบบ (ไม่บังคับ)</span>
+        <span id="optionalScalePhotoArrow">▼</span>
+      </button>
+
+      <div id="optionalScalePhotoDrawer" class="drawer-body">
       <div class="kb-card ft-calc-card">
         <div class="step-header-block">
           <div class="step-pill-row">
@@ -3138,19 +3335,7 @@
         <button type="button" id="btnSaveRefPlant" class="btn btn-deep btn-block" onclick="App.saveReferencePlantForm()">
           💾 บันทึกต้นแบบไซส์นี้เก็บไว้
         </button>
-
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="App.switchTab('scan')">
-          <span>✅ ชั่งต้นแบบเสร็จแล้ว ➔ ไปขั้นที่</span> <span class="btn-step-num">3</span> <span>สแกนผักหน้างาน</span>
-        </button>
       </div>
-
-      <div class="kb-card">
-        <div class="step-header-block">
-          <h2 class="card-title">📚 ดูค่าน้ำหนักต้นแบบที่บันทึกไว้แล้ว (S / M / L / XL)</h2>
-          <p class="step-desc">จิ้มเลือกชนิดผักเพื่อดูว่าตอนนี้แต่ละไซส์ตั้งน้ำหนักไว้กี่กรัม</p>
-        </div>
-        <div id="refFilterPills" class="veg-pill-scroll" style="margin-bottom:10px;"></div>
-        <div id="refLibraryGrid" class="ref-grid"></div>
       </div>
 
     </section>
@@ -3849,6 +4034,8 @@
       totalPlantsN: 192,
       refGramsPerPlant: 130,
       isWeightLocked: false,
+      autoSizeMatchLabel: '',
+      batchRefVeg: 'กรีนโอ๊ค',
       wetDewDeductionPct: 0,
       crateLayers: 1,
       ftErrorPct: 14.0,
@@ -4929,6 +5116,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (tabName === 'ref') {
+        state.batchRefVeg = state.selectedVeg || state.refFilterVeg || 'กรีนโอ๊ค';
+        state.refFilterVeg = state.batchRefVeg;
+        renderBatchRefTable(true);
         onRefVegOrGradeChange();
         renderRefLibrary();
       } else if (tabName === 'history') {
@@ -5077,17 +5267,47 @@
 
     function updateWeightLockUi() {
       const btn = document.getElementById('btnToggleWeightLock');
-      if (!btn) return;
-      btn.classList.toggle('locked', Boolean(state.isWeightLocked));
-      btn.textContent = state.isWeightLocked ? '🔒 ล็อกตามที่ชั่ง/เลือก' : '🔓 ปรับไซส์ตามกล้อง';
+      const barTxt = document.getElementById('autoSizeMatchText');
+      if (btn) {
+        // โหมดเทียบเกณฑ์เฉลี่ยอัตโนมัติ (ไม่ล็อก) ขึ้นสีเขียวเด่นชัด ส่วนโหมดกดล็อกไซส์เองขึ้นกรอบชัดเจน
+        btn.classList.toggle('locked', !state.isWeightLocked);
+        btn.textContent = state.isWeightLocked
+          ? '🔒 เลือกไซส์เอง (แตะเพื่อเฉลี่ยอัตโนมัติ)'
+          : '🤖 เทียบเกณฑ์เฉลี่ยอัตโนมัติ';
+      }
+      if (barTxt) {
+        if (state.isWeightLocked) {
+          barTxt.innerHTML = '🔒 <strong>กำหนดขนาดเอง:</strong> ใช้ค่า <strong>' + state.refGramsPerPlant.toFixed(1) + ' กรัม/ต้น</strong> (หากต้องการให้รูปเทียบเกณฑ์ S/M/L/XL เฉลี่ยให้อัตโนมัติ กดปุ่มด้านขวาบนครับ)';
+        } else if (state.autoSizeMatchLabel) {
+          barTxt.innerHTML = '🤖 <strong>' + escapeHtml(state.autoSizeMatchLabel) + '</strong>';
+        } else {
+          barTxt.innerHTML = '🤖 <strong>โหมดเทียบเกณฑ์อัตโนมัติ:</strong> เมื่อส่องกล้อง/อัปโหลดรูป ระบบจะเทียบเกณฑ์ S/M/L/XL ที่ตั้งไว้แล้วเฉลี่ยน้ำหนักไซส์ใกล้เคียงให้ทันที (หรือจิ้มเลือก S/M/L/XL เองก็ได้)';
+        }
+      }
     }
 
     function toggleWeightLock() {
       state.isWeightLocked = !state.isWeightLocked;
+      if (!state.isWeightLocked) {
+        // คำนวณเทียบเกณฑ์เฉลี่ยใหม่ทันทีหากมีรูปที่อัปโหลดหรือถ่ายไว้แล้ว
+        const pts = [1, 2, 3].map(function(s) { return state.capturedPoints[s]; }).filter(Boolean);
+        if (pts.length > 0) {
+          pts.forEach(function(p) {
+            if (p.autoInterpGrams > 0) {
+              p.refGramsPerPlant = p.autoInterpGrams;
+              p.selectedGrade = p.autoInterpGrade || p.selectedGrade;
+            }
+          });
+          applyAveragedPointsToState();
+        } else if (state.greenCoveragePct > 0) {
+          matchCanvasMetricsToVeg(state.greenCoveragePct, state.detectedInFrame);
+        }
+      }
       updateWeightLockUi();
+      renderSizeGradeCards();
       showToast(state.isWeightLocked
-        ? '🔒 ล็อกน้ำหนัก ' + state.refGramsPerPlant.toFixed(1) + ' กรัม/ต้น ไว้แล้ว (กล้องจะไม่เปลี่ยนไซส์เอง)'
-        : '🔓 ปลดล็อกให้กล้องและ AI ช่วยประเมินไซส์อัตโนมัติ');
+        ? '🔒 ล็อกค่าน้ำหนัก ' + state.refGramsPerPlant.toFixed(1) + ' กรัม/ต้น ตามที่เลือกแล้ว'
+        : '🤖 เปิดโหมดเทียบเกณฑ์ S/M/L/XL และเฉลี่ยน้ำหนักไซส์ใกล้เคียงอัตโนมัติ');
     }
 
     function toggleWetDewDeduction() {
@@ -5262,7 +5482,9 @@
       stopLiveCamera();
       state.activePointSlot = 1;
       state.capturedPoints = { 1: null, 2: null, 3: null };
+      state.autoSizeMatchLabel = '';
       clearCapturedPhoto();
+      updateWeightLockUi();
       renderPointSlots();
     }
 
@@ -5299,6 +5521,9 @@
         emptyHolePct: slotEmptyPct,
         totalPlantsN: slotTotalN,
         refGramsPerPlant: state.refGramsPerPlant,
+        autoInterpGrams: diag.autoInterpGrams || state.refGramsPerPlant,
+        autoInterpGrade: diag.autoInterpGrade || state.selectedGrade,
+        autoMatchLabel: diag.autoMatchLabel || state.autoSizeMatchLabel || '',
         selectedGrade: state.selectedGrade,
         greenCoveragePct: state.greenCoveragePct,
         emptySpots: diag.emptySpots || 0,
@@ -5353,7 +5578,14 @@
       state.totalPlantsN = avgTotalN;
       if (!state.isWeightLocked) {
         state.refGramsPerPlant = avgRefG;
+        if (pts.length === 1 && pts[0].autoMatchLabel) {
+          state.autoSizeMatchLabel = pts[0].autoMatchLabel;
+        } else if (pts.length > 1) {
+          const perPtTxt = pts.map(function(p) { return 'จุด ' + p.slot + ' (' + p.refGramsPerPlant.toFixed(0) + 'g)'; }).join(' + ');
+          state.autoSizeMatchLabel = 'เทียบเกณฑ์เฉลี่ย ' + pts.length + ' จุด: ' + perPtTxt + ' ➔ เฉลี่ย ' + avgRefG.toFixed(1) + ' กรัม/ต้น';
+        }
       }
+      updateWeightLockUi();
       state.greenCoveragePct = avgGreen;
       state.visionMethod = hasAi ? 'GEMINI_AI' : 'SMART_3PT';
 
@@ -5420,7 +5652,7 @@
       }
 
       const hasWeighedRef = hasUserWeighedRefForVeg(state.selectedVeg);
-      document.getElementById('vegStripTitle').textContent = state.selectedVeg + (hasWeighedRef ? ' (ชั่งจริงแล้ว • ล็อกกรัมอัตโนมัติ)' : ' (ค่ามาตรฐาน)');
+      document.getElementById('vegStripTitle').textContent = state.selectedVeg + (hasWeighedRef ? ' (ตั้งเกณฑ์สวนแล้ว)' : ' (เกณฑ์มาตรฐาน)');
       document.getElementById('vegStripSub').textContent = refs.map(function(r) {
         return r.sizeGrade + ' ' + Math.round(r.grossGrams) + 'g';
       }).join(' • ');
@@ -5429,7 +5661,9 @@
         if (mRef) {
           state.refGramsPerPlant = mRef.grossGrams;
         }
-        state.isWeightLocked = hasWeighedRef;
+        // ค่าเริ่มต้นเปิดโหมด "เทียบเกณฑ์เฉลี่ยอัตโนมัติ" เสมอ เพื่อให้เมื่ออัปโหลดรูปหรือส่องกล้อง ระบบเทียบเกณฑ์ S/M/L/XL ที่ตั้งไว้แล้วเฉลี่ยน้ำหนักให้ทันที
+        state.isWeightLocked = false;
+        state.autoSizeMatchLabel = '';
         updateWeightLockUi();
         state.ftErrorPct = defaultFt;
         state.leavesRemovedNote = 'ค่ามาตรฐานพันธุ์ (' + defaultFt + '%)';
@@ -5897,11 +6131,14 @@
       }
 
       updateGreenHudDisplay(stats.greenCoveragePct);
-      matchCanvasMetricsToVeg(stats.greenCoveragePct, stats.estimatedPlantCount);
+      const interp = matchCanvasMetricsToVeg(stats.greenCoveragePct, stats.estimatedPlantCount);
       recordCurrentSlotSnapshot(state.activePointSlot, {
         emptySpots: stats.emptyZonesCount,
         emptyHolePct: stats.estimatedEmptyPct,
-        yellowLeafPct: stats.yellowLeafPct
+        yellowLeafPct: stats.yellowLeafPct,
+        autoInterpGrams: interp ? interp.interpGrams : state.refGramsPerPlant,
+        autoInterpGrade: interp ? interp.nearestGrade : state.selectedGrade,
+        autoMatchLabel: interp ? interp.label : ''
       });
 
       const ptsCount = [1, 2, 3].filter(function(s) { return Boolean(state.capturedPoints[s]); }).length;
@@ -6098,24 +6335,67 @@
       };
     }
 
-    function matchCanvasMetricsToVeg(greenPct, detectedCount) {
-      // ถ้าน้ารามชั่งต้นแบบจริงหรือกดเลือกกรัม/ต้นล็อกไว้แล้ว ห้ามกล้องแอบเปลี่ยนไซส์เอง!
-      if (!state.isWeightLocked) {
-        const refs = getRefsForVeg(state.selectedVeg);
-        // ประเมินไซส์จากสัดส่วนพื้นที่ใบต่อ 1 หัว (ป้องกันกรณีปลูกเต็มแปลงแล้วเผลอดีดเป็นไซส์ XL ทั้งที่ต้นขนาด M)
-        const countBasis = Math.max(4, detectedCount || 12);
-        const perPlantCoverage = greenPct / countBasis;
-        let targetGrade = 'M';
-        if (perPlantCoverage < 3.1) targetGrade = 'S';
-        else if (perPlantCoverage < 5.3) targetGrade = 'M';
-        else if (perPlantCoverage < 7.6) targetGrade = 'L';
-        else targetGrade = 'XL';
+    function computeInterpolatedSizeFromCoverage(greenPct, detectedCount) {
+      const refs = getRefsForVeg(state.selectedVeg);
+      const sRef = refs.find(function(r) { return r.sizeGrade === 'S'; }) || refs[0];
+      const mRef = refs.find(function(r) { return r.sizeGrade === 'M'; }) || refs[1] || sRef;
+      const lRef = refs.find(function(r) { return r.sizeGrade === 'L'; }) || refs[2] || mRef;
+      const xlRef = refs.find(function(r) { return r.sizeGrade === 'XL'; }) || refs[3] || lRef;
+      const ordered = [sRef, mRef, lRef, xlRef];
 
-        const bestRef = refs.find(function(r) { return r.sizeGrade === targetGrade; }) || refs[1] || refs[0];
-        if (bestRef) {
-          state.selectedGrade = bestRef.sizeGrade;
-          state.refGramsPerPlant = bestRef.grossGrams;
+      // คำนวณดัชนีขนาดทรงพุ่มต่อต้นแบบต่อเนื่อง แล้วเทียบเฉลี่ยถ่วงน้ำหนักระหว่าง 2 ไซส์ที่ใกล้เคียงที่สุด!
+      const countBasis = Math.max(4, detectedCount || 12);
+      const perPlantCov = greenPct / countBasis;
+      const anchors = [2.3, 4.2, 6.3, 8.6];
+
+      let pos = 1.0;
+      if (perPlantCov <= anchors[0]) {
+        pos = 0;
+      } else if (perPlantCov >= anchors[3]) {
+        pos = 3;
+      } else {
+        for (let i = 0; i < 3; i++) {
+          if (perPlantCov >= anchors[i] && perPlantCov <= anchors[i + 1]) {
+            pos = i + ((perPlantCov - anchors[i]) / (anchors[i + 1] - anchors[i]));
+            break;
+          }
         }
+      }
+
+      const lo = Math.min(2, Math.max(0, Math.floor(pos)));
+      const hi = lo + 1;
+      const frac = Math.max(0, Math.min(1, pos - lo));
+      const loRef = ordered[lo];
+      const hiRef = ordered[hi];
+
+      const interpGrams = Math.round(((1 - frac) * loRef.grossGrams + frac * hiRef.grossGrams) * 10) / 10;
+      const nearestGrade = frac >= 0.5 ? hiRef.sizeGrade : loRef.sizeGrade;
+      const pctLo = Math.round((1 - frac) * 100);
+      const pctHi = 100 - pctLo;
+
+      let label = '';
+      if (pctLo >= 88) {
+        label = 'เทียบเกณฑ์จากรูป: ตรงเกณฑ์ไซส์ ' + loRef.sizeGrade + ' (' + Math.round(loRef.grossGrams) + ' กรัม/ต้น)';
+      } else if (pctHi >= 88) {
+        label = 'เทียบเกณฑ์จากรูป: ตรงเกณฑ์ไซส์ ' + hiRef.sizeGrade + ' (' + Math.round(hiRef.grossGrams) + ' กรัม/ต้น)';
+      } else {
+        label = 'เทียบเกณฑ์จากรูป: ใกล้เคียง ' + loRef.sizeGrade + ' (' + pctLo + '%) + ' + hiRef.sizeGrade + ' (' + pctHi + '%) ➔ เฉลี่ย ' + interpGrams.toFixed(1) + ' กรัม/ต้น';
+      }
+
+      return {
+        interpGrams: interpGrams,
+        nearestGrade: nearestGrade,
+        label: label
+      };
+    }
+
+    function matchCanvasMetricsToVeg(greenPct, detectedCount) {
+      const interp = computeInterpolatedSizeFromCoverage(greenPct, detectedCount);
+      if (!state.isWeightLocked) {
+        state.selectedGrade = interp.nearestGrade;
+        state.refGramsPerPlant = interp.interpGrams;
+        state.autoSizeMatchLabel = interp.label;
+        updateWeightLockUi();
       }
 
       if (detectedCount > 0) {
@@ -6125,6 +6405,7 @@
       syncRefGramsControls();
       recomputePlantCountFromMode();
       recalculateYield();
+      return interp;
     }
 
     function updateGreenHudDisplay(pct) {
@@ -6183,6 +6464,10 @@
             ? Math.round((r.empty_or_damaged_count / (r.detected_plant_count + r.empty_or_damaged_count)) * 100)
             : 0;
 
+          const aiMixLabel = r.grade_mix_summary
+            ? ('AI เทียบเกณฑ์: ' + r.grade_mix_summary + ' ➔ เฉลี่ย ' + Number(r.estimated_gross_grams_per_plant).toFixed(1) + ' กรัม/ต้น')
+            : ('AI เทียบเกณฑ์: ไซส์ ' + r.matched_size_grade + ' (' + Number(r.estimated_gross_grams_per_plant).toFixed(1) + ' กรัม/ต้น)');
+
           // อัปเดตผล AI ลงในช่องจุดที่ถ่ายนั้นโดยตรง ไม่ทับกล้องสดหากผู้ใช้กำลังส่องจุดถัดไปอยู่
           const existingPt = state.capturedPoints[slotForAi];
           if (existingPt) {
@@ -6190,6 +6475,9 @@
             existingPt.emptyHolePct = aiEmpPct;
             existingPt.emptySpots = r.empty_or_damaged_count || 0;
             existingPt.visionMethod = 'GEMINI_AI';
+            existingPt.autoInterpGrams = r.estimated_gross_grams_per_plant || existingPt.autoInterpGrams;
+            existingPt.autoInterpGrade = r.matched_size_grade || existingPt.autoInterpGrade;
+            existingPt.autoMatchLabel = aiMixLabel;
             if (!state.isWeightLocked) {
               existingPt.selectedGrade = r.matched_size_grade || existingPt.selectedGrade;
               existingPt.refGramsPerPlant = r.estimated_gross_grams_per_plant || existingPt.refGramsPerPlant;
@@ -6202,6 +6490,7 @@
             if (!state.isWeightLocked) {
               state.selectedGrade = r.matched_size_grade || state.selectedGrade;
               state.refGramsPerPlant = r.estimated_gross_grams_per_plant || state.refGramsPerPlant;
+              state.autoSizeMatchLabel = aiMixLabel;
             }
             if (r.suggested_ft_error_pct >= 0) {
               state.ftErrorPct = r.suggested_ft_error_pct;
@@ -6226,7 +6515,7 @@
             banner.classList.add('visible');
             banner.innerHTML += '<div style="margin-top:4px;color:var(--kb-deep);font-weight:600;">✨ AI จุดที่ ' + slotForAi + ': เห็น ' +
               r.detected_plant_count + ' หัว' + (r.empty_or_damaged_count > 0 ? (' (หลุมว่าง/เสีย ' + r.empty_or_damaged_count + ' จุด = ' + aiEmpPct + '%)') : '') +
-              ' • เกรด ' + escapeHtml(r.matched_size_grade) + ' — ' + escapeHtml(r.analysis_note_th) + '</div>';
+              ' • ' + escapeHtml(r.grade_mix_summary || ('ไซส์ ' + r.matched_size_grade)) + ' (เฉลี่ย ' + Number(r.estimated_gross_grams_per_plant).toFixed(1) + 'g) — ' + escapeHtml(r.analysis_note_th) + '</div>';
           }
         }
       } catch (err) {}
@@ -6798,13 +7087,24 @@
       const netEl = document.getElementById('refNetGrams');
       const pctEl = document.getElementById('refFtErrorPct');
 
-      const gross = Math.max(1, parseFloat(grossEl.value) || 0);
+      if (!grossEl || grossEl.value.trim() === '') return;
+      const gross = parseFloat(grossEl.value);
+      if (!(gross > 0)) return;
+
       if (source === 'NET') {
-        const net = Math.min(gross, Math.max(0, parseFloat(netEl.value) || 0));
-        const pct = ((gross - net) / gross) * 100;
+        if (!netEl || netEl.value.trim() === '') return;
+        const rawNet = parseFloat(netEl.value);
+        if (isNaN(rawNet) || rawNet <= 0) return;
+        // ถ้าระหว่างกำลังพิมพ์หลักแรก (เช่น จะพิมพ์ 45 แต่เพิ่งกดเลข 4) ยังไม่ให้ดีด % เกิน 60% ไปค้าง
+        if (gross >= 30 && rawNet < 10) return;
+        const net = Math.min(gross, rawNet);
+        const pct = Math.min(60, Math.max(0, ((gross - net) / gross) * 100));
         pctEl.value = (Math.round(pct * 10) / 10).toFixed(1);
       } else {
-        const pct = Math.max(0, Math.min(60, parseFloat(pctEl.value) || 0));
+        if (!pctEl || pctEl.value.trim() === '') return;
+        const rawPct = parseFloat(pctEl.value);
+        if (isNaN(rawPct)) return;
+        const pct = Math.max(0, Math.min(60, rawPct));
         const net = gross * (1 - pct / 100);
         netEl.value = Math.round(net * 10) / 10;
       }
@@ -6895,17 +7195,149 @@
       }).join('');
     }
 
+    function renderBatchRefTable(reloadInputs) {
+      const catalog = state.settings.vegCatalog || FALLBACK_CATALOG;
+      if (!state.batchRefVeg || !catalog.some(function(v) { return v.name === state.batchRefVeg; })) {
+        state.batchRefVeg = state.selectedVeg || (catalog[0] && catalog[0].name) || 'กรีนโอ๊ค';
+      }
+      const pills = document.getElementById('batchVegPills');
+      if (pills) {
+        pills.innerHTML = catalog.map(function(v) {
+          const cls = v.name === state.batchRefVeg ? 'veg-pill active' : 'veg-pill';
+          return '<button type="button" class="' + cls + '" style="min-height:42px;padding:6px 13px;font-size:14px;" onclick="App.selectBatchRefVeg(\'' + escapeJs(v.name) + '\')">' +
+            (v.icon || '🥬') + ' ' + escapeHtml(v.name) + '</button>';
+        }).join('');
+      }
+      const lbl = document.getElementById('batchSelectedVegLabel');
+      if (lbl) lbl.textContent = state.batchRefVeg;
+
+      if (reloadInputs) {
+        const vegInfo = getVegCatalogItem(state.batchRefVeg);
+        const refs = getRefsForVeg(state.batchRefVeg);
+        const defFt = vegInfo ? (parseFloat(vegInfo.defaultFtErrorPct) || 14) : 14;
+        const ftEl = document.getElementById('batchFtErrorPct');
+        if (ftEl) ftEl.value = defFt;
+
+        const defaultCanopies = { S: 15, M: 19, L: 23, XL: 27 };
+        ['S', 'M', 'L', 'XL'].forEach(function(g) {
+          const found = refs.find(function(r) { return r.sizeGrade === g; });
+          const gEl = document.getElementById('batchGross_' + g);
+          const cEl = document.getElementById('batchCanopy_' + g);
+          if (gEl && found) gEl.value = Math.round(found.grossGrams);
+          if (cEl) {
+            let canVal = found && found.canopyDiameterCm ? Math.round(found.canopyDiameterCm) : defaultCanopies[g];
+            if (canVal <= 3 || canVal > 75) canVal = defaultCanopies[g];
+            cEl.value = canVal;
+          }
+        });
+        updateBatchNetLabels();
+      }
+    }
+
+    function selectBatchRefVeg(vegName) {
+      state.batchRefVeg = vegName;
+      state.refFilterVeg = vegName;
+      const sel1 = document.getElementById('refVegSelect');
+      if (sel1) sel1.value = vegName;
+      renderBatchRefTable(true);
+      renderRefLibrary();
+    }
+
+    function applyBatchSizePreset(presetKey) {
+      const presets = {
+        COMPACT:   { S: [70, 13],  M: [105, 16], L: [140, 20], XL: [175, 23] },
+        STANDARD:  { S: [90, 15],  M: [130, 19], L: [170, 23], XL: [215, 27] },
+        LARGE_COS: { S: [110, 16], M: [155, 20], L: [200, 24], XL: [250, 28] },
+        HEAD:      { S: [180, 16], M: [260, 20], L: [340, 24], XL: [420, 28] }
+      };
+      const chosen = presets[presetKey] || presets.STANDARD;
+      ['S', 'M', 'L', 'XL'].forEach(function(g) {
+        const gEl = document.getElementById('batchGross_' + g);
+        const cEl = document.getElementById('batchCanopy_' + g);
+        if (gEl) gEl.value = chosen[g][0];
+        if (cEl) cEl.value = chosen[g][1];
+      });
+      updateBatchNetLabels();
+      showToast('⚡ เลือกชุดขนาดเรียบร้อย! กดปุ่มบันทึกสีเขียวด้านล่างได้เลยครับ');
+    }
+
+    function updateBatchNetLabels() {
+      const ftEl = document.getElementById('batchFtErrorPct');
+      const ft = Math.max(0, Math.min(55, parseFloat(ftEl && ftEl.value) || 0));
+      ['S', 'M', 'L', 'XL'].forEach(function(g) {
+        const gEl = document.getElementById('batchGross_' + g);
+        const lbl = document.getElementById('batchNetLbl_' + g);
+        if (gEl && lbl) {
+          const gross = Math.max(0, parseFloat(gEl.value) || 0);
+          const net = gross * (1 - ft / 100);
+          lbl.textContent = net.toFixed(1) + ' g';
+        }
+      });
+    }
+
+    async function saveBatchRefSizesForm() {
+      const vegType = state.batchRefVeg || state.selectedVeg || 'กรีนโอ๊ค';
+      const ftPct = Math.max(0, Math.min(55, parseFloat(document.getElementById('batchFtErrorPct').value) || 14));
+      const sizes = ['S', 'M', 'L', 'XL'].map(function(g) {
+        return {
+          sizeGrade: g,
+          grossGrams: Math.max(5, parseFloat(document.getElementById('batchGross_' + g).value) || 100),
+          canopyDiameterCm: Math.max(5, Math.min(75, parseFloat(document.getElementById('batchCanopy_' + g).value) || 20))
+        };
+      });
+
+      const btn = document.getElementById('btnSaveBatchRefSizes');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> <span>กำลังบันทึกครบทั้ง 4 ไซส์...</span>';
+
+      try {
+        const res = await callServer('saveBatchReferenceVegSizes', {
+          vegType: vegType,
+          ftErrorPct: ftPct,
+          sizes: sizes
+        });
+        if (res && res.ok) {
+          if (res.referencePlants) state.referencePlants = res.referencePlants;
+          if (res.vegCatalog) state.settings.vegCatalog = res.vegCatalog;
+          state.refFilterVeg = vegType;
+          renderVegPills();
+          syncSelectedVegDefaults(false);
+          renderBatchRefTable(true);
+          renderRefLibrary();
+          renderSettingsTab();
+          showToast('✓ บันทึกเกณฑ์ครบทั้ง 4 ไซส์ (S/M/L/XL) ของ "' + vegType + '" เรียบร้อยแล้วครับ!');
+        }
+      } catch (err) {
+        showToast('⚠️ บันทึกเกณฑ์ไม่สำเร็จ: ' + (err.message || err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+    }
+
     function filterRefLibrary(vegName) {
       state.refFilterVeg = vegName;
+      state.batchRefVeg = vegName;
       document.getElementById('refVegSelect').value = vegName;
+      renderBatchRefTable(true);
       onRefVegOrGradeChange();
     }
 
     function loadRefCardToForm(vegName, grade) {
-      document.getElementById('refVegSelect').value = vegName;
-      document.getElementById('refGradeSelect').value = grade;
-      onRefVegOrGradeChange();
-      document.getElementById('refFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      state.batchRefVeg = vegName;
+      state.refFilterVeg = vegName;
+      renderBatchRefTable(true);
+      renderRefLibrary();
+      const card = document.getElementById('batchRefSetupCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function() {
+        const input = document.getElementById('batchGross_' + grade);
+        if (input) {
+          input.focus();
+          input.select();
+        }
+      }, 320);
     }
 
     /* ==================== Tab 3: History, Expiry Countdown, PDF Download & Print ==================== */
@@ -8126,6 +8558,10 @@
       saveCurrentScan: saveCurrentScan,
 
       // Reference & Calibration
+      selectBatchRefVeg: selectBatchRefVeg,
+      applyBatchSizePreset: applyBatchSizePreset,
+      updateBatchNetLabels: updateBatchNetLabels,
+      saveBatchRefSizesForm: saveBatchRefSizesForm,
       onCalcFtInput: onCalcFtInput,
       saveCalculatedFtAsStandard: saveCalculatedFtAsStandard,
       sendCalcToRefForm: sendCalcToRefForm,
