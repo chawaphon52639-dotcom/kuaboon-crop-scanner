@@ -2508,6 +2508,19 @@
     margin-bottom: 10px;
   }
 
+  .kb-file-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+  }
+
   .sample-3slots-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2529,10 +2542,6 @@
     flex-direction: column;
     align-items: center;
     gap: 5px;
-  }
-
-  .sample-slot-card:active {
-    transform: scale(0.97);
   }
 
   .sample-slot-card.active {
@@ -2567,20 +2576,22 @@
   .sample-slot-thumb {
     position: relative;
     width: 100%;
-    height: 68px;
+    height: 70px;
     border-radius: 10px;
     background: #FFFFFF;
-    border: 1.5px dashed rgba(45, 106, 79, 0.38);
+    border: 1.5px dashed rgba(45, 106, 79, 0.42);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    cursor: pointer;
+    margin: 0;
   }
 
   .sample-slot-card.done .sample-slot-thumb {
     border-style: solid;
-    border-color: rgba(45, 106, 79, 0.5);
+    border-color: rgba(45, 106, 79, 0.55);
   }
 
   .sample-slot-thumb img {
@@ -2594,7 +2605,7 @@
     position: absolute;
     bottom: 3px;
     right: 3px;
-    background: rgba(15, 35, 26, 0.78);
+    background: rgba(15, 35, 26, 0.8);
     color: #FFFFFF;
     border: none;
     border-radius: 7px;
@@ -2604,8 +2615,51 @@
     line-height: 1.1;
   }
 
+  .sample-slot-mini-actions {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .sample-slot-pick-btn,
+  .sample-slot-cam-btn {
+    flex: 1;
+    min-height: 27px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 10.8px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    margin: 0;
+    padding: 2px 4px;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .sample-slot-pick-btn {
+    background: var(--kb-deep);
+    color: #FFFFFF;
+    border: 1px solid var(--kb-deep);
+  }
+
+  .sample-slot-card.done .sample-slot-pick-btn {
+    background: #FFFFFF;
+    color: var(--kb-deep);
+    border: 1px solid var(--kb-border-strong);
+  }
+
+  .sample-slot-cam-btn {
+    background: #FFFFFF;
+    color: var(--kb-deep);
+    border: 1px solid var(--kb-border-strong);
+  }
+
   .sample-slot-status {
-    font-size: 11.5px;
+    font-size: 11.2px;
     color: var(--kb-muted);
     line-height: 1.25;
     font-weight: 600;
@@ -3303,16 +3357,23 @@
           <p class="step-desc">เด็ดผักตัวอย่างจาก <strong>① หัวแปลง • ② กลางแปลง • ③ ท้ายแปลง</strong> มาแกะใบล่างออกให้พร้อมขายจริง แล้วถ่าย/อัปรูป <strong>1–3 รูป</strong> — <strong>AI จะเทียบเกณฑ์ไซส์มาตรฐานสากลและหาค่าเฉลี่ยสุทธิต่อต้นให้อัตโนมัติ</strong> แปลงยาวแค่ไหนก็ชัวร์ครับ <em>(อัปครบ 3 จุดชัวร์ที่สุด หรืออัป 1 จุด / ข้ามไปขั้นที่ 3 เลยก็ได้)</em></p>
         </div>
 
+        <!-- ช่องรับไฟล์รูปที่เก็บไว้แบบถาวร แยกชัดรายจุด 1, 2, 3 (ไม่ใช้ display:none และไม่บังคับเปิดกล้อง เพื่อให้เลือกรูปที่เก็บไว้ในเครื่องขึ้น 100% ทุกเบราว์เซอร์!) -->
+        <div style="position:relative;width:0;height:0;overflow:hidden;">
+          <input type="file" id="trimmedSlotFile_1" accept="image/*,.heic,.heif" class="kb-file-sr" onchange="App.onTrimmedSlotFileSelected(event, 1)" />
+          <input type="file" id="trimmedSlotFile_2" accept="image/*,.heic,.heif" class="kb-file-sr" onchange="App.onTrimmedSlotFileSelected(event, 2)" />
+          <input type="file" id="trimmedSlotFile_3" accept="image/*,.heic,.heif" class="kb-file-sr" onchange="App.onTrimmedSlotFileSelected(event, 3)" />
+          <input type="file" id="trimmedSampleFileInput" accept="image/*,.heic,.heif" class="kb-file-sr" onchange="App.onTrimmedSampleFileSelected(event)" />
+        </div>
+
         <div id="trimmedSampleSlotsGrid" class="sample-3slots-grid"></div>
 
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" id="btnShootTrimmedSample" class="btn btn-primary btn-sm" style="flex:1.2;min-width:145px;" onclick="App.openRefLiveCameraModal()">
-            📸 ถ่ายต้นจุดที่ 1 (หัวแปลง)
-          </button>
-          <label for="trimmedSampleFileInput" class="btn btn-outline btn-sm" style="flex:1.2;min-width:145px;margin:0;cursor:pointer;">
-            🖼️ อัปรูปต้นแกะใบ (เลือก 1–3 รูป)
+          <label id="lblUploadTrimmedSample" for="trimmedSampleFileInput" class="btn btn-primary btn-sm" style="flex:1.35;min-width:160px;margin:0;cursor:pointer;">
+            🖼️ เลือกรูปที่เก็บไว้ ➔ จุดที่ 1 (หัวแปลง)
           </label>
-          <input type="file" id="trimmedSampleFileInput" accept="image/*" multiple hidden onchange="App.onTrimmedSampleFileSelected(event)" />
+          <button type="button" id="btnShootTrimmedSample" class="btn btn-outline btn-sm" style="flex:1;min-width:135px;" onclick="App.openRefLiveCameraModal()">
+            📸 เปิดกล้องถ่ายจุดที่ 1
+          </button>
           <button type="button" id="btnClearTrimmedSample" class="btn btn-soft btn-sm" style="display:none;" onclick="App.clearTrimmedSample(event)">
             🔄 ล้างรูป
           </button>
@@ -3401,10 +3462,10 @@
             🔄 สลับกล้อง
           </button>
 
-          <label for="galleryFileInput" class="btn btn-outline btn-gallery-only" style="margin:0;">
+          <label for="galleryFileInput" class="btn btn-outline btn-gallery-only" style="margin:0;cursor:pointer;">
             🖼️ รูปที่เก็บไว้
           </label>
-          <input type="file" id="galleryFileInput" accept="image/*" hidden onchange="App.onPhotoFileSelected(event)" />
+          <input type="file" id="galleryFileInput" accept="image/*" class="kb-file-sr" onchange="App.onPhotoFileSelected(event)" />
         </div>
 
         <div id="visionActionStrip" class="vision-strip">
@@ -4366,12 +4427,15 @@
         <video id="refLiveVideo" playsinline autoplay muted style="width:100%;height:100%;object-fit:cover;display:block;"></video>
         <div id="refCamErrorBox" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:16px;color:#FFFFFF;background:rgba(15,35,26,0.92);"></div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" id="btnSnapRefLive" class="btn btn-primary" style="flex:1;" onclick="App.snapRefLivePhoto()">
-          📸 กดถ่ายต้นที่แกะใบแล้ว
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" id="btnSnapRefLive" class="btn btn-primary" style="flex:1.2;min-width:140px;" onclick="App.snapRefLivePhoto()">
+          📸 กดถ่ายต้นแกะใบ
         </button>
-        <button type="button" class="btn btn-soft" onclick="App.switchRefCameraFacing()">
-          🔄 สลับกล้อง
+        <label for="trimmedSampleFileInput" class="btn btn-outline" style="flex:1.1;min-width:135px;margin:0;cursor:pointer;">
+          🖼️ รูปที่เก็บไว้
+        </label>
+        <button type="button" class="btn btn-soft" onclick="App.switchRefCameraFacing()" title="สลับกล้อง">
+          🔄
         </button>
       </div>
     </div>
@@ -6611,37 +6675,30 @@
       processCapturedCanvas(canvas);
     }
 
-    function onPhotoFileSelected(event) {
-      const file = event.target.files && event.target.files[0];
+    async function onPhotoFileSelected(event) {
+      const inputEl = event && event.target;
+      const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
       stopLiveCamera();
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 1280;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            const ratio = Math.min(maxDim / w, maxDim / h);
-            w = Math.round(w * ratio);
-            h = Math.round(h * ratio);
-          }
-          const canvas = document.getElementById('photoCanvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          ctx.drawImage(img, 0, 0, w, h);
+      try {
+        const c = await decodeImageFileToCanvas(file, 1280);
+        if (!c) {
+          showToast('⚠️ เปิดไฟล์รูปนี้ไม่ได้ (' + (file.name || 'ไม่รองรับ') + ') กรุณาใช้รูป .JPG หรือ .PNG ครับ', 'error');
+          return;
+        }
+        const canvas = document.getElementById('photoCanvas');
+        canvas.width = c.width;
+        canvas.height = c.height;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(c, 0, 0);
 
-          canvas.style.display = 'block';
-          document.getElementById('cameraPlaceholder').classList.add('hidden');
-          processCapturedCanvas(canvas);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
+        canvas.style.display = 'block';
+        document.getElementById('cameraPlaceholder').classList.add('hidden');
+        processCapturedCanvas(canvas);
+      } finally {
+        try { if (inputEl) inputEl.value = ''; } catch (e) {}
+      }
     }
 
     function processCapturedCanvas(canvas) {
@@ -7541,6 +7598,7 @@
       const ts = state.trimmedSample || { activeSlot: 1, slots: { 1: null, 2: null, 3: null } };
       const grid = document.getElementById('trimmedSampleSlotsGrid');
       const badge = document.getElementById('sampleStatusBadge');
+      const uploadLbl = document.getElementById('lblUploadTrimmedSample');
       const shootBtn = document.getElementById('btnShootTrimmedSample');
       const clrBtn = document.getElementById('btnClearTrimmedSample');
       const resBox = document.getElementById('trimmedSampleResultBox');
@@ -7552,34 +7610,68 @@
 
       const actSlot = ts.activeSlot || 1;
       const actLabel = getPointSlotLabel(actSlot);
+      const hasInActive = Boolean(ts.slots && ts.slots[actSlot]);
+      if (uploadLbl) {
+        uploadLbl.textContent = hasInActive
+          ? ('🖼️ เปลี่ยนรูปที่เก็บไว้ • จุดที่ ' + actSlot + ' (' + actLabel + ')')
+          : ('🖼️ เลือกรูปที่เก็บไว้ ➔ จุดที่ ' + actSlot + ' (' + actLabel + ')');
+      }
       if (shootBtn) {
-        const hasInActive = Boolean(ts.slots && ts.slots[actSlot]);
         shootBtn.textContent = hasInActive
-          ? ('📸 ถ่ายทับจุดที่ ' + actSlot + ' (' + actLabel + ')')
-          : ('📸 ถ่ายต้นจุดที่ ' + actSlot + ' (' + actLabel + ')');
+          ? ('📸 ถ่ายใหม่จุดที่ ' + actSlot)
+          : ('📸 เปิดกล้องจุดที่ ' + actSlot);
       }
 
       grid.innerHTML = [1, 2, 3].map(function(slot) {
         const item = ts.slots ? ts.slots[slot] : null;
         const slotLbl = getPointSlotLabel(slot);
         const isAct = actSlot === slot;
+        const isLoading = Boolean(ts.loadingSlot === slot);
         const cls = 'sample-slot-card num' + (isAct ? ' active' : '') + (item ? ' done' : '');
         const clearHtml = item
           ? '<button type="button" class="sample-slot-clear" title="ลบรูปจุดนี้" onclick="App.clearTrimmedSampleSlot(event, ' + slot + ')">✕</button>'
           : '';
-        const thumbHtml = item
-          ? ('<img src="' + item.imageBase64 + '" alt="ต้นแกะใบ ' + escapeHtml(slotLbl) + '" />' +
-             '<button type="button" class="sample-slot-zoom" title="ดูภาพขยาย" onclick="App.previewTrimmedSampleSlot(event, ' + slot + ')">🔍</button>')
-          : ('<span style="font-size:23px;line-height:1;">' + ((vegInfo && vegInfo.icon) || '🥬') + '</span>' +
-             '<span style="font-size:10px;font-weight:700;color:var(--kb-ink-secondary);margin-top:2px;">' + (isAct ? 'จุดที่เลือก' : 'แตะเลือก') + '</span>');
-        const statusHtml = item
-          ? ((item.aiCompleted ? '✓ ' : '🔍 ') + 'ไซส์ ' + escapeHtml(item.matchedGrade || 'M') + ' • ' + Number(item.netGrams || 0).toFixed(1) + 'g')
-          : (isAct ? '🎯 รอถ่าย/อัปจุดนี้' : 'แตะเพื่อใส่รูปจุดนี้');
+        let thumbElHtml = '';
+        if (isLoading) {
+          thumbElHtml =
+            '<div class="sample-slot-thumb">' +
+              '<span class="spinner" style="border-color:rgba(45,106,79,0.25);border-top-color:var(--kb-deep);"></span>' +
+              '<span style="font-size:10px;font-weight:700;color:var(--kb-deep);margin-top:4px;">กำลังโหลดรูป...</span>' +
+            '</div>';
+        } else if (item && item.imageBase64) {
+          thumbElHtml =
+            '<div class="sample-slot-thumb" onclick="App.previewTrimmedSampleSlot(event, ' + slot + ')">' +
+              '<img src="' + item.imageBase64 + '" alt="ต้นแกะใบ ' + escapeHtml(slotLbl) + '" />' +
+              '<button type="button" class="sample-slot-zoom" title="ดูภาพขยาย" onclick="App.previewTrimmedSampleSlot(event, ' + slot + ')">🔍</button>' +
+            '</div>';
+        } else {
+          // ใช้ <label for="trimmedSlotFile_X"> โดยตรง แตะปุ๊บเปิดคลังรูปที่เก็บไว้ทันที 100% ทุกเครื่อง!
+          thumbElHtml =
+            '<label for="trimmedSlotFile_' + slot + '" class="sample-slot-thumb" onclick="event.stopPropagation();">' +
+              '<span style="font-size:21px;line-height:1;">🖼️</span>' +
+              '<span style="font-size:10px;font-weight:800;color:var(--kb-deep);margin-top:3px;">แตะเลือกรูปเก็บไว้</span>' +
+            '</label>';
+        }
 
-        return '<div class="' + cls + '" onclick="App.selectTrimmedSampleSlot(' + slot + ')">' +
+        const miniActionsHtml =
+          '<div class="sample-slot-mini-actions" onclick="event.stopPropagation();">' +
+            '<label for="trimmedSlotFile_' + slot + '" class="sample-slot-pick-btn">' +
+              (item ? '🖼️ เปลี่ยน' : '🖼️ รูปเก็บไว้') +
+            '</label>' +
+            '<button type="button" class="sample-slot-cam-btn" onclick="App.openRefLiveCameraForSlot(event, ' + slot + ')">📸 กล้อง</button>' +
+          '</div>';
+
+        const statusHtml = isLoading
+          ? '⏳ กำลังอ่านไฟล์รูป...'
+          : (item
+              ? ((item.aiCompleted ? '✓ ' : '🔍 ') + 'ไซส์ ' + escapeHtml(item.matchedGrade || 'M') + ' • ' + Number(item.netGrams || 0).toFixed(1) + 'g')
+              : (isAct ? '🎯 จุดที่เลือกอยู่' : 'ยังไม่ได้ใส่รูป'));
+
+        return '<div class="' + cls + '" onclick="App.selectTrimmedSampleSlot(' + slot + ')" ondragover="event.preventDefault()" ondrop="App.onTrimmedSlotDrop(event, ' + slot + ')">' +
           clearHtml +
           '<div class="sample-slot-head"><span class="pt-num-circle">' + slot + '</span><span>' + escapeHtml(slotLbl) + '</span></div>' +
-          '<div class="sample-slot-thumb">' + thumbHtml + '</div>' +
+          thumbElHtml +
+          miniActionsHtml +
           '<div class="sample-slot-status">' + statusHtml + '</div>' +
           '</div>';
       }).join('');
@@ -7589,7 +7681,7 @@
         if (badge) badge.textContent = '🌐 ยึดเกณฑ์สากลอัตโนมัติ';
         if (clrBtn) clrBtn.style.display = 'none';
         resBox.classList.remove('matched');
-        resBox.innerHTML = '🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> เด็ดต้นแกะใบจาก <strong>หัว • กลาง • ท้าย</strong> มาถ่าย/อัปรูป 1–3 รูปเพื่อหาค่าเฉลี่ย (หรือข้ามไปส่องแปลงในขั้นที่ 3 ได้เลย)';
+        resBox.innerHTML = '🌐 <strong>ยังไม่อัปรูปต้นแกะใบ:</strong> กดปุ่ม <strong>"🖼️ รูปเก็บไว้"</strong> ในช่อง หัว • กลาง • ท้าย เพื่ออัปรูปที่ถ่ายเก็บไว้ (หรือกด <strong>"📸 กล้อง"</strong> เพื่อถ่ายสด) ได้ทั้ง 2 แบบครับ';
         if (adjRow) adjRow.style.display = 'none';
         return;
       }
@@ -7615,7 +7707,7 @@
 
       const nextEmpty = [1, 2, 3].find(function(s) { return !(ts.slots && ts.slots[s]); });
       const hintMore = nextEmpty
-        ? ('<div style="font-size:11.5px;opacity:0.88;margin-top:3px;">💡 ถ่าย/อัปเพิ่มจุดที่ ' + nextEmpty + ' (' + escapeHtml(getPointSlotLabel(nextEmpty)) + ') เพื่อเฉลี่ยให้ชัวร์ครบ 3 จุดได้ครับ</div>')
+        ? ('<div style="font-size:11.5px;opacity:0.88;margin-top:3px;">💡 อัปรูปที่เก็บไว้หรือถ่ายเพิ่มจุดที่ ' + nextEmpty + ' (' + escapeHtml(getPointSlotLabel(nextEmpty)) + ') เพื่อเฉลี่ยครบ 3 จุดได้ครับ</div>')
         : '<div style="font-size:11.5px;opacity:0.92;margin-top:3px;">✅ ครบทั้ง 3 จุด (หัว • กลาง • ท้าย) ได้ค่าเฉลี่ยตัวแทนทั้งแปลงที่ชัวร์ที่สุดแล้วครับ!</div>';
       const noteTxt = ts.noteTh ? ('<div style="font-size:12px;opacity:0.9;margin-top:2px;">💬 ' + escapeHtml(ts.noteTh) + '</div>') : '';
 
@@ -7638,12 +7730,17 @@
       state.trimmedSample.activeSlot = slot;
       const item = state.trimmedSample.slots[slot];
       renderTrimmedSampleUi();
-      if (!item) {
-        const inp = document.getElementById('trimmedSampleFileInput');
-        if (inp) inp.click();
-      } else if (prevSlot === slot && item.imageBase64) {
+      if (prevSlot === slot && item && item.imageBase64) {
         openPhotoModal(item.imageBase64, 'ต้นตัวอย่างหลังแกะใบ • จุดที่ ' + slot + ' (' + getPointSlotLabel(slot) + ' — สุทธิ ' + Number(item.netGrams || 0).toFixed(1) + 'g)');
       }
+    }
+
+    function openRefLiveCameraForSlot(ev, slot) {
+      if (ev) ev.stopPropagation();
+      if (!state.trimmedSample) resetTrimmedSampleState();
+      state.trimmedSample.activeSlot = slot || 1;
+      renderTrimmedSampleUi();
+      openRefLiveCameraModal();
     }
 
     function previewTrimmedSampleSlot(ev, slot) {
@@ -7878,76 +7975,206 @@
       return { slot: slot, b64: b64 };
     }
 
-    function readFileToScaledCanvas(file, maxDim) {
-      return new Promise(function(resolve) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const img = new Image();
-          img.onload = function() {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              const ratio = Math.min(maxDim / w, maxDim / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            const c = document.createElement('canvas');
-            c.width = w;
-            c.height = h;
-            c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, w, h);
-            resolve(c);
+    function drawScaledSourceToCanvas(src, srcW, srcH, maxDim) {
+      let w = Math.max(1, srcW || 640);
+      let h = Math.max(1, srcH || 480);
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+      }
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d', { willReadFrequently: true }).drawImage(src, 0, 0, w, h);
+      return c;
+    }
+
+    async function decodeImageFileToCanvas(file, maxDim) {
+      if (!file) return null;
+      const limit = maxDim || 960;
+
+      // ชั้นที่ 1: อ่านด้วย FileReader ทันทีขณะที่ File handle ยังสดอยู่ (ห้ามล้าง input.value ก่อนอ่านเสร็จ!)
+      const viaDataUrl = await new Promise(function(resolve) {
+        try {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+              try {
+                resolve(drawScaledSourceToCanvas(img, img.naturalWidth || img.width, img.naturalHeight || img.height, limit));
+              } catch (drawErr) {
+                resolve(null);
+              }
+            };
+            img.onerror = function() { resolve(null); };
+            img.src = e.target.result;
           };
-          img.onerror = function() { resolve(null); };
-          img.src = e.target.result;
-        };
-        reader.onerror = function() { resolve(null); };
-        reader.readAsDataURL(file);
+          reader.onerror = function() { resolve(null); };
+          reader.readAsDataURL(file);
+        } catch (err) {
+          resolve(null);
+        }
       });
+      if (viaDataUrl) return viaDataUrl;
+
+      // ชั้นที่ 2: Fallback ด้วย createImageBitmap (รองรับไฟล์ภาพความละเอียดสูงและหมุน EXIF อัตโนมัติ)
+      if (typeof window.createImageBitmap === 'function') {
+        try {
+          const bmp = await window.createImageBitmap(file);
+          const c2 = drawScaledSourceToCanvas(bmp, bmp.width, bmp.height, limit);
+          try { if (bmp.close) bmp.close(); } catch (e2) {}
+          if (c2) return c2;
+        } catch (bmpErr) {}
+      }
+
+      // ชั้นที่ 3: Fallback ด้วย Object URL
+      if (window.URL && typeof window.URL.createObjectURL === 'function') {
+        const viaObjUrl = await new Promise(function(resolve) {
+          let objUrl = '';
+          try {
+            objUrl = window.URL.createObjectURL(file);
+            const img2 = new Image();
+            img2.onload = function() {
+              try {
+                const c3 = drawScaledSourceToCanvas(img2, img2.naturalWidth || img2.width, img2.naturalHeight || img2.height, limit);
+                window.URL.revokeObjectURL(objUrl);
+                resolve(c3);
+              } catch (e3) {
+                window.URL.revokeObjectURL(objUrl);
+                resolve(null);
+              }
+            };
+            img2.onerror = function() {
+              try { window.URL.revokeObjectURL(objUrl); } catch (e4) {}
+              resolve(null);
+            };
+            img2.src = objUrl;
+          } catch (err3) {
+            if (objUrl) { try { window.URL.revokeObjectURL(objUrl); } catch (e5) {} }
+            resolve(null);
+          }
+        });
+        if (viaObjUrl) return viaObjUrl;
+      }
+
+      // ชั้นที่ 4: รองรับไฟล์ภาพ iPhone (.HEIC / .HEIF) บนคอมพิวเตอร์หรือเบราว์เซอร์ที่ยังไม่ถอดรหัส HEIC โดยตรง
+      const isHeic = /\.(heic|heif)$/i.test(String(file.name || '')) || /heic|heif/i.test(String(file.type || ''));
+      if (isHeic) {
+        try {
+          if (typeof window.heic2any !== 'function') {
+            await new Promise(function(resScript, rejScript) {
+              const sc = document.createElement('script');
+              sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+              sc.onload = resScript;
+              sc.onerror = rejScript;
+              document.head.appendChild(sc);
+            });
+          }
+          if (typeof window.heic2any === 'function') {
+            const converted = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.82 });
+            const jpgBlob = Array.isArray(converted) ? converted[0] : converted;
+            if (jpgBlob) {
+              return await decodeImageFileToCanvas(new File([jpgBlob], 'converted.jpg', { type: 'image/jpeg' }), limit);
+            }
+          }
+        } catch (heicErr) {}
+      }
+
+      return null;
+    }
+
+    async function onTrimmedSlotDrop(event, slot) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const files = event && event.dataTransfer && event.dataTransfer.files;
+      if (files && files[0]) {
+        await processTrimmedSampleFileForSlot(files[0], slot || 1, null);
+      }
+    }
+
+    async function processTrimmedSampleFileForSlot(file, targetSlot, inputEl) {
+      if (!file) return;
+      if (!state.trimmedSample || !state.trimmedSample.slots) resetTrimmedSampleState();
+      const slot = targetSlot || state.trimmedSample.activeSlot || 1;
+      state.trimmedSample.activeSlot = slot;
+      state.trimmedSample.loadingSlot = slot;
+      closeRefLiveCameraModal();
+      renderTrimmedSampleUi();
+
+      try {
+        const c = await decodeImageFileToCanvas(file, 960);
+        state.trimmedSample.loadingSlot = 0;
+        if (!c) {
+          renderTrimmedSampleUi();
+          showToast('⚠️ เปิดไฟล์รูปนี้ไม่ได้ (' + (file.name || 'ไม่รองรับ') + ') กรุณาเลือกรูป .JPG หรือ .PNG ครับ', 'error');
+          return;
+        }
+        await handleTrimmedSampleImageCanvas(c, slot, false);
+      } finally {
+        if (state.trimmedSample) state.trimmedSample.loadingSlot = 0;
+        // ล้างค่า input.value หลังอ่านไฟล์เสร็จสมบูรณ์แล้วเท่านั้น เพื่อให้เลือกรูปซ้ำได้โดยไม่ทำให้ไฟล์หลุดก่อนอ่าน!
+        try { if (inputEl) inputEl.value = ''; } catch (e) {}
+      }
+    }
+
+    async function onTrimmedSlotFileSelected(event, slot) {
+      const inputEl = event && event.target;
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      await processTrimmedSampleFileForSlot(file, slot, inputEl);
     }
 
     async function onTrimmedSampleFileSelected(event) {
-      const rawFiles = event.target.files ? Array.prototype.slice.call(event.target.files, 0, 3) : [];
-      event.target.value = '';
-      if (rawFiles.length === 0) return;
+      const inputEl = event && event.target;
+      const files = (inputEl && inputEl.files) ? Array.prototype.slice.call(inputEl.files, 0, 3) : [];
+      if (files.length === 0) return;
 
       if (!state.trimmedSample || !state.trimmedSample.slots) resetTrimmedSampleState();
 
-      if (rawFiles.length === 1) {
-        const c = await readFileToScaledCanvas(rawFiles[0], 960);
-        if (c) {
-          await handleTrimmedSampleImageCanvas(c, state.trimmedSample.activeSlot || 1, false);
-        }
+      if (files.length === 1) {
+        await processTrimmedSampleFileForSlot(files[0], state.trimmedSample.activeSlot || 1, inputEl);
         return;
       }
 
-      // กรณีเลือกอัปพร้อมกัน 2 หรือ 3 รูป (เช่น หัวแปลง • กลางแปลง • ท้ายแปลง ในครั้งเดียว!)
-      let targetSlots = [];
-      if (rawFiles.length === 3) {
-        targetSlots = [1, 2, 3];
-      } else {
-        const empties = [1, 2, 3].filter(function(s) { return !state.trimmedSample.slots[s]; });
-        targetSlots = empties.length >= rawFiles.length ? empties.slice(0, rawFiles.length) : [1, 2];
-      }
+      // รองรับกรณีเบราว์เซอร์ส่งมาหลายไฟล์พร้อมกัน โดยห้ามล้าง inputEl.value จนกว่าจะถอดรหัสรูปครบทุกไฟล์!
+      closeRefLiveCameraModal();
+      let targetSlots = files.length === 3
+        ? [1, 2, 3]
+        : ([1, 2, 3].filter(function(s) { return !state.trimmedSample.slots[s]; }).slice(0, files.length));
+      if (targetSlots.length < files.length) targetSlots = [1, 2, 3].slice(0, files.length);
 
-      const queued = [];
-      for (let i = 0; i < rawFiles.length; i++) {
-        const c = await readFileToScaledCanvas(rawFiles[i], 960);
-        if (c) {
-          const info = await handleTrimmedSampleImageCanvas(c, targetSlots[i], true);
-          queued.push(info);
-        }
-      }
-
-      if (queued.length > 0) {
-        showToast('🥬 รับรูปต้นแกะใบ ' + queued.length + ' จุดแล้ว! กำลังให้ AI เทียบเกณฑ์หาค่าเฉลี่ย...');
-        if (state.settings.hasGeminiKey) {
-          for (let j = 0; j < queued.length; j++) {
-            await runTrimmedSampleSlotAi(queued[j].slot, queued[j].b64);
-          }
-          if (state.trimmedSample && state.trimmedSample.active) {
-            showToast('✨ AI เฉลี่ยต้นแกะใบครบ ' + state.trimmedSample.count + '/3 จุด = สุทธิ ' + state.trimmedSample.netGramsPerPlant.toFixed(1) + ' กรัม/ต้น');
+      try {
+        const queued = [];
+        for (let i = 0; i < files.length; i++) {
+          state.trimmedSample.loadingSlot = targetSlots[i];
+          renderTrimmedSampleUi();
+          const c = await decodeImageFileToCanvas(files[i], 960);
+          state.trimmedSample.loadingSlot = 0;
+          if (c) {
+            const info = await handleTrimmedSampleImageCanvas(c, targetSlots[i], true);
+            queued.push(info);
           }
         }
+        if (queued.length > 0) {
+          showToast('🥬 โหลดรูปต้นแกะใบที่เก็บไว้ ' + queued.length + ' จุดแล้ว! กำลังให้ AI เทียบเกณฑ์หาค่าเฉลี่ย...');
+          if (state.settings.hasGeminiKey) {
+            for (let j = 0; j < queued.length; j++) {
+              await runTrimmedSampleSlotAi(queued[j].slot, queued[j].b64);
+            }
+            if (state.trimmedSample && state.trimmedSample.active) {
+              showToast('✨ AI เฉลี่ยต้นแกะใบครบ ' + state.trimmedSample.count + '/3 จุด = สุทธิ ' + state.trimmedSample.netGramsPerPlant.toFixed(1) + ' กรัม/ต้น');
+            }
+          }
+        } else {
+          renderTrimmedSampleUi();
+          showToast('⚠️ ไม่สามารถอ่านไฟล์รูปที่เลือกได้ กรุณาใช้รูป .JPG หรือ .PNG ครับ', 'error');
+        }
+      } finally {
+        if (state.trimmedSample) state.trimmedSample.loadingSlot = 0;
+        try { if (inputEl) inputEl.value = ''; } catch (e) {}
       }
     }
 
@@ -9464,7 +9691,10 @@
       onSampleAreaChange: onSampleAreaChange,
       recalculateFromDensity: recalculateFromDensity,
       onTrimmedSampleFileSelected: onTrimmedSampleFileSelected,
+      onTrimmedSlotFileSelected: onTrimmedSlotFileSelected,
+      onTrimmedSlotDrop: onTrimmedSlotDrop,
       selectTrimmedSampleSlot: selectTrimmedSampleSlot,
+      openRefLiveCameraForSlot: openRefLiveCameraForSlot,
       previewTrimmedSampleSlot: previewTrimmedSampleSlot,
       previewTrimmedSamplePhoto: previewTrimmedSamplePhoto,
       clearTrimmedSampleSlot: clearTrimmedSampleSlot,
